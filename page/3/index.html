@@ -71,9 +71,9 @@
       <div class="outer">
         <section id="main">
   
-    <article id="post-PPU5 link7 FEC超标故障处理" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+    <article id="post-SW节点CPLD固件版本更新操作" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
   <div class="article-meta">
-    <a href="/2026/12/30/PPU5%20link7%20FEC%E8%B6%85%E6%A0%87%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" class="article-date">
+    <a href="/2026/12/30/SW%E8%8A%82%E7%82%B9CPLD%E5%9B%BA%E4%BB%B6%E7%89%88%E6%9C%AC%E6%9B%B4%E6%96%B0%E6%93%8D%E4%BD%9C/" class="article-date">
   <time class="dt-published" datetime="2026-12-29T16:00:00.000Z" itemprop="datePublished">2026-12-30</time>
 </a>
     
@@ -85,7 +85,7 @@
         
   
     <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/12/30/PPU5%20link7%20FEC%E8%B6%85%E6%A0%87%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/">PPU5 link7 FEC超标故障处理</a>
+      <a class="p-name article-title" href="/2026/12/30/SW%E8%8A%82%E7%82%B9CPLD%E5%9B%BA%E4%BB%B6%E7%89%88%E6%9C%AC%E6%9B%B4%E6%96%B0%E6%93%8D%E4%BD%9C/">SW节点CPLD固件版本更新操作</a>
     </h1>
   
 
@@ -94,25 +94,20 @@
     <div class="e-content article-entry" itemprop="articleBody">
       
         <blockquote>
-<p>来源: <a target="_blank" rel="noopener" href="http://47.93.114.140:8090/archives/lian-lu-gu-zhang-chu-li">http://47.93.114.140:8090/archives/lian-lu-gu-zhang-chu-li</a></p>
+<p>来源: <a target="_blank" rel="noopener" href="http://47.93.114.140:8090/archives/gu-jian-geng-xin">http://47.93.114.140:8090/archives/gu-jian-geng-xin</a></p>
 </blockquote>
-<h2 id="一、故障内容"><a href="#一、故障内容" class="headerlink" title="一、故障内容"></a>一、故障内容</h2><pre><code>&quot;BB01.Z2-1.WM236 上半柜，cpu节点1-A30200Z002D026B180268 dev5 Link7 after icn link test. fec_ce:23453976 FEC超标
-PPU 5 对应gpu节点2- A30200Z002F026B180265 检查一下该节点cable box，交叉该gpu节点ppu板测试,交叉ppu板后固定ppu5槽位link7 fec 对应sw1 port 21
-交叉SW1和SW3测试，交叉后变为ppu5 link5 fec超标， Link 5: 553965 FEC correctable errors，跟随sw走，需要更换sw1的port 21连接器
-注意维修时还原SW交叉&quot;
-</code></pre>
-<h2 id="二、现场定位与处理流程"><a href="#二、现场定位与处理流程" class="headerlink" title="二、现场定位与处理流程"></a>二、现场定位与处理流程</h2><p>1、分析工单故障内容，CPU节点1 dev5 link7 FEC指数超标，对应GPU节点2 PPU5 link7 FEC超标。交叉PPU板之后，故障未跟随。交叉SW1和SW3测试后，故障转变为PPU5 link5 FEC超标，故障跟随，由此定位SW侧故障。</p>
-<p>2、根据SW链路物理-逻辑映射图，定位SW1侧inception高速线缆J7-port15，查看pin脚、CX2基座是否弯针受损，并更换线缆。</p>
-<p><img src="/images/65b04bb0_%E5%9B%BE%E7%89%87_317b7b30b6fe5023.png"><img src="https://static.dingtalk.com/media/lQLPJxUUyjfvWrXNAhTNBBywVeH8dCJpw3gK89zgAgREAA_1052_532.png" alt="[图片]"></p>
-<p>3、更换线缆之后，进入CPU U盘系统，ppudbg –device 5 –micnop stat 7，查看PPU5 link7 FEC依旧超标。</p>
-<p><img src="/images/dbde9b75_1797753664065_69394686e678531358f878b286d64c62b39c6079408b5dd36aee73ea41f6e330.png"><img src="/images/80f70e46_1797753711301_5df6916807fbaf163514e810d6a58e370655e15327a7a468f0390e524668521c.png"></p>
-<p>4、更换SW1的SWITCH BOARD，PPU5 link7 FEC恢复正常</p>
-<p><img src="/images/89498f83_v2-917d31f3345a295c07faeb532d7dc2be.png"><img src="/images/8b3b20c6_%E5%9B%BE%E7%89%87_ca3fb59b33ae5744.png"><img src="/images/68d208ee_v2-86deb2f88d58838a7660ae0be1e079fd.png"></p>
+<p><strong>一、故障现象：sw节点链路指示灯全部爆红，ALINK链路异常，进入sw节点U盘系统输入shmcli命令显示device0 not exist!</strong></p>
+<p><img src="/images/a0ff4061_sw_problem01.png"><img src="/images/c5b3d204_swporblem02.png"></p>
+<p><strong>二、定位故障原因：sw节点的switch board故障，更换switch board，故障恢复。</strong></p>
+<p><strong>三、换上新的switch board，进入BMC系统查看固件版本，发现CPLD1固件版本不一致。</strong></p>
+<p><img src="/images/59a03014_sw-fw-old.png"><img src="/images/72f0abf0_sw-fw-new.png"></p>
+<p><strong>四、BMC web界面上传更新CPLD1固件版本，并查看是否更新成功。</strong></p>
+<p><img src="/images/910f637a_bmc-web-fw.png"><img src="/images/222d6140_fw.png"></p>
 
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/30/PPU5%20link7%20FEC%E8%B6%85%E6%A0%87%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" data-id="cmy9ur24t0013ag04gbfh1iq7" data-title="PPU5 link7 FEC超标故障处理" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="http://example.com/2026/12/30/SW%E8%8A%82%E7%82%B9CPLD%E5%9B%BA%E4%BB%B6%E7%89%88%E6%9C%AC%E6%9B%B4%E6%96%B0%E6%93%8D%E4%BD%9C/" data-id="cmy9v619v001330046czngy9k" data-title="SW节点CPLD固件版本更新操作" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -302,7 +297,7 @@ Error_Log:0024 | 2026/11/30 17:37:33 | 0x01030011 | Critical | The CPU 0 tempera
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/30/SW%E8%8A%82%E7%82%B9%E6%9C%8D%E5%8A%A1%E5%99%A8BASE%E5%9F%BA%E6%9D%BFCPU%E8%BF%87%E6%B8%A9%E5%AF%BC%E8%87%B4%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" data-id="cmy9ur24t0015ag04glaqgv9r" data-title="SW节点服务器BASE基板CPU过温导致故障处理" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="http://example.com/2026/12/30/SW%E8%8A%82%E7%82%B9%E6%9C%8D%E5%8A%A1%E5%99%A8BASE%E5%9F%BA%E6%9D%BFCPU%E8%BF%87%E6%B8%A9%E5%AF%BC%E8%87%B4%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" data-id="cmy9v619v00153004b2gr5hhm" data-title="SW节点服务器BASE基板CPU过温导致故障处理" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -383,7 +378,77 @@ Error_Log:38 | 12/02/2026 | 16:01:12 | Processor ICN_SW0_Status | Thermal Trip |
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/30/SW%E8%8A%82%E7%82%B9%E6%9C%8D%E5%8A%A1%E5%99%A8SW%E8%8A%AF%E7%89%87switch%20board%E6%9D%BF%E4%B8%8A%E7%9A%84switch%E4%BA%A4%E6%8D%A2%E8%8A%AF%E7%89%87%E8%BF%87%E6%B8%A9%E5%AF%BC%E8%87%B4%E6%95%85%E9%9A%9C/" data-id="cmy9ur24u0017ag04ansx3s00" data-title="SW节点服务器SW芯片【switch board板上的switch交换芯片】过温导致故障" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="http://example.com/2026/12/30/SW%E8%8A%82%E7%82%B9%E6%9C%8D%E5%8A%A1%E5%99%A8SW%E8%8A%AF%E7%89%87switch%20board%E6%9D%BF%E4%B8%8A%E7%9A%84switch%E4%BA%A4%E6%8D%A2%E8%8A%AF%E7%89%87%E8%BF%87%E6%B8%A9%E5%AF%BC%E8%87%B4%E6%95%85%E9%9A%9C/" data-id="cmy9v619x001730048bojachj" data-title="SW节点服务器SW芯片【switch board板上的switch交换芯片】过温导致故障" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E8%BF%90%E7%BB%B4%E7%AC%94%E8%AE%B0/" rel="tag">运维笔记</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
+    <article id="post-Ubuntu26.04配置静态IP操作" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/30/Ubuntu26.04%E9%85%8D%E7%BD%AE%E9%9D%99%E6%80%81IP%E6%93%8D%E4%BD%9C/" class="article-date">
+  <time class="dt-published" datetime="2026-12-29T16:00:00.000Z" itemprop="datePublished">2026-12-30</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="p-name article-title" href="/2026/12/30/Ubuntu26.04%E9%85%8D%E7%BD%AE%E9%9D%99%E6%80%81IP%E6%93%8D%E4%BD%9C/">Ubuntu26.04配置静态IP操作</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <blockquote>
+<p>来源: <a target="_blank" rel="noopener" href="http://47.93.114.140:8090/archives/ubuntu26.04pei-zhi-jing-tai-ipcao-zuo">http://47.93.114.140:8090/archives/ubuntu26.04pei-zhi-jing-tai-ipcao-zuo</a></p>
+</blockquote>
+<p>1、修改Ubuntu网络配置文件：vim &#x2F;etc&#x2F;netplan&#x2F;00-installer-config.yaml</p>
+<pre><code>network:
+  version: 2                 # Netplan 配置的版本号，固定为 2
+  ethernets:                 # 定义有线以太网接口的配置部分
+    ens32:                   # 你的网卡名称
+      dhcp4: false           # 关闭 IPv4 的 DHCP 自动获取，改为使用静态 IP
+      addresses:             
+        - 192.168.10.100/24  # 设置静态 IP 地址和子网掩码。/24 等同于 255.255.255.0
+      routes:                # 配置路由信息（新版 Ubuntu 推荐用 routes 代替旧的 gateway4）
+        - to: default        # 目标为 default，表示这是默认路由（即所有访问外网的流量都走这里）
+          via: 192.168.10.2  # 网关地址（请确保这是你 VMware 虚拟网络编辑器中真实的网关）
+      nameservers:           # 配置 DNS 服务器
+        addresses: [8.8.8.8, 114.114.114.114] # 8.8.8.8 为谷歌公共DNS，114.114.114.114 为国内常用DNS
+      match:                 # 匹配规则（可选，但保留更稳定）
+        macaddress: 00:0c:29:de:b8:2d # 通过网卡的物理 MAC 地址来绑定这个配置
+      set-name: ens32        # 强制将网卡名称设置为 ens32
+</code></pre>
+<p>2、重加载网络配置文件：sudo netplan apply</p>
+<p>3、测试网络连通性：</p>
+<ul>
+<li>ip a：查看网卡绑定ip</li>
+</ul>
+<p><img src="/images/283bdbfb_%E5%9B%BE%E7%89%87.png"></p>
+<ul>
+<li>ping：查看外网连通性</li>
+</ul>
+<p><img src="/images/53ea2f04_%E5%9B%BE%E7%89%87-xJuv.png"></p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="http://example.com/2026/12/30/Ubuntu26.04%E9%85%8D%E7%BD%AE%E9%9D%99%E6%80%81IP%E6%93%8D%E4%BD%9C/" data-id="cmy9v619x001930048z5s4dvx" data-title="Ubuntu26.04配置静态IP操作" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -456,77 +521,7 @@ Error_Log:54 | 12/22/2026 | 09:45:03 | Temperature GPU3_Temp | Upper Critical go
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/30/Temperature%20GPU3_Temp%E9%AB%98%E6%B8%A9%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" data-id="cmy9ur24u0019ag0476nr1fop" data-title="Temperature GPU3_Temp高温故障处理" class="article-share-link"><span class="fa fa-share">Share</span></a>
-      
-      
-      
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E8%BF%90%E7%BB%B4%E7%AC%94%E8%AE%B0/" rel="tag">运维笔记</a></li></ul>
-
-    </footer>
-  </div>
-  
-</article>
-
-
-
-  
-    <article id="post-Ubuntu26.04配置静态IP操作" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/12/30/Ubuntu26.04%E9%85%8D%E7%BD%AE%E9%9D%99%E6%80%81IP%E6%93%8D%E4%BD%9C/" class="article-date">
-  <time class="dt-published" datetime="2026-12-29T16:00:00.000Z" itemprop="datePublished">2026-12-30</time>
-</a>
-    
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/12/30/Ubuntu26.04%E9%85%8D%E7%BD%AE%E9%9D%99%E6%80%81IP%E6%93%8D%E4%BD%9C/">Ubuntu26.04配置静态IP操作</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <blockquote>
-<p>来源: <a target="_blank" rel="noopener" href="http://47.93.114.140:8090/archives/ubuntu26.04pei-zhi-jing-tai-ipcao-zuo">http://47.93.114.140:8090/archives/ubuntu26.04pei-zhi-jing-tai-ipcao-zuo</a></p>
-</blockquote>
-<p>1、修改Ubuntu网络配置文件：vim &#x2F;etc&#x2F;netplan&#x2F;00-installer-config.yaml</p>
-<pre><code>network:
-  version: 2                 # Netplan 配置的版本号，固定为 2
-  ethernets:                 # 定义有线以太网接口的配置部分
-    ens32:                   # 你的网卡名称
-      dhcp4: false           # 关闭 IPv4 的 DHCP 自动获取，改为使用静态 IP
-      addresses:             
-        - 192.168.10.100/24  # 设置静态 IP 地址和子网掩码。/24 等同于 255.255.255.0
-      routes:                # 配置路由信息（新版 Ubuntu 推荐用 routes 代替旧的 gateway4）
-        - to: default        # 目标为 default，表示这是默认路由（即所有访问外网的流量都走这里）
-          via: 192.168.10.2  # 网关地址（请确保这是你 VMware 虚拟网络编辑器中真实的网关）
-      nameservers:           # 配置 DNS 服务器
-        addresses: [8.8.8.8, 114.114.114.114] # 8.8.8.8 为谷歌公共DNS，114.114.114.114 为国内常用DNS
-      match:                 # 匹配规则（可选，但保留更稳定）
-        macaddress: 00:0c:29:de:b8:2d # 通过网卡的物理 MAC 地址来绑定这个配置
-      set-name: ens32        # 强制将网卡名称设置为 ens32
-</code></pre>
-<p>2、重加载网络配置文件：sudo netplan apply</p>
-<p>3、测试网络连通性：</p>
-<ul>
-<li>ip a：查看网卡绑定ip</li>
-</ul>
-<p><img src="/images/283bdbfb_%E5%9B%BE%E7%89%87.png"></p>
-<ul>
-<li>ping：查看外网连通性</li>
-</ul>
-<p><img src="/images/53ea2f04_%E5%9B%BE%E7%89%87-xJuv.png"></p>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/30/Ubuntu26.04%E9%85%8D%E7%BD%AE%E9%9D%99%E6%80%81IP%E6%93%8D%E4%BD%9C/" data-id="cmy9ur24v001bag04165n9on3" data-title="Ubuntu26.04配置静态IP操作" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="http://example.com/2026/12/30/Temperature%20GPU3_Temp%E9%AB%98%E6%B8%A9%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" data-id="cmy9v619y001b300450jt43xg" data-title="Temperature GPU3_Temp高温故障处理" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -786,7 +781,7 @@ LnkSta: Speed 8GT/s, Width x8
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/30/lspci/" data-id="cmy9ur24w001dag04gw8m7npb" data-title="lspci" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="http://example.com/2026/12/30/lspci/" data-id="cmy9v619z001d300496zpg9pr" data-title="lspci" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -839,7 +834,7 @@ LnkSta: Speed 8GT/s, Width x8
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/30/%E4%B8%8A%E8%8A%82%E7%82%B9GPU%E5%9B%9B%E5%BC%A0PPU%E5%8D%A14/" data-id="cmy9ur24w001fag044iqs87of" data-title="上节点GPU四张PPU卡4" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="http://example.com/2026/12/30/%E4%B8%8A%E8%8A%82%E7%82%B9GPU%E5%9B%9B%E5%BC%A0PPU%E5%8D%A14/" data-id="cmy9v61a1001f30049d4r2g8r" data-title="上节点GPU四张PPU卡4" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -853,9 +848,9 @@ LnkSta: Speed 8GT/s, Width x8
 
 
   
-    <article id="post-下节点GPU13服务器PPU2 link1 inactive故障处理" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+    <article id="post-压测工具使用" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
   <div class="article-meta">
-    <a href="/2026/12/30/%E4%B8%8B%E8%8A%82%E7%82%B9GPU13%E6%9C%8D%E5%8A%A1%E5%99%A8PPU2%20link1%20inactive%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" class="article-date">
+    <a href="/2026/12/30/%E5%8E%8B%E6%B5%8B%E5%B7%A5%E5%85%B7%E4%BD%BF%E7%94%A8/" class="article-date">
   <time class="dt-published" datetime="2026-12-29T16:00:00.000Z" itemprop="datePublished">2026-12-30</time>
 </a>
     
@@ -867,7 +862,7 @@ LnkSta: Speed 8GT/s, Width x8
         
   
     <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/12/30/%E4%B8%8B%E8%8A%82%E7%82%B9GPU13%E6%9C%8D%E5%8A%A1%E5%99%A8PPU2%20link1%20inactive%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/">下节点GPU13服务器PPU2 link1 inactive故障处理</a>
+      <a class="p-name article-title" href="/2026/12/30/%E5%8E%8B%E6%B5%8B%E5%B7%A5%E5%85%B7%E4%BD%BF%E7%94%A8/">压测工具使用</a>
     </h1>
   
 
@@ -876,166 +871,15 @@ LnkSta: Speed 8GT/s, Width x8
     <div class="e-content article-entry" itemprop="articleBody">
       
         <blockquote>
-<p>来源: <a target="_blank" rel="noopener" href="http://47.93.114.140:8090/archives/xia-jie-dian-gpufu-wu-qi-ppu2-link1-inactivegu-zhang-chu-li">http://47.93.114.140:8090/archives/xia-jie-dian-gpufu-wu-qi-ppu2-link1-inactivegu-zhang-chu-li</a></p>
+<p>来源: <a target="_blank" rel="noopener" href="http://47.93.114.140:8090/archives/ya-ce-gong-ju-shi-yong">http://47.93.114.140:8090/archives/ya-ce-gong-ju-shi-yong</a></p>
 </blockquote>
-<h2 id="一、故障内容与现象"><a href="#一、故障内容与现象" class="headerlink" title="一、故障内容与现象"></a>一、故障内容与现象</h2><pre><code>PPU2 异常，整柜重启未恢复，对端sw为A30200Z005R026B020017
-</code></pre>
-<p>1、现场ppu-smi icn -s查看8卡链路状况：ppu2 link1 inactive</p>
-<p><img src="/images/863af684_074b768478d5c280a6e4944e285b9c24c3a297bf0ac7376e8a80e98a7b992958-kzTO.png"></p>
-<p>2、SW5节点ICN链路指示灯LED13爆红，与GPU13 ppu2 link1 inactive相吻合</p>
-<h2 id="二、故障分析处理流程"><a href="#二、故障分析处理流程" class="headerlink" title="二、故障分析处理流程"></a>二、故障分析处理流程</h2><p>1、进入CPU节点U盘系统，ppu-smi icn -s查看链路状况，发现ppu2 link1 inactive。下节点GPU13对应后方SW5节点的链路指示灯LED13爆红</p>
-<p><img src="/images/4e5359ac_%E5%9B%BE%E7%89%87_e9ce4d6758eaf79d.png"></p>
-<p>2、现场采用交叉上下节点的方式，故障现象未跟随，依旧ppu2 link1 active，排除GPU侧故障可能。</p>
-<p><img src="/images/7ac6f663_1797392848537_cd17a255b8c75ac5f2c3b23e871e471d6b3d73c506b074ef17e2258282254b94.png"></p>
-<p>3、GPU13 ppu2 link1 inactive涉及SW侧的逻辑端口+物理线缆指示图</p>
-<p><img src="/images/8779451e_%E5%9B%BE%E7%89%87_902ba3467ba15daf.png"></p>
-<pre><code> shmcli --topo_read
-==================================================================================================================
-/dev/ptgshm0 SHM#0: DID: 0x5010, port mask: 0xffffffffffffffff, guid: 0x02827208c4bcb3c0, lid: 0x00000040
-   port#00 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#01 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#02 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#03 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#04 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#05 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#06 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#07 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#08 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#09 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#10 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#11 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#12 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#13 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#14 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#15 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#16 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#17 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#18 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#19 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#20 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#21 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#22 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#23 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#24 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#25 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#26 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#27 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#28 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#29 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#30 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#31 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#32 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#33 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#34 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#35 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#36 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#37 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#38 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#39 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#40 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#41 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#42 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#43 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#44 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#45 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#46 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#47 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#48 link sts ACTIVE, nbr_type BTV_1_5, nbr_lid 342, nbr_link_num 1, nbr_die_id 0
-   port#49 link sts ACTIVE, nbr_type BTV_1_5, nbr_lid 340, nbr_link_num 1, nbr_die_id 0
-   port#50 link sts ACTIVE, nbr_type BTV_1_5, nbr_lid 343, nbr_link_num 1, nbr_die_id 0
-   port#51 link sts ACTIVE, nbr_type BTV_1_5, nbr_lid 341, nbr_link_num 1, nbr_die_id 0
-   port#52 link sts ACTIVE, nbr_type BTV_1_5, nbr_lid 321, nbr_link_num 1, nbr_die_id 0
-   port#53 link sts ACTIVE, nbr_type BTV_1_5, nbr_lid 1023, nbr_link_num 1, nbr_die_id 0
-   port#54 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#55 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#56 link sts ACTIVE, nbr_type BTV_1_5, nbr_lid 320, nbr_link_num 1, nbr_die_id 0
-   port#57 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#58 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#59 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#60 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#61 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#62 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#63 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-</code></pre>
-<p><img src="/images/35c17f43_34b7cdf828e44d8587b049f34450d46e.png"><img src="/images/2db9e905_d34d7ffe3b334d9182a14016d98d21f5.png"><img src="/images/b59a8040_132cc506d9e145549d686d173d1c702b-WCji.png"></p>
-<p>现场排查GPU13 Board2 inception J29、J30线缆，发现J29针脚歪曲，CX2 基座针脚不在一条直线上，ICN1 port口针脚正常。更换cable+PPU2板。故障现象依旧存在。</p>
-<p>3、排查SW5侧故障，查看SW5节点inception线缆J9和port4口，发现针脚脚和CX2基座没有形变，更换J9线缆，故障恢复，链路指示灯正常。判定为J9线缆损坏。</p>
-<p><img src="/images/677fc28f_05bbba8bfc170453ccc474ae8952d45b0fee20dd3ace33bde958214bd7689952.png"></p>
-<pre><code>shmcli --topo_read
-==================================================================================================================
-/dev/ptgshm0 SHM#0: DID: 0x5010, port mask: 0xffffffffffffffff, guid: 0x02827208c4bcb3c0, lid: 0x00000040
-   port#00 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#01 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#02 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#03 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#04 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#05 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#06 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#07 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#08 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#09 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#10 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#11 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#12 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#13 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#14 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#15 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#16 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#17 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#18 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#19 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#20 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#21 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#22 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#23 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#24 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#25 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#26 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#27 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#28 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#29 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#30 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#31 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#32 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#33 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#34 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#35 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#36 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#37 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#38 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#39 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#40 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#41 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#42 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#43 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#44 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#45 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#46 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#47 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#48 link sts INIT, nbr_type BTV_1_5, nbr_lid 342, nbr_link_num 1, nbr_die_id 0
-   port#49 link sts INIT, nbr_type BTV_1_5, nbr_lid 340, nbr_link_num 1, nbr_die_id 0
-   port#50 link sts INIT, nbr_type BTV_1_5, nbr_lid 343, nbr_link_num 1, nbr_die_id 0
-   port#51 link sts INIT, nbr_type BTV_1_5, nbr_lid 341, nbr_link_num 1, nbr_die_id 0
-   port#52 link sts INIT, nbr_type BTV_1_5, nbr_lid 321, nbr_link_num 1, nbr_die_id 0
-   port#53 link sts INIT, nbr_type BTV_1_5, nbr_lid 1023, nbr_link_num 1, nbr_die_id 0
-   port#54 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#55 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#56 link sts INIT, nbr_type BTV_1_5, nbr_lid 320, nbr_link_num 1, nbr_die_id 0
-   port#57 link sts INIT, nbr_type BTV_1_5, nbr_lid 1023, nbr_link_num 1, nbr_die_id 0
-   port#58 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#59 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#60 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#61 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#62 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#63 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-==========================================================
-</code></pre>
-<p><img src="/images/c5acbfa9_e3eedf0857b2b3e24220cb0db6d50b95d01301a1cbd7adb0eb316601491833aa.png"><img src="/images/d4f7406e_lQDPJwmT2I-QoV3NAkDNBP-wsLVCsYOSwKYK8VKyYG2zAA_1279_576.jpg"></p>
+<p>AI PE盘系统，sda4分区放着fieldiag压测的包<br>1.挂载分区到mnt目录： mount &#x2F;dev&#x2F;sda4 &#x2F;mnt<br>2.解压fieldiag的包： tar zxvf fieldiag_btv1.5.tar.gz<br>3.进入解压好的目录中并添加环境变量： cd fieldiag source .&#x2F;envsetup.sh  </p>
+<p><img src="/images/ccfe163c_df4b9808108540559541190c4fe36021.png"></p>
 
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/30/%E4%B8%8B%E8%8A%82%E7%82%B9GPU13%E6%9C%8D%E5%8A%A1%E5%99%A8PPU2%20link1%20inactive%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" data-id="cmy9ur24x001hag0415fte061" data-title="下节点GPU13服务器PPU2 link1 inactive故障处理" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="http://example.com/2026/12/30/%E5%8E%8B%E6%B5%8B%E5%B7%A5%E5%85%B7%E4%BD%BF%E7%94%A8/" data-id="cmy9v61a2001h30040qz8hsdy" data-title="压测工具使用" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -1087,7 +931,7 @@ LnkSta: Speed 8GT/s, Width x8
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/30/%E5%8F%B0%E8%BE%BECMC%E7%BD%91%E5%8F%A3%E5%A4%B1%E6%95%88%EF%BC%8Cgateway%E6%B8%A9%E5%BA%A6%E6%8E%A2%E6%B5%8BNA%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" data-id="cmy9ur24x001jag0413et08n8" data-title="台达CMC网口失效，gateway温度探测NA故障处理" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="http://example.com/2026/12/30/%E5%8F%B0%E8%BE%BECMC%E7%BD%91%E5%8F%A3%E5%A4%B1%E6%95%88%EF%BC%8Cgateway%E6%B8%A9%E5%BA%A6%E6%8E%A2%E6%B5%8BNA%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" data-id="cmy9v61a3001j3004b03199u0" data-title="台达CMC网口失效，gateway温度探测NA故障处理" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -1149,7 +993,7 @@ LnkSta: Speed 8GT/s, Width x8
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/30/%E6%9C%8D%E5%8A%A1%E5%99%A8BMC%E4%B8%B2%E5%8F%A3%E4%B8%8E%E7%BD%91%E5%8F%A3%E5%B8%A6%E5%A4%96%E7%AE%A1%E7%90%86%E5%85%A8%E8%A7%A3%E6%9E%90/" data-id="cmy9ur24x001lag04a1qq2zqz" data-title="服务器BMC串口与网口：带外管理全解析" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="http://example.com/2026/12/30/%E6%9C%8D%E5%8A%A1%E5%99%A8BMC%E4%B8%B2%E5%8F%A3%E4%B8%8E%E7%BD%91%E5%8F%A3%E5%B8%A6%E5%A4%96%E7%AE%A1%E7%90%86%E5%85%A8%E8%A7%A3%E6%9E%90/" data-id="cmy9v61a3001l3004bgdtbbzu" data-title="服务器BMC串口与网口：带外管理全解析" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -1217,7 +1061,11 @@ LnkSta: Speed 8GT/s, Width x8
           </li>
         
           <li>
-            <a href="/2026/12/30/GPU1_HBM_Temp%E3%80%81GPU2_HBM_Temp%E9%AB%98%E6%B8%A9%E5%BC%82%E5%B8%B8%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/">GPU1_HBM_Temp、GPU2_HBM_Temp高温异常故障处理</a>
+            <a href="/2026/12/30/BMC%E7%B3%BB%E7%BB%9FIPMITOOL%E5%B7%A5%E5%85%B7%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B/">BMC系统IPMITOOL工具使用教程</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/30/CPLD%EF%BC%88Complex%20Programmable%20Logic%20Device%20(%E5%A4%8D%E6%9D%82%E5%8F%AF%E7%BC%96%E7%A8%8B%E9%80%BB%E8%BE%91%E5%99%A8%E4%BB%B6)%EF%BC%89/">CPLD（Complex Programmable Logic Device (复杂可编程逻辑器件)）</a>
           </li>
         
           <li>
@@ -1226,10 +1074,6 @@ LnkSta: Speed 8GT/s, Width x8
         
           <li>
             <a href="/2026/12/30/GPU%E8%8A%82%E7%82%B9BMC%20SEL%20SW1%E4%BA%A4%E6%8D%A2%E8%8A%AF%E7%89%87Cable%E8%BF%9E%E6%8E%A5Incorrect%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/">GPU节点BMC SEL SW1交换芯片Cable连接Incorrect故障处理</a>
-          </li>
-        
-          <li>
-            <a href="/2026/12/30/GPU%E8%8A%82%E7%82%B9PPU%20I2C%20not%20supported%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/">GPU节点PPU I2C not supported故障处理</a>
           </li>
         
       </ul>

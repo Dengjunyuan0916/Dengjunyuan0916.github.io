@@ -71,9 +71,9 @@
       <div class="outer">
         <section id="main">
   
-    <article id="post-IPMITOOL排查CLIPSEN故障思路流程" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+    <article id="post-GPU节点PPU I2C not supported故障处理" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
   <div class="article-meta">
-    <a href="/2026/12/30/IPMITOOL%E6%8E%92%E6%9F%A5CLIPSEN%E6%95%85%E9%9A%9C%E6%80%9D%E8%B7%AF%E6%B5%81%E7%A8%8B/" class="article-date">
+    <a href="/2026/12/30/GPU%E8%8A%82%E7%82%B9PPU%20I2C%20not%20supported%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" class="article-date">
   <time class="dt-published" datetime="2026-12-29T16:00:00.000Z" itemprop="datePublished">2026-12-30</time>
 </a>
     
@@ -85,7 +85,7 @@
         
   
     <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/12/30/IPMITOOL%E6%8E%92%E6%9F%A5CLIPSEN%E6%95%85%E9%9A%9C%E6%80%9D%E8%B7%AF%E6%B5%81%E7%A8%8B/">IPMITOOL排查CLIPSEN故障思路流程</a>
+      <a class="p-name article-title" href="/2026/12/30/GPU%E8%8A%82%E7%82%B9PPU%20I2C%20not%20supported%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/">GPU节点PPU I2C not supported故障处理</a>
     </h1>
   
 
@@ -94,89 +94,49 @@
     <div class="e-content article-entry" itemprop="articleBody">
       
         <blockquote>
-<p>来源: <a target="_blank" rel="noopener" href="http://47.93.114.140:8090/archives/ipmitoolpai-cha-clipsengu-zhang-si-lu-liu-cheng">http://47.93.114.140:8090/archives/ipmitoolpai-cha-clipsengu-zhang-si-lu-liu-cheng</a></p>
+<p>来源: <a target="_blank" rel="noopener" href="http://47.93.114.140:8090/archives/gpujie-dian-i2c-not-supportedgu-zhang-chu-li">http://47.93.114.140:8090/archives/gpujie-dian-i2c-not-supportedgu-zhang-chu-li</a></p>
 </blockquote>
-<h3 id="1-ipmitool-sel-list（System-Event-Log-系统事件日志）"><a href="#1-ipmitool-sel-list（System-Event-Log-系统事件日志）" class="headerlink" title="1.ipmitool sel list（System Event Log 系统事件日志）"></a><strong>1.</strong><code>ipmitool sel list</code><strong>（System Event Log 系统事件日志）</strong></h3><ul>
-<li><p><strong>作用</strong> ：查看<strong>历史硬件告警和事件记录</strong> （SEL 日志）。</p>
-</li>
-<li><p><strong>适用场景</strong> ：<strong>排查故障、追溯历史</strong> 。当服务器重启、宕机、掉卡，或者你需要知道过去发生过什么硬件故障时，看这个。</p>
-</li>
-<li><p><strong>输出内容</strong> ：包含时间戳、事件类型、严重级别。比如：某年某月某日某时，风扇转速过低、某插槽内存报错、电源模块掉电等。</p>
-</li>
-<li><p><strong>特点</strong> ：它记录的是<strong>“发生过的事情”</strong> ，是一个带时间线的日志本。</p>
-<p>0021 | 1970&#x2F;01&#x2F;01 00:00:23 | 0x01000001 | OK | The CPU 0 inserted (Device Present). | Asserted<br>0022 | 1970&#x2F;01&#x2F;01 00:00:24 | 0x08000021 | OK | The OS System ACPI power state is off. | Asserted<br>0023 | 1970&#x2F;01&#x2F;01 00:00:28 | 0x09000001 | OK | The BMC start&#x2F;restart detected, Restart Cause is: AC power on, Cmd channel: unknown. | Asserted<br>0024 | 1970&#x2F;01&#x2F;01 00:00:31 | 0x07000001 | OK | The PSU 1 inserted (Device Present). | Asserted<br>0025 | 1970&#x2F;01&#x2F;01 00:00:35 | 0x0A030011 | OK | The Chassis IOBoard_Present inserted (Device Present). | Asserted<br>0026 | 1970&#x2F;01&#x2F;01 00:00:35 | 0x0A030011 | OK | The Chassis OCMBoard_Present inserted (Device Present). | Asserted<br>0027 | 1970&#x2F;01&#x2F;01 00:00:35 | 0x0A030011 | OK | The Chassis SWBoard_Present inserted (Device Present). | Asserted<br>0028 | 1970&#x2F;01&#x2F;01 00:00:53 | 0x0A030001 | Major | The CLIPSEN cable is incorrectly connected, error info: 1. | Asserted<br>0029 | 1970&#x2F;01&#x2F;01 00:01:01 | 0x08000003 | OK | The OS System ACPI power state is on. | Asserted<br>0030 | 1970&#x2F;01&#x2F;01 00:01:01 | 0x08000027 | OK | The Host System start&#x2F;restart detected, Restart Cause: automatic power-up on AC being applied due to ‘always restore’ power restore policy with 21s delay, Cmd channel: unknown. | Asserted<br>0031 | 1970&#x2F;01&#x2F;01 00:01:45 | 0x08000001 | OK | The OS System start&#x2F;restart detected (BIOS startup completed), Restart Cause: automatic power-up on AC being applied due to ‘always restore’ power restore policy with 21s delay, Cmd channel: unknown. | Asserted<br>0032 | 2026&#x2F;11&#x2F;01 09:58:43 | 0x09000007 | OK | The BMC time was changed from 1970-01-01T00:02:02+00:00 to 2026-11-01T09:58:43+00:00, synchronized with APML. | Asserted</p>
-</li>
-</ul>
-<p>从中可以查出故障根源：</p>
-<pre><code>0028 | 1970/01/01 00:00:53 | 0x0A030001 | Major | The CLIPSEN cable is incorrectly connected, error info: 1. | Asserted
+<h2 id="一、故障内容"><a href="#一、故障内容" class="headerlink" title="一、故障内容"></a>一、故障内容</h2><pre><code>Error_Time:2026-12-10 04:01:17
+Error_Creator:cruiser
+Error_Code:LJ_JINLUN_HW_02
+Error_Data_Source:JINLUN_ACCESS
+Error_Log:003-000-0-000000000050 connectivity 0001:5d:00.0 I2C not supported, ref log: /usr/local/sbin/fieldiag/ppu/logs-20261209-072445/output_connectivity_i2c_ppudbg_1.log;003-000-0-000000000050 connectivity 0001:1e:00.0 I2C not supported, ref log: /usr/local/sbin/fieldiag/ppu/logs-20261209-072445/output_connectivity_i2c_ppudbg_2.log;003-000-0-000000000050 connectivity 0001:5d:00.0 I2C not supported, ref log: /usr/local/sbin/fieldiag/ppu/logs-20261209-224406/output_connectivity_i2c_ppudbg_1.log;003-000-0-000000000050 connectivity 0001:1e:00.0 I2C not supported, ref log: /usr/local/sbin/fieldiag/ppu/logs-20261209-224406/output_connectivity_i2c_ppudbg_2.log
 </code></pre>
-<h3 id="2-ipmitool-sensor-list（传感器详细列表）"><a href="#2-ipmitool-sensor-list（传感器详细列表）" class="headerlink" title="2.ipmitool sensor list（传感器详细列表）"></a><strong>2.</strong><code>ipmitool sensor list</code><strong>（传感器详细列表）</strong></h3><ul>
-<li><p><strong>作用</strong> ：查看所有传感器的<strong>详细读数、状态和阈值（门限）</strong> 。</p>
-</li>
-<li><p><strong>适用场景</strong> ：<strong>判断当前是否处于临界状态</strong> 。当你想知道“现在的温度到底有多高？离报警还有多少度？”时，看这个。</p>
-</li>
-<li><p><strong>输出内容</strong> ：信息最全。会显示当前读数、当前状态（如 ok, nc 非临界, cr 临界）、以及下限、警告上限、严重上限等具体数值。</p>
-</li>
-<li><p><strong>特点</strong> ：它带出了<strong>“警戒线”</strong> 。</p>
-<p>PSU1_Out_Current | 34.000     | Amps       | ok    | na        | na        | na        | na        | na        | na<br>FAN1_PWM         | 26.000     | percent    | ok    | na        | na        | na        | na        | na        | na<br>FAN2_PWM         | 26.000     | percent    | ok    | na        | na        | na        | na        | na        | na<br>FAN3_PWM         | 26.000     | percent    | ok    | na        | na        | na        | na        | na        | na<br>FAN1_F_RPM       | 7650.000   | RPM        | ok    | na        | 450.000   | na        | na        | na        | na<br>FAN1_R_RPM       | 6300.000   | RPM        | ok    | na        | 450.000   | na        | na        | na        | na<br>FAN2_F_RPM       | 7500.000   | RPM        | ok    | na        | 450.000   | na        | na        | na        | na<br>FAN2_R_RPM       | 6300.000   | RPM        | ok    | na        | 450.000   | na        | na        | na        | na<br>FAN3_F_RPM       | 7650.000   | RPM        | ok    | na        | 450.000   | na        | na        | na        | na<br>FAN3_R_RPM       | 6300.000   | RPM        | ok    | na        | 450.000   | na        | na        | na        | na<br>HotSwap1_In_Powe | 408.800    | Watts      | ok    | na        | na        | na        | na        | na        | na<br>P12V_Fan_Power   | 3.000      | Watts      | ok    | na        | na        | na        | na        | na        | na<br>SW0_Power        | 292.730    | Watts      | ok    | na        | na        | na        | na        | na        | na<br>Total_Power      | 413.000    | Watts      | ok    | na        | na        | na        | na        | na        | na<br>CLIP_SEN_N_TEMP  | -43.000    | degrees C  | ok    | na        | na        | na        | na        | 95.000    | na<br>CLIP_SEN_P_TEMP  | -46.000    | degrees C  | ok    | na        | na        | na        | na        | 95.000    | na<br>CLIP_Zone_Temp   | 39.000     | degrees C  | ok    | na        | na        | na        | na        | 70.000    | na<br>CPU0_Temp        | 76.000     | degrees C  | ok    | na        | na        | na        | na        | 95.000    | na<br>DIMMG0_Temp      | 45.000     | degrees C  | ok    | na        | na        | na        | na        | 85.000    | na<br>Inlet_Temp       | 36.000     | degrees C  | ok    | na        | na        | na        | na        | 50.000    | na<br>M2_Zone0_Temp    | 39.000     | degrees C  | ok    | na        | na        | na        | na        | 70.000    | na<br>M2_Zone1_Temp    | 40.000     | degrees C  | ok    | na        | na        | na        | na        | 70.000    | na<br>OCM_Board_Temp   | 45.000     | degrees C  | ok    | na        | na        | na        | na        | 70.000    | na<br>OCM_VR_MISC_Temp | 65.000     | degrees C  | ok    | na        | na        | na        | na        | 100.000   | na<br>OCM_VR_SOC_Temp  | 52.000     | degrees C  | ok    | na        | na        | na        | na        | 100.000   | na<br>OCM_VR_VDDCR_Tem | 66.000     | degrees C  | ok    | na        | na        | na        | na        | 100.000   | na<br>Outlet_Temp      | 46.000     | degrees C  | ok    | na        | na        | na        | na        | 70.000    | na<br>Outlet_Temp1     | 46.000     | degrees C  | ok    | na        | na        | na        | na        | na        | na<br>Outlet_Temp2     | 45.000     | degrees C  | ok    | na        | na        | na        | na        | na        | na<br>PSU1_Temp        | 51.000     | degrees C  | ok    | na        | na        | na        | na        | 120.000   | na<br>PSU1_Zone_Temp   | 44.000     | degrees C  | ok    | na        | na        | na        | na        | 70.000    | na<br>SW0_Temp         | 55.000     | degrees C  | ok    | na        | na        | na        | na        | 105.000   | na<br>SW0_VR_1V2_LRM_T | 66.000     | degrees C  | ok    | na        | na        | na        | na        | 100.000   | na<br>SW0_VR_SOC_Temp  | 50.000     | degrees C  | ok    | na        | na        | na        | na        | 100.000   | na<br>SW0_VR_V75_LRM_T | 64.000     | degrees C  | ok    | na        | na        | na        | na        | 100.000   | na<br>SW0_VR_VDDFIX_Te | 65.000     | degrees C  | ok    | na        | na        | na        | na        | 100.000   | na<br>BMC_CPU          | 13.328     | percent    | ok    | na        | na        | na        | na        | na        | na<br>BMC_Memory       | 16.856     | percent    | ok    | na        | na        | na        | na        | na        | na<br>BMC_Storage_RW   | 3.920      | percent    | ok    | na        | na        | na        | na        | na        | na<br>BMC_Storage_eMMC | 0.000      | percent    | ok    | na        | na        | na        | na        | na        | na<br>BMC_eMMC_Life    | 0.000      | percent    | ok    | na        | na        | na        | na        | 88.984    | na<br>BMC_eMMC_WrRate  | 0.000      | percent    | ok    | na        | na        | na        | na        | na        | na<br>F_P12V_STBY_Base | 0.078      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>F_P12V_VCC_OCM   | 0.078      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>F_P12V_VCC_SW    | 0.078      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>HotSwap1_In_Volt | 55.460     | Volts      | ok    | na        | 48.380    | na        | na        | 59.000    | na<br>P0V75_STBY_MISC  | 0.780      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P0V85_VCC_AVDD   | 0.858      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P1V0_VCC         | 1.014      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P1V1_VCC_VDDIO_M | 1.092      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P1V2_VCC_PCIE    | 1.170      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P1V8_STBY        | 1.872      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P1V8_STBY_CPLD   | 1.794      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P1V8_VCC         | 1.794      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P1V8_VCC_CLK     | 1.794      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P1V8_VCC_DVDD    | 1.794      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P1V8_VCC_EFUSE   | 1.794      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P3V3_STBY        | 3.354      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P3V3_STBY_OCM    | 3.314      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P3V3_STBY_SW     | 3.314      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P3V3_VCC         | 3.354      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P3V3_VCC_CLK     | 3.299      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P3V3_VCC_CLK_SW  | 3.276      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P3V3_VCC_M2      | 3.314      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P3V_BAT          | 3.053      | Volts      | ok    | na        | 1.993     | na        | na        | na        | na<br>P5V_STBY         | 4.995      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P5V_VCC          | 4.992      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P5V_VCC_SW       | 4.992      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P5V_VCC_USB      | 4.972      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P12V_STBY_OCM    | 12.070     | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P12V_VCC         | 12.090     | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P12V_VCC_CONN    | 12.090     | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P12V_VCC_ETC     | 12.070     | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P54V_CLIP_SEN_N  | 1.581      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P54V_CLIP_SEN_P  | 1.588      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>PSU1_In_Voltage  | 55.460     | Volts      | ok    | na        | na        | na        | na        | na        | na<br>PSU1_Out_Voltage | 12.234     | Volts      | ok    | na        | 10.196    | na        | na        | 14.096    | na<br>SYS_12V_0        | 12.070     | Volts      | ok    | na        | 10.795    | na        | na        | 13.515    | na<br>CXL_Status       | 0x0        | discrete   | 0x0000| na        | na        | na        | na        | na        | na<br>PCIE_Status      | 0x0        | discrete   | 0x0000| na        | na        | na        | na        | na        | na<br>CLIPSEN_Present  | 0x0        | discrete   | 0x0200| na        | na        | na        | na        | na        | na<br>IOBoard_Present  | 0x0        | discrete   | 0x0100| na        | na        | na        | na        | na        | na<br>OCMBoard_Present | 0x0        | discrete   | 0x0100| na        | na        | na        | na        | na        | na<br>SWBoard_Present  | 0x0        | discrete   | 0x0100| na        | na        | na        | na        | na        | na<br>Switch0_Leak     | 0x0        | discrete   | 0x0000| na        | na        | na        | na        | na        | na<br>CPU0_PROC_Hot    | 0x0        | discrete   | 0x0000| na        | na        | na        | na        | na        | na<br>CPU0_Memory_Hot  | 0x0        | discrete   | 0x0000| na        | na        | na        | na        | na        | na<br>CPU0_Memory_Trip | 0x0        | discrete   | 0x0000| na        | na        | na        | na        | na        | na<br>BMC_Boot_Up      | 0x0        | discrete   | 0x0200| na        | na        | na        | na        | na        | na<br>Button_Pressed   | 0x0        | discrete   | 0x0000| na        | na        | na        | na        | na        | na<br>CPU0_Status      | 0x0        | discrete   | 0x8000| na        | na        | na        | na        | na        | na<br>ACPI_PWR_Status  | 0x0        | discrete   | 0x0100| na        | na        | na        | na        | na        | na<br>IPMI_Watchdog    | 0x0        | discrete   | 0x0100| na        | na        | na        | na        | na        | na<br>DIMM000_Status   | 0x0        | discrete   | 0x0000| na        | na        | na        | na        | na        | na<br>OCM_Power_Error  | 0x0        | discrete   | 0x0000| na        | na        | na        | na        | na        | na<br>Switch_Power_Err | 0x0        | discrete   | 0x0000| na        | na        | na        | na        | na        | na<br>ICN_SW0_Status   | 0x0        | discrete   | 0x8000| na        | na        | na        | na        | na        | na<br>Power_Drop       | 0x0        | discrete   | 0x0000| na        | na        | na        | na        | na        | na<br>Power_Timeout    | 0x0        | discrete   | 0x0000| na        | na        | na        | na        | na        | na<br>BIOS_POST_Status | 0x0        | discrete   | 0x0000| na        | na        | na        | na        | na        | na<br>BIOS_Boot_Up     | 0x0        | discrete   | 0x0100| na        | na        | na        | na        | na        | na<br>System_Restart   | 0x0        | discrete   | 0x8000| na        | na        | na        | na        | na        | na<br>SEL_Status       | 0x0        | discrete   | 0x0000| na        | na        | na        | na        | na        | na<br>PS1_Status       | 0x0        | discrete   | 0x0100| na        | na        | na        | na        | na        | na<br>System_Health    | 0x0        | discrete   | 0x0000| na        | na        | na        | na        | na        | na<br>CPU0_Power       | 30.000     | Watts      | ok    | na        | na        | na        | na        | na        | na</p>
-</li>
-</ul>
-<p>从 中也可以看到故障根源：</p>
-<pre><code>CLIPSEN_Present  | 0x0        | discrete   | 0x0200| na        | na        | na        | na        | na        | na        
-</code></pre>
-<p><code>CLIPSEN_Present</code><strong>（线缆在位&#x2F;状态传感器）</strong></p>
-<p>这是一个<strong>“告警型”</strong> 的离散传感器，用于监控机箱内部特定线缆的物理连接状态。当线缆卡扣松动或信号异常时，它会触发相应的状态位告警。</p>
+<p><strong>I2C（Inter-Integrated Circuit）总线是一种非常经典的两线式串行通信总线【总线地址】</strong></p>
 <ul>
-<li><p><code>0x0100</code><strong>（Bit 0 置位）</strong> ：<strong>正常状态</strong> 。代表线缆连接正确、卡扣已锁紧，硬件在位正常。</p>
+<li><p>SDA（Serial Data）：串行数据线，负责传输实际的数据。</p>
 </li>
-<li><p><code>0x0200</code><strong>（Bit 1 置位）</strong> ：<strong>故障状态（Major）</strong> 。代表系统检测到线缆连接错误或物理故障，通常会伴随SEL 日志中的严重告警（<code>incorrectly connected</code>）。</p>
+<li><p>SCL（Serial Clock）：串行时钟线，负责提供同步时钟信号，告诉双方什么时候该发数据、什么时候该读数据。</p>
 </li>
 </ul>
-<h3 id="🛠️-实操排查步骤"><a href="#🛠️-实操排查步骤" class="headerlink" title="🛠️ 实操排查步骤"></a><strong>🛠️ 实操排查步骤</strong></h3><h4 id="第一步：找板端插座（在-Switch-交换板上）"><a href="#第一步：找板端插座（在-Switch-交换板上）" class="headerlink" title="第一步：找板端插座（在 Switch 交换板上）"></a><strong>第一步：找板端插座（在 Switch 交换板上）</strong></h4><ol>
-<li><p><strong>安全准备</strong> ：整机彻底下电、拔掉所有电源线、戴好防静电手环。</p>
+<p><strong>I2C总线在服务器里承担的作用</strong></p>
+<ul>
+<li><p>读取 FRU 信息：FRU（Field Replaceable Unit）芯片里存着硬件（如 PPU 板卡、电源、风扇）的 SN 码、PN 号、生产日期等。BMC 就是通过 I2C 去读这些信息的。你之前遇到的 ppudbg –fruop dump 读不到信息，底层就是通过 I2C 去访问 FRU 芯片时失败了。</p>
 </li>
-<li><p><strong>拆卸</strong> ：将 Switch 交换板抽出，拆掉上盖。</p>
+<li><p>监控传感器：读取温度、电压、电流等传感器的实时数据。</p>
 </li>
-<li><p><strong>定位 PCB 丝印</strong> ：在 <code>IOBoard</code> 和 <code>OCM</code> 的在位检测插座旁边，找丝印为 <code>CLIPSEN</code> 的插座。</p>
+<li><p>带外管理：在操作系统未启动时，BMC 通过 I2C 管理网卡、RAID 卡、GPU 卡等 PCIe 设备。</p>
 </li>
-<li><p><strong>外观特征</strong> ：这是一个<strong>极小的卧式 4-pin 插座</strong> （PH2.0 规格）。</p>
+</ul>
+<p><strong>“I2C not supported”故障产生的原因</strong></p>
+<ul>
+<li><p>总线锁死（Bus Hang）：如果某个设备在通信时突然掉电、异常复位，或者受到电磁干扰，它可能会一直把 SDA 线拉低，导致整条总线被“锁死”，其他设备都无法通信。你通过 AC 拔插彻底断电，就是让所有设备复位，从而释放了被锁死的总线。</p>
 </li>
-</ol>
-<h4 id="第二步：顺藤摸瓜找探头（在机箱侧壁）"><a href="#第二步：顺藤摸瓜找探头（在机箱侧壁）" class="headerlink" title="第二步：顺藤摸瓜找探头（在机箱侧壁）"></a><strong>第二步：顺藤摸瓜找探头（在机箱侧壁）</strong></h4><ol>
-<li><p><strong>追踪排线</strong> ：从插座拔出排线，顺着线找（通常扎在理线卡扣里）。</p>
+<li><p>设备不支持：有些 PCIe 设备（比如某些第三方 GPU 卡）的固件并没有实现 I2C 管理协议，BMC 去读的时候就会返回“not supported”。</p>
 </li>
-<li><p><strong>找到探头</strong> ：线缆尽头是一个<strong>黑色小塑料夹</strong> ，卡在机箱侧壁或风扇框的钣金卡槽上（用来测进风口&#x2F;机箱温度）。</p>
+<li><p>初始化时序问题：设备上电顺序或初始化时间不一致，导致 BMC 去读的时候，设备还没准备好（这就是为什么重启能解决）。</p>
 </li>
-<li><p><strong>位置排除</strong> ：它贴在金属钣金上，<strong>不在</strong> CPU 或交换芯片内部。</p>
-</li>
-</ol>
-<hr>
-<h3 id="🔍-重点排查（该机型的高发故障点）"><a href="#🔍-重点排查（该机型的高发故障点）" class="headerlink" title="🔍 重点排查（该机型的高发故障点）"></a><strong>🔍 重点排查（该机型的高发故障点）</strong></h3><p>如果你找到了这根线，请重点检查以下 4 个部位：</p>
-<ol>
-<li><p><strong>查插头</strong> ：针脚是否弯曲、退针？是否没按到底（虚接）？</p>
-</li>
-<li><p><strong>查线缆</strong> ：排线是否被风扇框或钣金<strong>挤压破皮</strong> ？是否被扎带拉得太紧导致线芯脱出？</p>
-</li>
-<li><p><strong>查探头</strong> ：探头端的塑料卡扣是否断裂？如果探头悬空，BMC 就会报 <code>error:1</code> 错误。</p>
-</li>
-<li><p><strong>查插座</strong> ：PCB 板端的插座是否有氧化或虚焊。</p>
-</li>
-</ol>
-<hr>
-<h3 id="💡-维修后验证"><a href="#💡-维修后验证" class="headerlink" title="💡 维修后验证"></a><strong>💡 维修后验证</strong></h3><p>处理完毕后（重新插紧或更换排线）：</p>
-<ol>
-<li><p>重新上电（AC 通电）。</p>
-</li>
-<li><p>登录系统执行 <code>ipmitool sel clear</code> 清除历史日志。</p>
-</li>
-<li><p>观察 <code>ipmitool sensor list | grep CLIPSEN</code>，状态应变回正常的 <code>0x0100</code>，且 <code>sel list</code> 不再报 <code>Major</code></p>
-</li>
-</ol>
+</ul>
+<h2 id="二、故障现象"><a href="#二、故障现象" class="headerlink" title="二、故障现象"></a>二、故障现象</h2><p><strong>ppudbg –fruop dump –device 1 、ppudbg –fruop dump –device 2读取并输出系统中第 2 号 PPU（AI 加速卡&#x2F;GPU）设备的 FRU（现场可更换单元）信息****失败</strong></p>
+<p><img src="/images/5e7eab96_%E5%9B%BE%E7%89%87_ec17d2f5db7eb4b1.png"></p>
+<h2 id="三、故障处理"><a href="#三、故障处理" class="headerlink" title="三、故障处理"></a>三、故障处理</h2><p><strong>拔插AC重启GPU节点，<strong><strong>ppudbg –fruop dump –device 1 、ppudbg –fruop dump –device 2读取并输出系统中第 2 号 PPU（AI 加速卡&#x2F;GPU）设备的 FRU（现场可更换单元）信息</strong></strong>成功</strong></p>
+<p><img src="/images/11925f44_0c20533b605cf762ad0d4fd36185e5a9c2b4ec3952422fd09b23efe1b356e292.png"></p>
+<h2 id="四、故障分析总结"><a href="#四、故障分析总结" class="headerlink" title="四、故障分析总结"></a>四、故障分析总结</h2><p><strong>GPU节点BMC想通过 I2C 找 PPU 板卡要 SN 码，但因为总线临时卡死或初始化没完成，没要到，结果 AC 断电重启后，通信链路重新建立，就要到了。****是一起偶发性通信故障，而非硬件永久损坏。</strong></p>
 
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/30/IPMITOOL%E6%8E%92%E6%9F%A5CLIPSEN%E6%95%85%E9%9A%9C%E6%80%9D%E8%B7%AF%E6%B5%81%E7%A8%8B/" data-id="cmy9ur24o000jag04gmt6aqn4" data-title="IPMITOOL排查CLIPSEN故障思路流程" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="http://example.com/2026/12/30/GPU%E8%8A%82%E7%82%B9PPU%20I2C%20not%20supported%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" data-id="cmy9v619i000j3004g2rj6l99" data-title="GPU节点PPU I2C not supported故障处理" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -317,7 +277,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/30/ICN%E9%93%BE%E8%B7%AF%E8%A7%A3%E6%9E%90%EF%BC%8CSW%E8%8A%82%E7%82%B9%E4%B8%8EGPU%E4%BE%A7%E8%8A%82%E7%82%B9PPU%E5%8D%A1%E7%BB%84%E6%88%90%E7%9A%84ICN%E9%93%BE%E8%B7%AF%E5%AF%B9%E5%BA%94%E5%85%B3%E7%B3%BB/" data-id="cmy9ur24o000lag04el6gds04" data-title="ICN链路解析，SW节点与GPU侧节点PPU卡组成的ICN链路对应关系" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="http://example.com/2026/12/30/ICN%E9%93%BE%E8%B7%AF%E8%A7%A3%E6%9E%90%EF%BC%8CSW%E8%8A%82%E7%82%B9%E4%B8%8EGPU%E4%BE%A7%E8%8A%82%E7%82%B9PPU%E5%8D%A1%E7%BB%84%E6%88%90%E7%9A%84ICN%E9%93%BE%E8%B7%AF%E5%AF%B9%E5%BA%94%E5%85%B3%E7%B3%BB/" data-id="cmy9v619k000l3004bri9cyzd" data-title="ICN链路解析，SW节点与GPU侧节点PPU卡组成的ICN链路对应关系" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -331,9 +291,9 @@
 
 
   
-    <article id="post-GPU节点PPU4、PPU6 link1 inatcive 故障处理" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+    <article id="post-GPU节点网卡故障定位分析处理" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
   <div class="article-meta">
-    <a href="/2026/12/30/GPU%E8%8A%82%E7%82%B9PPU4%E3%80%81PPU6%20link1%20inatcive%20%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" class="article-date">
+    <a href="/2026/12/30/GPU%E8%8A%82%E7%82%B9%E7%BD%91%E5%8D%A1%E6%95%85%E9%9A%9C%E5%AE%9A%E4%BD%8D%E5%88%86%E6%9E%90%E5%A4%84%E7%90%86/" class="article-date">
   <time class="dt-published" datetime="2026-12-29T16:00:00.000Z" itemprop="datePublished">2026-12-30</time>
 </a>
     
@@ -345,7 +305,7 @@
         
   
     <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/12/30/GPU%E8%8A%82%E7%82%B9PPU4%E3%80%81PPU6%20link1%20inatcive%20%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/">GPU节点PPU4、PPU6 link1 inatcive 故障处理</a>
+      <a class="p-name article-title" href="/2026/12/30/GPU%E8%8A%82%E7%82%B9%E7%BD%91%E5%8D%A1%E6%95%85%E9%9A%9C%E5%AE%9A%E4%BD%8D%E5%88%86%E6%9E%90%E5%A4%84%E7%90%86/">GPU节点网卡故障定位分析处理</a>
     </h1>
   
 
@@ -354,170 +314,136 @@
     <div class="e-content article-entry" itemprop="articleBody">
       
         <blockquote>
-<p>来源: <a target="_blank" rel="noopener" href="http://47.93.114.140:8090/archives/gpujie-dian-ppu4-ppu6-link1-inatcive">http://47.93.114.140:8090/archives/gpujie-dian-ppu4-ppu6-link1-inatcive</a></p>
+<p>来源: <a target="_blank" rel="noopener" href="http://47.93.114.140:8090/archives/wei-ming-ming-wen-zhang-cIL4MGkH">http://47.93.114.140:8090/archives/wei-ming-ming-wen-zhang-cIL4MGkH</a></p>
 </blockquote>
-<h2 id="一、故障内容与现象"><a href="#一、故障内容与现象" class="headerlink" title="一、故障内容与现象"></a>一、故障内容与现象</h2><pre><code>PPU4  link 1 FECC 超标   Link 1: 7130061038 FEC correctable errors
-上节点GPU节点的ppu 4 ppu6 link 1 inactive
-</code></pre>
-<p>1、ppu-smi icn -s查看8卡icn链路状态，ppu4、ppu6 link1 inactive</p>
-<p><img src="/images/465191a8_abe017382fe2ed705d76bc54c5519f5aedadebe5e1a6697699156bd211c27566.png"></p>
-<p>2、SW侧对应SW5 LED4链路指示灯爆红故障</p>
-<p><img src="/images/216de09c_IMG_20261217_120434.jpg"></p>
-<p>3、shmcli –topo_read查看icn链路port14、port15 down</p>
-<p><img src="/images/ef5c5d29_%E5%9B%BE%E7%89%87_b3c8d1ae372fb994.png"></p>
-<pre><code>shmcli --topo_read
-/dev/ptgshm0 SHM#0: DID: 0x5010, port mask: 0xffffffffffffffff, guid: 0x03012010c43cb3c0, lid: 0x00000006
-   port#00 link sts INIT, nbr_type BTV_1_5, nbr_lid 247, nbr_link_num 1, nbr_die_id 0
-   port#01 link sts INIT, nbr_type BTV_1_5, nbr_lid 246, nbr_link_num 1, nbr_die_id 0
-   port#02 link sts INIT, nbr_type BTV_1_5, nbr_lid 245, nbr_link_num 1, nbr_die_id 0
-   port#03 link sts INIT, nbr_type BTV_1_5, nbr_lid 244, nbr_link_num 1, nbr_die_id 0
-   port#04 link sts INIT, nbr_type BTV_1_5, nbr_lid 225, nbr_link_num 1, nbr_die_id 0
-   port#05 link sts INIT, nbr_type BTV_1_5, nbr_lid 227, nbr_link_num 1, nbr_die_id 0
-   port#06 link sts INIT, nbr_type BTV_1_5, nbr_lid 213, nbr_link_num 1, nbr_die_id 0
-   port#07 link sts INIT, nbr_type BTV_1_5, nbr_lid 215, nbr_link_num 1, nbr_die_id 0
-   port#08 link sts INIT, nbr_type BTV_1_5, nbr_lid 224, nbr_link_num 1, nbr_die_id 0
-   port#09 link sts INIT, nbr_type BTV_1_5, nbr_lid 226, nbr_link_num 1, nbr_die_id 0
-   port#10 link sts INIT, nbr_type BTV_1_5, nbr_lid 212, nbr_link_num 1, nbr_die_id 0
-   port#11 link sts INIT, nbr_type BTV_1_5, nbr_lid 214, nbr_link_num 1, nbr_die_id 0
-   port#12 link sts INIT, nbr_type BTV_1_5, nbr_lid 192, nbr_link_num 1, nbr_die_id 0
-   port#13 link sts INIT, nbr_type BTV_1_5, nbr_lid 194, nbr_link_num 1, nbr_die_id 0
-   port#14 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#15 link sts DOWN, nbr_type INVALID, nbr_lid 0, nbr_link_num 0, nbr_die_id 0
-   port#16 link sts INIT, nbr_type BTV_1_5, nbr_lid 128, nbr_link_num 1, nbr_die_id 0
-   port#17 link sts INIT, nbr_type BTV_1_5, nbr_lid 130, nbr_link_num 1, nbr_die_id 0
-   port#18 link sts INIT, nbr_type BTV_1_5, nbr_lid 129, nbr_link_num 1, nbr_die_id 0
-   port#19 link sts INIT, nbr_type BTV_1_5, nbr_lid 131, nbr_link_num 1, nbr_die_id 0
-   port#20 link sts INIT, nbr_type BTV_1_5, nbr_lid 151, nbr_link_num 1, nbr_die_id 0
-   port#21 link sts INIT, nbr_type BTV_1_5, nbr_lid 149, nbr_link_num 1, nbr_die_id 0
-   port#22 link sts INIT, nbr_type BTV_1_5, nbr_lid 163, nbr_link_num 1, nbr_die_id 0
-   port#23 link sts INIT, nbr_type BTV_1_5, nbr_lid 161, nbr_link_num 1, nbr_die_id 0
-   port#24 link sts INIT, nbr_type BTV_1_5, nbr_lid 150, nbr_link_num 1, nbr_die_id 0
-   port#25 link sts INIT, nbr_type BTV_1_5, nbr_lid 148, nbr_link_num 1, nbr_die_id 0
-   port#26 link sts INIT, nbr_type BTV_1_5, nbr_lid 162, nbr_link_num 1, nbr_die_id 0
-   port#27 link sts INIT, nbr_type BTV_1_5, nbr_lid 160, nbr_link_num 1, nbr_die_id 0
-   port#28 link sts INIT, nbr_type BTV_1_5, nbr_lid 193, nbr_link_num 1, nbr_die_id 0
-   port#29 link sts INIT, nbr_type BTV_1_5, nbr_lid 195, nbr_link_num 1, nbr_die_id 0
-   port#30 link sts INIT, nbr_type BTV_1_5, nbr_lid 1023, nbr_link_num 1, nbr_die_id 0
-   port#31 link sts INIT, nbr_type BTV_1_5, nbr_lid 1023, nbr_link_num 1, nbr_die_id 0
-   port#32 link sts INIT, nbr_type BTV_1_5, nbr_lid 257, nbr_link_num 1, nbr_die_id 0
-   port#33 link sts INIT, nbr_type BTV_1_5, nbr_lid 256, nbr_link_num 1, nbr_die_id 0
-   port#34 link sts INIT, nbr_type BTV_1_5, nbr_lid 259, nbr_link_num 1, nbr_die_id 0
-   port#35 link sts INIT, nbr_type BTV_1_5, nbr_lid 258, nbr_link_num 1, nbr_die_id 0
-   port#36 link sts INIT, nbr_type BTV_1_5, nbr_lid 279, nbr_link_num 1, nbr_die_id 0
-   port#37 link sts INIT, nbr_type BTV_1_5, nbr_lid 277, nbr_link_num 1, nbr_die_id 0
-   port#38 link sts INIT, nbr_type BTV_1_5, nbr_lid 291, nbr_link_num 1, nbr_die_id 0
-   port#39 link sts INIT, nbr_type BTV_1_5, nbr_lid 289, nbr_link_num 1, nbr_die_id 0
-   port#40 link sts INIT, nbr_type BTV_1_5, nbr_lid 278, nbr_link_num 1, nbr_die_id 0
-   port#41 link sts INIT, nbr_type BTV_1_5, nbr_lid 276, nbr_link_num 1, nbr_die_id 0
-   port#42 link sts INIT, nbr_type BTV_1_5, nbr_lid 290, nbr_link_num 1, nbr_die_id 0
-   port#43 link sts INIT, nbr_type BTV_1_5, nbr_lid 288, nbr_link_num 1, nbr_die_id 0
-   port#44 link sts INIT, nbr_type BTV_1_5, nbr_lid 310, nbr_link_num 1, nbr_die_id 0
-   port#45 link sts INIT, nbr_type BTV_1_5, nbr_lid 308, nbr_link_num 1, nbr_die_id 0
-   port#46 link sts INIT, nbr_type BTV_1_5, nbr_lid 354, nbr_link_num 1, nbr_die_id 0
-   port#47 link sts INIT, nbr_type BTV_1_5, nbr_lid 352, nbr_link_num 1, nbr_die_id 0
-   port#48 link sts INIT, nbr_type BTV_1_5, nbr_lid 342, nbr_link_num 1, nbr_die_id 0
-   port#49 link sts INIT, nbr_type BTV_1_5, nbr_lid 340, nbr_link_num 1, nbr_die_id 0
-   port#50 link sts INIT, nbr_type BTV_1_5, nbr_lid 343, nbr_link_num 1, nbr_die_id 0
-   port#51 link sts INIT, nbr_type BTV_1_5, nbr_lid 341, nbr_link_num 1, nbr_die_id 0
-   port#52 link sts INIT, nbr_type BTV_1_5, nbr_lid 321, nbr_link_num 1, nbr_die_id 0
-   port#53 link sts INIT, nbr_type BTV_1_5, nbr_lid 323, nbr_link_num 1, nbr_die_id 0
-   port#54 link sts INIT, nbr_type BTV_1_5, nbr_lid 373, nbr_link_num 1, nbr_die_id 0
-   port#55 link sts INIT, nbr_type BTV_1_5, nbr_lid 375, nbr_link_num 1, nbr_die_id 0
-   port#56 link sts INIT, nbr_type BTV_1_5, nbr_lid 320, nbr_link_num 1, nbr_die_id 0
-   port#57 link sts INIT, nbr_type BTV_1_5, nbr_lid 322, nbr_link_num 1, nbr_die_id 0
-   port#58 link sts INIT, nbr_type BTV_1_5, nbr_lid 372, nbr_link_num 1, nbr_die_id 0
-   port#59 link sts INIT, nbr_type BTV_1_5, nbr_lid 374, nbr_link_num 1, nbr_die_id 0
-   port#60 link sts INIT, nbr_type BTV_1_5, nbr_lid 311, nbr_link_num 1, nbr_die_id 0
-   port#61 link sts INIT, nbr_type BTV_1_5, nbr_lid 309, nbr_link_num 1, nbr_die_id 0
-   port#62 link sts INIT, nbr_type BTV_1_5, nbr_lid 355, nbr_link_num 1, nbr_die_id 0
-   port#63 link sts INIT, nbr_type BTV_1_5, nbr_lid 353, nbr_link_num 1, nbr_die_id 0
-===========================================================================================
-</code></pre>
-<p>【SW5节点管理整个半柜的ICN1链路，SW5的LED4爆红、port14和15down对应GPU4节点的PPU4、6的link1 inactive】</p>
-<h2 id="二、现场定位与处理"><a href="#二、现场定位与处理" class="headerlink" title="二、现场定位与处理"></a>二、现场定位与处理</h2><p>1、交叉上下GPU节点，故障未跟随【故障跟随的话，应该是ppu0、ppu2 link1 inactive】，排除GPU4侧的故障原因</p>
-<p><img src="/images/07463ed2_1c1ec1c7ad97b7ead6b4958982175d7f89862e3834ff65cad3560ac0041b4475.png"></p>
-<p>2、排查SW侧问题，根据SW链路故障指示图，排查J45及port13inception线缆及针脚是否歪曲。</p>
-<p><img src="/images/1b2e7554_629705325a044deda586da3bc78dace2.png"></p>
-<p>3、更换J45inception线缆，故障恢复，线缆接触不良或损坏的原因导致故障。</p>
-<p>3.1 ppu-smi icn -s查看icn链路状况，ppu4、ppu6 link1 恢复正常</p>
-<p><img src="/images/2d07dacc_6591c7152e6ce0fdd537095218f2c96d34aa30d417aea28944392e3d137d1c1b.png"></p>
-<p>3.2 shmcli –topo_read查看SW5 icn链路port14、15恢复正常</p>
-<pre><code>shmcli --topo_read
-==================================================================================================================
-/dev/ptgshm0 SHM#0: DID: 0x5010, port mask: 0xffffffffffffffff, guid: 0x03012010c43cb3c0, lid: 0x00000006
-   port#00 link sts INIT, nbr_type BTV_1_5, nbr_lid 247, nbr_link_num 1, nbr_die_id 0
-   port#01 link sts INIT, nbr_type BTV_1_5, nbr_lid 246, nbr_link_num 1, nbr_die_id 0
-   port#02 link sts INIT, nbr_type BTV_1_5, nbr_lid 245, nbr_link_num 1, nbr_die_id 0
-   port#03 link sts INIT, nbr_type BTV_1_5, nbr_lid 244, nbr_link_num 1, nbr_die_id 0
-   port#04 link sts INIT, nbr_type BTV_1_5, nbr_lid 225, nbr_link_num 1, nbr_die_id 0
-   port#05 link sts INIT, nbr_type BTV_1_5, nbr_lid 227, nbr_link_num 1, nbr_die_id 0
-   port#06 link sts INIT, nbr_type BTV_1_5, nbr_lid 213, nbr_link_num 1, nbr_die_id 0
-   port#07 link sts INIT, nbr_type BTV_1_5, nbr_lid 215, nbr_link_num 1, nbr_die_id 0
-   port#08 link sts INIT, nbr_type BTV_1_5, nbr_lid 224, nbr_link_num 1, nbr_die_id 0
-   port#09 link sts INIT, nbr_type BTV_1_5, nbr_lid 226, nbr_link_num 1, nbr_die_id 0
-   port#10 link sts INIT, nbr_type BTV_1_5, nbr_lid 212, nbr_link_num 1, nbr_die_id 0
-   port#11 link sts INIT, nbr_type BTV_1_5, nbr_lid 214, nbr_link_num 1, nbr_die_id 0
-   port#12 link sts INIT, nbr_type BTV_1_5, nbr_lid 192, nbr_link_num 1, nbr_die_id 0
-   port#13 link sts INIT, nbr_type BTV_1_5, nbr_lid 194, nbr_link_num 1, nbr_die_id 0
-   port#14 link sts INIT, nbr_type BTV_1_5, nbr_lid 1023, nbr_link_num 1, nbr_die_id 0
-   port#15 link sts INIT, nbr_type BTV_1_5, nbr_lid 1023, nbr_link_num 1, nbr_die_id 0
-   port#16 link sts INIT, nbr_type BTV_1_5, nbr_lid 128, nbr_link_num 1, nbr_die_id 0
-   port#17 link sts INIT, nbr_type BTV_1_5, nbr_lid 130, nbr_link_num 1, nbr_die_id 0
-   port#18 link sts INIT, nbr_type BTV_1_5, nbr_lid 129, nbr_link_num 1, nbr_die_id 0
-   port#19 link sts INIT, nbr_type BTV_1_5, nbr_lid 131, nbr_link_num 1, nbr_die_id 0
-   port#20 link sts INIT, nbr_type BTV_1_5, nbr_lid 151, nbr_link_num 1, nbr_die_id 0
-   port#21 link sts INIT, nbr_type BTV_1_5, nbr_lid 149, nbr_link_num 1, nbr_die_id 0
-   port#22 link sts INIT, nbr_type BTV_1_5, nbr_lid 163, nbr_link_num 1, nbr_die_id 0
-   port#23 link sts INIT, nbr_type BTV_1_5, nbr_lid 161, nbr_link_num 1, nbr_die_id 0
-   port#24 link sts INIT, nbr_type BTV_1_5, nbr_lid 150, nbr_link_num 1, nbr_die_id 0
-   port#25 link sts INIT, nbr_type BTV_1_5, nbr_lid 148, nbr_link_num 1, nbr_die_id 0
-   port#26 link sts INIT, nbr_type BTV_1_5, nbr_lid 162, nbr_link_num 1, nbr_die_id 0
-   port#27 link sts INIT, nbr_type BTV_1_5, nbr_lid 160, nbr_link_num 1, nbr_die_id 0
-   port#28 link sts INIT, nbr_type BTV_1_5, nbr_lid 193, nbr_link_num 1, nbr_die_id 0
-   port#29 link sts INIT, nbr_type BTV_1_5, nbr_lid 195, nbr_link_num 1, nbr_die_id 0
-   port#30 link sts INIT, nbr_type BTV_1_5, nbr_lid 1023, nbr_link_num 1, nbr_die_id 0
-   port#31 link sts INIT, nbr_type BTV_1_5, nbr_lid 1023, nbr_link_num 1, nbr_die_id 0
-   port#32 link sts INIT, nbr_type BTV_1_5, nbr_lid 257, nbr_link_num 1, nbr_die_id 0
-   port#33 link sts INIT, nbr_type BTV_1_5, nbr_lid 256, nbr_link_num 1, nbr_die_id 0
-   port#34 link sts INIT, nbr_type BTV_1_5, nbr_lid 259, nbr_link_num 1, nbr_die_id 0
-   port#35 link sts INIT, nbr_type BTV_1_5, nbr_lid 258, nbr_link_num 1, nbr_die_id 0
-   port#36 link sts INIT, nbr_type BTV_1_5, nbr_lid 279, nbr_link_num 1, nbr_die_id 0
-   port#37 link sts INIT, nbr_type BTV_1_5, nbr_lid 277, nbr_link_num 1, nbr_die_id 0
-   port#38 link sts INIT, nbr_type BTV_1_5, nbr_lid 291, nbr_link_num 1, nbr_die_id 0
-   port#39 link sts INIT, nbr_type BTV_1_5, nbr_lid 289, nbr_link_num 1, nbr_die_id 0
-   port#40 link sts INIT, nbr_type BTV_1_5, nbr_lid 278, nbr_link_num 1, nbr_die_id 0
-   port#41 link sts INIT, nbr_type BTV_1_5, nbr_lid 276, nbr_link_num 1, nbr_die_id 0
-   port#42 link sts INIT, nbr_type BTV_1_5, nbr_lid 290, nbr_link_num 1, nbr_die_id 0
-   port#43 link sts INIT, nbr_type BTV_1_5, nbr_lid 288, nbr_link_num 1, nbr_die_id 0
-   port#44 link sts INIT, nbr_type BTV_1_5, nbr_lid 310, nbr_link_num 1, nbr_die_id 0
-   port#45 link sts INIT, nbr_type BTV_1_5, nbr_lid 308, nbr_link_num 1, nbr_die_id 0
-   port#46 link sts INIT, nbr_type BTV_1_5, nbr_lid 354, nbr_link_num 1, nbr_die_id 0
-   port#47 link sts INIT, nbr_type BTV_1_5, nbr_lid 352, nbr_link_num 1, nbr_die_id 0
-   port#48 link sts INIT, nbr_type BTV_1_5, nbr_lid 342, nbr_link_num 1, nbr_die_id 0
-   port#49 link sts INIT, nbr_type BTV_1_5, nbr_lid 340, nbr_link_num 1, nbr_die_id 0
-   port#50 link sts INIT, nbr_type BTV_1_5, nbr_lid 343, nbr_link_num 1, nbr_die_id 0
-   port#51 link sts INIT, nbr_type BTV_1_5, nbr_lid 341, nbr_link_num 1, nbr_die_id 0
-   port#52 link sts INIT, nbr_type BTV_1_5, nbr_lid 321, nbr_link_num 1, nbr_die_id 0
-   port#53 link sts INIT, nbr_type BTV_1_5, nbr_lid 323, nbr_link_num 1, nbr_die_id 0
-   port#54 link sts INIT, nbr_type BTV_1_5, nbr_lid 373, nbr_link_num 1, nbr_die_id 0
-   port#55 link sts INIT, nbr_type BTV_1_5, nbr_lid 375, nbr_link_num 1, nbr_die_id 0
-   port#56 link sts INIT, nbr_type BTV_1_5, nbr_lid 320, nbr_link_num 1, nbr_die_id 0
-   port#57 link sts INIT, nbr_type BTV_1_5, nbr_lid 322, nbr_link_num 1, nbr_die_id 0
-   port#58 link sts INIT, nbr_type BTV_1_5, nbr_lid 372, nbr_link_num 1, nbr_die_id 0
-   port#59 link sts INIT, nbr_type BTV_1_5, nbr_lid 374, nbr_link_num 1, nbr_die_id 0
-   port#60 link sts INIT, nbr_type BTV_1_5, nbr_lid 311, nbr_link_num 1, nbr_die_id 0
-   port#61 link sts INIT, nbr_type BTV_1_5, nbr_lid 309, nbr_link_num 1, nbr_die_id 0
-   port#62 link sts INIT, nbr_type BTV_1_5, nbr_lid 355, nbr_link_num 1, nbr_die_id 0
-   port#63 link sts INIT, nbr_type BTV_1_5, nbr_lid 353, nbr_link_num 1, nbr_die_id 0
-===========================================================================
-</code></pre>
-<p>3.3 ppudbg –device 4 –micnmop stat 1 链路FECC指数恢复正常</p>
-<p><img src="/images/2710b9ce_0357167e08f83f84b4a5aefe4a542a4db565dea66e5581b7a04ce4910d480549.png"></p>
+<p>一、根据故障网卡报错信息BDF 0001:07:00.0，定位网卡位置；</p>
+<p><img src="/images/fe25b9d0_PCIESWITCH%E9%93%BE%E8%B7%AF%E5%AE%9A%E4%BD%8D%E7%BD%91%E5%8D%A1%E4%BD%8D%E7%BD%AE.png"></p>
+<p>二、拆开GPU节点，主板上找寻NIC1丝印标识，定位故障网卡，并更换。</p>
+<p><img src="/images/a014eeeb_%E7%BD%91%E5%8D%A1NIC1%E4%B8%9D%E5%8D%B0.JPG"></p>
 
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/30/GPU%E8%8A%82%E7%82%B9PPU4%E3%80%81PPU6%20link1%20inatcive%20%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" data-id="cmy9ur24p000nag0483no9tdf" data-title="GPU节点PPU4、PPU6 link1 inatcive 故障处理" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="http://example.com/2026/12/30/GPU%E8%8A%82%E7%82%B9%E7%BD%91%E5%8D%A1%E6%95%85%E9%9A%9C%E5%AE%9A%E4%BD%8D%E5%88%86%E6%9E%90%E5%A4%84%E7%90%86/" data-id="cmy9v619l000n30044am4dkwq" data-title="GPU节点网卡故障定位分析处理" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E8%BF%90%E7%BB%B4%E7%AC%94%E8%AE%B0/" rel="tag">运维笔记</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
+    <article id="post-IPMITOOL排查CLIPSEN故障思路流程" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/30/IPMITOOL%E6%8E%92%E6%9F%A5CLIPSEN%E6%95%85%E9%9A%9C%E6%80%9D%E8%B7%AF%E6%B5%81%E7%A8%8B/" class="article-date">
+  <time class="dt-published" datetime="2026-12-29T16:00:00.000Z" itemprop="datePublished">2026-12-30</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="p-name article-title" href="/2026/12/30/IPMITOOL%E6%8E%92%E6%9F%A5CLIPSEN%E6%95%85%E9%9A%9C%E6%80%9D%E8%B7%AF%E6%B5%81%E7%A8%8B/">IPMITOOL排查CLIPSEN故障思路流程</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <blockquote>
+<p>来源: <a target="_blank" rel="noopener" href="http://47.93.114.140:8090/archives/ipmitoolpai-cha-clipsengu-zhang-si-lu-liu-cheng">http://47.93.114.140:8090/archives/ipmitoolpai-cha-clipsengu-zhang-si-lu-liu-cheng</a></p>
+</blockquote>
+<h3 id="1-ipmitool-sel-list（System-Event-Log-系统事件日志）"><a href="#1-ipmitool-sel-list（System-Event-Log-系统事件日志）" class="headerlink" title="1.ipmitool sel list（System Event Log 系统事件日志）"></a><strong>1.</strong><code>ipmitool sel list</code><strong>（System Event Log 系统事件日志）</strong></h3><ul>
+<li><p><strong>作用</strong> ：查看<strong>历史硬件告警和事件记录</strong> （SEL 日志）。</p>
+</li>
+<li><p><strong>适用场景</strong> ：<strong>排查故障、追溯历史</strong> 。当服务器重启、宕机、掉卡，或者你需要知道过去发生过什么硬件故障时，看这个。</p>
+</li>
+<li><p><strong>输出内容</strong> ：包含时间戳、事件类型、严重级别。比如：某年某月某日某时，风扇转速过低、某插槽内存报错、电源模块掉电等。</p>
+</li>
+<li><p><strong>特点</strong> ：它记录的是<strong>“发生过的事情”</strong> ，是一个带时间线的日志本。</p>
+<p>0021 | 1970&#x2F;01&#x2F;01 00:00:23 | 0x01000001 | OK | The CPU 0 inserted (Device Present). | Asserted<br>0022 | 1970&#x2F;01&#x2F;01 00:00:24 | 0x08000021 | OK | The OS System ACPI power state is off. | Asserted<br>0023 | 1970&#x2F;01&#x2F;01 00:00:28 | 0x09000001 | OK | The BMC start&#x2F;restart detected, Restart Cause is: AC power on, Cmd channel: unknown. | Asserted<br>0024 | 1970&#x2F;01&#x2F;01 00:00:31 | 0x07000001 | OK | The PSU 1 inserted (Device Present). | Asserted<br>0025 | 1970&#x2F;01&#x2F;01 00:00:35 | 0x0A030011 | OK | The Chassis IOBoard_Present inserted (Device Present). | Asserted<br>0026 | 1970&#x2F;01&#x2F;01 00:00:35 | 0x0A030011 | OK | The Chassis OCMBoard_Present inserted (Device Present). | Asserted<br>0027 | 1970&#x2F;01&#x2F;01 00:00:35 | 0x0A030011 | OK | The Chassis SWBoard_Present inserted (Device Present). | Asserted<br>0028 | 1970&#x2F;01&#x2F;01 00:00:53 | 0x0A030001 | Major | The CLIPSEN cable is incorrectly connected, error info: 1. | Asserted<br>0029 | 1970&#x2F;01&#x2F;01 00:01:01 | 0x08000003 | OK | The OS System ACPI power state is on. | Asserted<br>0030 | 1970&#x2F;01&#x2F;01 00:01:01 | 0x08000027 | OK | The Host System start&#x2F;restart detected, Restart Cause: automatic power-up on AC being applied due to ‘always restore’ power restore policy with 21s delay, Cmd channel: unknown. | Asserted<br>0031 | 1970&#x2F;01&#x2F;01 00:01:45 | 0x08000001 | OK | The OS System start&#x2F;restart detected (BIOS startup completed), Restart Cause: automatic power-up on AC being applied due to ‘always restore’ power restore policy with 21s delay, Cmd channel: unknown. | Asserted<br>0032 | 2026&#x2F;11&#x2F;01 09:58:43 | 0x09000007 | OK | The BMC time was changed from 1970-01-01T00:02:02+00:00 to 2026-11-01T09:58:43+00:00, synchronized with APML. | Asserted</p>
+</li>
+</ul>
+<p>从中可以查出故障根源：</p>
+<pre><code>0028 | 1970/01/01 00:00:53 | 0x0A030001 | Major | The CLIPSEN cable is incorrectly connected, error info: 1. | Asserted
+</code></pre>
+<h3 id="2-ipmitool-sensor-list（传感器详细列表）"><a href="#2-ipmitool-sensor-list（传感器详细列表）" class="headerlink" title="2.ipmitool sensor list（传感器详细列表）"></a><strong>2.</strong><code>ipmitool sensor list</code><strong>（传感器详细列表）</strong></h3><ul>
+<li><p><strong>作用</strong> ：查看所有传感器的<strong>详细读数、状态和阈值（门限）</strong> 。</p>
+</li>
+<li><p><strong>适用场景</strong> ：<strong>判断当前是否处于临界状态</strong> 。当你想知道“现在的温度到底有多高？离报警还有多少度？”时，看这个。</p>
+</li>
+<li><p><strong>输出内容</strong> ：信息最全。会显示当前读数、当前状态（如 ok, nc 非临界, cr 临界）、以及下限、警告上限、严重上限等具体数值。</p>
+</li>
+<li><p><strong>特点</strong> ：它带出了<strong>“警戒线”</strong> 。</p>
+<p>PSU1_Out_Current | 34.000     | Amps       | ok    | na        | na        | na        | na        | na        | na<br>FAN1_PWM         | 26.000     | percent    | ok    | na        | na        | na        | na        | na        | na<br>FAN2_PWM         | 26.000     | percent    | ok    | na        | na        | na        | na        | na        | na<br>FAN3_PWM         | 26.000     | percent    | ok    | na        | na        | na        | na        | na        | na<br>FAN1_F_RPM       | 7650.000   | RPM        | ok    | na        | 450.000   | na        | na        | na        | na<br>FAN1_R_RPM       | 6300.000   | RPM        | ok    | na        | 450.000   | na        | na        | na        | na<br>FAN2_F_RPM       | 7500.000   | RPM        | ok    | na        | 450.000   | na        | na        | na        | na<br>FAN2_R_RPM       | 6300.000   | RPM        | ok    | na        | 450.000   | na        | na        | na        | na<br>FAN3_F_RPM       | 7650.000   | RPM        | ok    | na        | 450.000   | na        | na        | na        | na<br>FAN3_R_RPM       | 6300.000   | RPM        | ok    | na        | 450.000   | na        | na        | na        | na<br>HotSwap1_In_Powe | 408.800    | Watts      | ok    | na        | na        | na        | na        | na        | na<br>P12V_Fan_Power   | 3.000      | Watts      | ok    | na        | na        | na        | na        | na        | na<br>SW0_Power        | 292.730    | Watts      | ok    | na        | na        | na        | na        | na        | na<br>Total_Power      | 413.000    | Watts      | ok    | na        | na        | na        | na        | na        | na<br>CLIP_SEN_N_TEMP  | -43.000    | degrees C  | ok    | na        | na        | na        | na        | 95.000    | na<br>CLIP_SEN_P_TEMP  | -46.000    | degrees C  | ok    | na        | na        | na        | na        | 95.000    | na<br>CLIP_Zone_Temp   | 39.000     | degrees C  | ok    | na        | na        | na        | na        | 70.000    | na<br>CPU0_Temp        | 76.000     | degrees C  | ok    | na        | na        | na        | na        | 95.000    | na<br>DIMMG0_Temp      | 45.000     | degrees C  | ok    | na        | na        | na        | na        | 85.000    | na<br>Inlet_Temp       | 36.000     | degrees C  | ok    | na        | na        | na        | na        | 50.000    | na<br>M2_Zone0_Temp    | 39.000     | degrees C  | ok    | na        | na        | na        | na        | 70.000    | na<br>M2_Zone1_Temp    | 40.000     | degrees C  | ok    | na        | na        | na        | na        | 70.000    | na<br>OCM_Board_Temp   | 45.000     | degrees C  | ok    | na        | na        | na        | na        | 70.000    | na<br>OCM_VR_MISC_Temp | 65.000     | degrees C  | ok    | na        | na        | na        | na        | 100.000   | na<br>OCM_VR_SOC_Temp  | 52.000     | degrees C  | ok    | na        | na        | na        | na        | 100.000   | na<br>OCM_VR_VDDCR_Tem | 66.000     | degrees C  | ok    | na        | na        | na        | na        | 100.000   | na<br>Outlet_Temp      | 46.000     | degrees C  | ok    | na        | na        | na        | na        | 70.000    | na<br>Outlet_Temp1     | 46.000     | degrees C  | ok    | na        | na        | na        | na        | na        | na<br>Outlet_Temp2     | 45.000     | degrees C  | ok    | na        | na        | na        | na        | na        | na<br>PSU1_Temp        | 51.000     | degrees C  | ok    | na        | na        | na        | na        | 120.000   | na<br>PSU1_Zone_Temp   | 44.000     | degrees C  | ok    | na        | na        | na        | na        | 70.000    | na<br>SW0_Temp         | 55.000     | degrees C  | ok    | na        | na        | na        | na        | 105.000   | na<br>SW0_VR_1V2_LRM_T | 66.000     | degrees C  | ok    | na        | na        | na        | na        | 100.000   | na<br>SW0_VR_SOC_Temp  | 50.000     | degrees C  | ok    | na        | na        | na        | na        | 100.000   | na<br>SW0_VR_V75_LRM_T | 64.000     | degrees C  | ok    | na        | na        | na        | na        | 100.000   | na<br>SW0_VR_VDDFIX_Te | 65.000     | degrees C  | ok    | na        | na        | na        | na        | 100.000   | na<br>BMC_CPU          | 13.328     | percent    | ok    | na        | na        | na        | na        | na        | na<br>BMC_Memory       | 16.856     | percent    | ok    | na        | na        | na        | na        | na        | na<br>BMC_Storage_RW   | 3.920      | percent    | ok    | na        | na        | na        | na        | na        | na<br>BMC_Storage_eMMC | 0.000      | percent    | ok    | na        | na        | na        | na        | na        | na<br>BMC_eMMC_Life    | 0.000      | percent    | ok    | na        | na        | na        | na        | 88.984    | na<br>BMC_eMMC_WrRate  | 0.000      | percent    | ok    | na        | na        | na        | na        | na        | na<br>F_P12V_STBY_Base | 0.078      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>F_P12V_VCC_OCM   | 0.078      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>F_P12V_VCC_SW    | 0.078      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>HotSwap1_In_Volt | 55.460     | Volts      | ok    | na        | 48.380    | na        | na        | 59.000    | na<br>P0V75_STBY_MISC  | 0.780      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P0V85_VCC_AVDD   | 0.858      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P1V0_VCC         | 1.014      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P1V1_VCC_VDDIO_M | 1.092      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P1V2_VCC_PCIE    | 1.170      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P1V8_STBY        | 1.872      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P1V8_STBY_CPLD   | 1.794      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P1V8_VCC         | 1.794      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P1V8_VCC_CLK     | 1.794      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P1V8_VCC_DVDD    | 1.794      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P1V8_VCC_EFUSE   | 1.794      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P3V3_STBY        | 3.354      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P3V3_STBY_OCM    | 3.314      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P3V3_STBY_SW     | 3.314      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P3V3_VCC         | 3.354      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P3V3_VCC_CLK     | 3.299      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P3V3_VCC_CLK_SW  | 3.276      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P3V3_VCC_M2      | 3.314      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P3V_BAT          | 3.053      | Volts      | ok    | na        | 1.993     | na        | na        | na        | na<br>P5V_STBY         | 4.995      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P5V_VCC          | 4.992      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P5V_VCC_SW       | 4.992      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P5V_VCC_USB      | 4.972      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P12V_STBY_OCM    | 12.070     | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P12V_VCC         | 12.090     | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P12V_VCC_CONN    | 12.090     | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P12V_VCC_ETC     | 12.070     | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P54V_CLIP_SEN_N  | 1.581      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>P54V_CLIP_SEN_P  | 1.588      | Volts      | ok    | na        | na        | na        | na        | na        | na<br>PSU1_In_Voltage  | 55.460     | Volts      | ok    | na        | na        | na        | na        | na        | na<br>PSU1_Out_Voltage | 12.234     | Volts      | ok    | na        | 10.196    | na        | na        | 14.096    | na<br>SYS_12V_0        | 12.070     | Volts      | ok    | na        | 10.795    | na        | na        | 13.515    | na<br>CXL_Status       | 0x0        | discrete   | 0x0000| na        | na        | na        | na        | na        | na<br>PCIE_Status      | 0x0        | discrete   | 0x0000| na        | na        | na        | na        | na        | na<br>CLIPSEN_Present  | 0x0        | discrete   | 0x0200| na        | na        | na        | na        | na        | na<br>IOBoard_Present  | 0x0        | discrete   | 0x0100| na        | na        | na        | na        | na        | na<br>OCMBoard_Present | 0x0        | discrete   | 0x0100| na        | na        | na        | na        | na        | na<br>SWBoard_Present  | 0x0        | discrete   | 0x0100| na        | na        | na        | na        | na        | na<br>Switch0_Leak     | 0x0        | discrete   | 0x0000| na        | na        | na        | na        | na        | na<br>CPU0_PROC_Hot    | 0x0        | discrete   | 0x0000| na        | na        | na        | na        | na        | na<br>CPU0_Memory_Hot  | 0x0        | discrete   | 0x0000| na        | na        | na        | na        | na        | na<br>CPU0_Memory_Trip | 0x0        | discrete   | 0x0000| na        | na        | na        | na        | na        | na<br>BMC_Boot_Up      | 0x0        | discrete   | 0x0200| na        | na        | na        | na        | na        | na<br>Button_Pressed   | 0x0        | discrete   | 0x0000| na        | na        | na        | na        | na        | na<br>CPU0_Status      | 0x0        | discrete   | 0x8000| na        | na        | na        | na        | na        | na<br>ACPI_PWR_Status  | 0x0        | discrete   | 0x0100| na        | na        | na        | na        | na        | na<br>IPMI_Watchdog    | 0x0        | discrete   | 0x0100| na        | na        | na        | na        | na        | na<br>DIMM000_Status   | 0x0        | discrete   | 0x0000| na        | na        | na        | na        | na        | na<br>OCM_Power_Error  | 0x0        | discrete   | 0x0000| na        | na        | na        | na        | na        | na<br>Switch_Power_Err | 0x0        | discrete   | 0x0000| na        | na        | na        | na        | na        | na<br>ICN_SW0_Status   | 0x0        | discrete   | 0x8000| na        | na        | na        | na        | na        | na<br>Power_Drop       | 0x0        | discrete   | 0x0000| na        | na        | na        | na        | na        | na<br>Power_Timeout    | 0x0        | discrete   | 0x0000| na        | na        | na        | na        | na        | na<br>BIOS_POST_Status | 0x0        | discrete   | 0x0000| na        | na        | na        | na        | na        | na<br>BIOS_Boot_Up     | 0x0        | discrete   | 0x0100| na        | na        | na        | na        | na        | na<br>System_Restart   | 0x0        | discrete   | 0x8000| na        | na        | na        | na        | na        | na<br>SEL_Status       | 0x0        | discrete   | 0x0000| na        | na        | na        | na        | na        | na<br>PS1_Status       | 0x0        | discrete   | 0x0100| na        | na        | na        | na        | na        | na<br>System_Health    | 0x0        | discrete   | 0x0000| na        | na        | na        | na        | na        | na<br>CPU0_Power       | 30.000     | Watts      | ok    | na        | na        | na        | na        | na        | na</p>
+</li>
+</ul>
+<p>从 中也可以看到故障根源：</p>
+<pre><code>CLIPSEN_Present  | 0x0        | discrete   | 0x0200| na        | na        | na        | na        | na        | na        
+</code></pre>
+<p><code>CLIPSEN_Present</code><strong>（线缆在位&#x2F;状态传感器）</strong></p>
+<p>这是一个<strong>“告警型”</strong> 的离散传感器，用于监控机箱内部特定线缆的物理连接状态。当线缆卡扣松动或信号异常时，它会触发相应的状态位告警。</p>
+<ul>
+<li><p><code>0x0100</code><strong>（Bit 0 置位）</strong> ：<strong>正常状态</strong> 。代表线缆连接正确、卡扣已锁紧，硬件在位正常。</p>
+</li>
+<li><p><code>0x0200</code><strong>（Bit 1 置位）</strong> ：<strong>故障状态（Major）</strong> 。代表系统检测到线缆连接错误或物理故障，通常会伴随SEL 日志中的严重告警（<code>incorrectly connected</code>）。</p>
+</li>
+</ul>
+<h3 id="🛠️-实操排查步骤"><a href="#🛠️-实操排查步骤" class="headerlink" title="🛠️ 实操排查步骤"></a><strong>🛠️ 实操排查步骤</strong></h3><h4 id="第一步：找板端插座（在-Switch-交换板上）"><a href="#第一步：找板端插座（在-Switch-交换板上）" class="headerlink" title="第一步：找板端插座（在 Switch 交换板上）"></a><strong>第一步：找板端插座（在 Switch 交换板上）</strong></h4><ol>
+<li><p><strong>安全准备</strong> ：整机彻底下电、拔掉所有电源线、戴好防静电手环。</p>
+</li>
+<li><p><strong>拆卸</strong> ：将 Switch 交换板抽出，拆掉上盖。</p>
+</li>
+<li><p><strong>定位 PCB 丝印</strong> ：在 <code>IOBoard</code> 和 <code>OCM</code> 的在位检测插座旁边，找丝印为 <code>CLIPSEN</code> 的插座。</p>
+</li>
+<li><p><strong>外观特征</strong> ：这是一个<strong>极小的卧式 4-pin 插座</strong> （PH2.0 规格）。</p>
+</li>
+</ol>
+<h4 id="第二步：顺藤摸瓜找探头（在机箱侧壁）"><a href="#第二步：顺藤摸瓜找探头（在机箱侧壁）" class="headerlink" title="第二步：顺藤摸瓜找探头（在机箱侧壁）"></a><strong>第二步：顺藤摸瓜找探头（在机箱侧壁）</strong></h4><ol>
+<li><p><strong>追踪排线</strong> ：从插座拔出排线，顺着线找（通常扎在理线卡扣里）。</p>
+</li>
+<li><p><strong>找到探头</strong> ：线缆尽头是一个<strong>黑色小塑料夹</strong> ，卡在机箱侧壁或风扇框的钣金卡槽上（用来测进风口&#x2F;机箱温度）。</p>
+</li>
+<li><p><strong>位置排除</strong> ：它贴在金属钣金上，<strong>不在</strong> CPU 或交换芯片内部。</p>
+</li>
+</ol>
+<hr>
+<h3 id="🔍-重点排查（该机型的高发故障点）"><a href="#🔍-重点排查（该机型的高发故障点）" class="headerlink" title="🔍 重点排查（该机型的高发故障点）"></a><strong>🔍 重点排查（该机型的高发故障点）</strong></h3><p>如果你找到了这根线，请重点检查以下 4 个部位：</p>
+<ol>
+<li><p><strong>查插头</strong> ：针脚是否弯曲、退针？是否没按到底（虚接）？</p>
+</li>
+<li><p><strong>查线缆</strong> ：排线是否被风扇框或钣金<strong>挤压破皮</strong> ？是否被扎带拉得太紧导致线芯脱出？</p>
+</li>
+<li><p><strong>查探头</strong> ：探头端的塑料卡扣是否断裂？如果探头悬空，BMC 就会报 <code>error:1</code> 错误。</p>
+</li>
+<li><p><strong>查插座</strong> ：PCB 板端的插座是否有氧化或虚焊。</p>
+</li>
+</ol>
+<hr>
+<h3 id="💡-维修后验证"><a href="#💡-维修后验证" class="headerlink" title="💡 维修后验证"></a><strong>💡 维修后验证</strong></h3><p>处理完毕后（重新插紧或更换排线）：</p>
+<ol>
+<li><p>重新上电（AC 通电）。</p>
+</li>
+<li><p>登录系统执行 <code>ipmitool sel clear</code> 清除历史日志。</p>
+</li>
+<li><p>观察 <code>ipmitool sensor list | grep CLIPSEN</code>，状态应变回正常的 <code>0x0100</code>，且 <code>sel list</code> 不再报 <code>Major</code></p>
+</li>
+</ol>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="http://example.com/2026/12/30/IPMITOOL%E6%8E%92%E6%9F%A5CLIPSEN%E6%95%85%E9%9A%9C%E6%80%9D%E8%B7%AF%E6%B5%81%E7%A8%8B/" data-id="cmy9v619m000p3004fjzv1j5k" data-title="IPMITOOL排查CLIPSEN故障思路流程" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -573,178 +499,7 @@ ethtool -i eth0
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/30/Linux%E6%8E%92%E6%9F%A5%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E5%90%88%E9%9B%86/" data-id="cmy9ur24p000pag041abu52w4" data-title="Linux排查常用命令合集" class="article-share-link"><span class="fa fa-share">Share</span></a>
-      
-      
-      
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E8%BF%90%E7%BB%B4%E7%AC%94%E8%AE%B0/" rel="tag">运维笔记</a></li></ul>
-
-    </footer>
-  </div>
-  
-</article>
-
-
-
-  
-    <article id="post-PPU4 link2 inactive故障处理" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/12/30/PPU4%20link2%20inactive%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" class="article-date">
-  <time class="dt-published" datetime="2026-12-29T16:00:00.000Z" itemprop="datePublished">2026-12-30</time>
-</a>
-    
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/12/30/PPU4%20link2%20inactive%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/">PPU4 link2 inactive故障处理</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <blockquote>
-<p>来源: <a target="_blank" rel="noopener" href="http://47.93.114.140:8090/archives/wei-ming-ming-wen-zhang-vofm8Yzq">http://47.93.114.140:8090/archives/wei-ming-ming-wen-zhang-vofm8Yzq</a></p>
-</blockquote>
-<h2 id="一、故障内容"><a href="#一、故障内容" class="headerlink" title="一、故障内容"></a>一、故障内容</h2><pre><code>0000:95:00.0_HQ31200Z002806BC0428 ICN7 
-PPU 4: ZW-M890P (UUID: GPU-11d46318-8300-090c-0000-000000000000)
-    Link 0: 50 GB/s
-    Link 1: 50 GB/s
-    Link 2: &lt;inactive&gt;
-之前维修过机尾phy_retimer卡更换过pcie-sw 请现场对拆ppu板和检查cable box
-</code></pre>
-<h2 id="二、现场定位与故障处理"><a href="#二、现场定位与故障处理" class="headerlink" title="二、现场定位与故障处理"></a>二、现场定位与故障处理</h2><p>1、现场进入CPU U盘系统，ppu-smi icn -s确认链路状况是否与平台工单故障内容一致。</p>
-<p><img src="https://static.dingtalk.com/media/lQLPKeakEqjxzWnNA8LNAhywDCrLuo-qVvoK_KHOXWQlAA_540_962.png" alt="[图片]"></p>
-<p>2、重新拔插AC GPU14节点之后，故障未变。SW8节点LED14链路指示灯爆红，对应GPU14 PPU4 link2 inactive故障。</p>
-<p><img src="/images/8487a94e_image-kXko.png"><img src="/images/c76a74b3_lQDPJxd2JqBFjGnNAkDNBP-wsS6UOJZL20IK_J9m10VdAA_1279_576.jpg"></p>
-<p><img src="https://static.dingtalk.com/media/lQLPKeakEqjxzWnNA8LNAhywDCrLuo-qVvoK_KHOXWQlAA_540_962.png" alt="[图片]"></p>
-<p>3、交叉GPU14的PPU板，并检查cable box+CX2基座针脚是否弯曲。链路故障跟随，转变为PPU6 link2 inactive，定位PPU 4板子的故障原因。</p>
-<p><img src="https://static.dingtalk.com/media/lQLPJxhcQNtR2SnNA8jNAiGw2Xk0lO4jdbgK_KivtDKsAA_545_968.png" alt="[图片]"></p>
-<p>4、交叉还原并更换PPU4板子，PPU4 link2链路故障恢复。</p>
-<p><img src="/images/3908df45_v2-4f0c6f9c7d583380170a1e9bfdb5c17e.png"><img src="/images/1a4dc07c_lQDPJx9RC0NbFkHNAkDNBP-wP1PiSwb8Kz4K_b2_PJp1AA_1279_576.jpg"></p>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/30/PPU4%20link2%20inactive%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" data-id="cmy9ur24q000rag043zvthpw4" data-title="PPU4 link2 inactive故障处理" class="article-share-link"><span class="fa fa-share">Share</span></a>
-      
-      
-      
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E8%BF%90%E7%BB%B4%E7%AC%94%E8%AE%B0/" rel="tag">运维笔记</a></li></ul>
-
-    </footer>
-  </div>
-  
-</article>
-
-
-
-  
-    <article id="post-CPU节点CPU芯片故障处理" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/12/30/CPU%E8%8A%82%E7%82%B9CPU%E8%8A%AF%E7%89%87%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" class="article-date">
-  <time class="dt-published" datetime="2026-12-29T16:00:00.000Z" itemprop="datePublished">2026-12-30</time>
-</a>
-    
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/12/30/CPU%E8%8A%82%E7%82%B9CPU%E8%8A%AF%E7%89%87%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/">CPU节点CPU芯片故障处理</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <blockquote>
-<p>来源: <a target="_blank" rel="noopener" href="http://47.93.114.140:8090/archives/cpujie-dian-cpuxin-pian-gu-zhang-chu-li">http://47.93.114.140:8090/archives/cpujie-dian-cpuxin-pian-gu-zhang-chu-li</a></p>
-</blockquote>
-<h2 id="一、故障处理与现象"><a href="#一、故障处理与现象" class="headerlink" title="一、故障处理与现象"></a>一、故障处理与现象</h2><pre><code>Error_Time:2026-12-04 00:24:10
-Error_Creator:cruiser
-Error_Level:致命
-Error_Code:CPU_BMCSEL_HW_CATERRIERR
-Error_Data_Source:sel
-Error_Msg:CPU出现CATerr，请检查更换，故障位置请以故障槽位为准 
-Error_Log:2e | 12/04/2026 | 00:24:28 | Processor CPU0_Status | IERR | Asserted
-</code></pre>
-<ul>
-<li><p>CATERR 是 Catastrophic Error（灾难性错误） 的缩写。它是 CPU 发出的一种硬件级信号，用于向系统主板指示：处理器内部发生了不可恢复的严重错误，系统已无法继续安全运行。</p>
-</li>
-<li><p>IERR：内部错误，是触发 CATERR 的原因之一。一旦触发，CATERR 信号会持续置位，直到重启才清除。</p>
-</li>
-<li><p>MCERR：机器检查错误，也是触发 CATERR 的原因之一，但信号仅持续 16 个时钟周期后自动解除，与 IERR 的持续置位形成对比。</p>
-</li>
-<li><p>优先针对日志指明的故障槽位（CPU0）重新插拔 CPU、检查插槽针脚；若复现，则更换该 CPU 测试。</p>
-<p>0022 | 2026&#x2F;11&#x2F;27 07:20:17 | 0x0303000D | Minor | The PCIe card Status(SetDeviceStatus From BIOS): 0x0a;0xff;0x00;0x00;0x01;0x01;0x00;0x00;0x00;0x00;0x20;0x00;0x00;0x00;0x23;0x00;0x22;0x10;0x3e;0x15. | Asserted<br>0023 | 2026&#x2F;11&#x2F;27 07:20:19 | 0x0303000E | Minor | The PCIe card Status(SetDeviceStatus From BIOS): 0x0a;0xff;0x00;0x00;0x01;0x01;0x00;0x00;0x00;0x00;0x20;0x00;0x00;0x00;0x23;0x00;0x22;0x10;0x3e;0x15. | Deasserted<br>0024 | 2026&#x2F;11&#x2F;27 07:20:19 | 0x08000021 | OK | The OS System ACPI power state is off. | Asserted<br>0025 | 2026&#x2F;11&#x2F;27 07:27:24 | 0x08000003 | OK | The OS System ACPI power state is on. | Asserted<br>0026 | 2026&#x2F;11&#x2F;27 07:27:24 | 0x08000027 | OK | The Host System start&#x2F;restart detected, Restart Cause: Chassis Control command (Power On), Cmd channel: lan. | Asserted<br>0027 | 2026&#x2F;11&#x2F;27 07:31:47 | 0x08000021 | OK | The OS System ACPI power state is off. | Asserted<br>0028 | 2026&#x2F;11&#x2F;27 07:33:54 | 0x08000003 | OK | The OS System ACPI power state is on. | Asserted<br>0029 | 2026&#x2F;11&#x2F;27 07:33:54 | 0x08000027 | OK | The Host System start&#x2F;restart detected, Restart Cause: Chassis Control command (Power On), Cmd channel: lan. | Asserted<br>0030 | 2026&#x2F;11&#x2F;27 07:38:26 | 0x08000027 | OK | The Host System start&#x2F;restart detected, Restart Cause: unknown, Cmd channel: unknown. | Asserted<br>0031 | 2026&#x2F;11&#x2F;27 07:44:14 | 0x08000001 | OK | The OS System start&#x2F;restart detected (BIOS startup completed), Restart Cause: Chassis Control command (Power Off), Cmd channel: lan. | Asserted<br>0032 | 2026&#x2F;11&#x2F;27 07:46:49 | 0x08000021 | OK | The OS System ACPI power state is off. | Asserted<br>0033 | 2026&#x2F;11&#x2F;27 07:55:53 | 0x08000003 | OK | The OS System ACPI power state is on. | Asserted<br>0034 | 2026&#x2F;11&#x2F;27 07:55:53 | 0x08000027 | OK | The Host System start&#x2F;restart detected, Restart Cause: Chassis Control command (Power On), Cmd channel: lan. | Asserted<br>0035 | 2026&#x2F;11&#x2F;27 08:01:43 | 0x08000001 | OK | The OS System start&#x2F;restart detected (BIOS startup completed), Restart Cause: Chassis Control command (Power Off), Cmd channel: lan. | Asserted<br>0036 | 2026&#x2F;11&#x2F;27 08:22:21 | 0x08000021 | OK | The OS System ACPI power state is off. | Asserted<br>0037 | 2026&#x2F;11&#x2F;27 08:22:35 | 0x08000003 | OK | The OS System ACPI power state is on. | Asserted<br>0038 | 2026&#x2F;11&#x2F;27 08:22:35 | 0x08000027 | OK | The Host System start&#x2F;restart detected, Restart Cause: Chassis Control command (Power Cycle), Cmd channel: lan. | Asserted<br>0039 | 2026&#x2F;11&#x2F;27 08:28:22 | 0x08000001 | OK | The OS System start&#x2F;restart detected (BIOS startup completed), Restart Cause: Chassis Control command (Power Cycle), Cmd channel: lan. | Asserted<br>0040 | 2026&#x2F;11&#x2F;27 08:55:01 | 0x08000021 | OK | The OS System ACPI power state is off. | Asserted<br>0041 | 2026&#x2F;11&#x2F;27 08:55:15 | 0x08000003 | OK | The OS System ACPI power state is on. | Asserted<br>0042 | 2026&#x2F;11&#x2F;27 08:55:15 | 0x08000027 | OK | The Host System start&#x2F;restart detected, Restart Cause: Chassis Control command (Power Cycle), Cmd channel: lan. | Asserted<br>0043 | 2026&#x2F;11&#x2F;27 09:01:07 | 0x08000001 | OK | The OS System start&#x2F;restart detected (BIOS startup completed), Restart Cause: Chassis Control command (Power Cycle), Cmd channel: lan. | Asserted<br>0044 | 2026&#x2F;11&#x2F;27 09:39:56 | 0x08000021 | OK | The OS System ACPI power state is off. | Asserted<br>0045 | 2026&#x2F;11&#x2F;27 09:40:32 | 0x08000003 | OK | The OS System ACPI power state is on. | Asserted<br>0046 | 2026&#x2F;11&#x2F;27 09:40:32 | 0x08000027 | OK | The Host System start&#x2F;restart detected, Restart Cause: Chassis Control command (Power On), Cmd channel: lan. | Asserted<br>0047 | 2026&#x2F;11&#x2F;27 09:43:18 | 0x08000001 | OK | The OS System start&#x2F;restart detected (BIOS startup completed), Restart Cause: Chassis Control command (Power Off), Cmd channel: lan. | Asserted<br>0048 | 2026&#x2F;12&#x2F;03 20:00:38 | 0x08000021 | OK | The OS System ACPI power state is off. | Asserted<br>0049 | 2026&#x2F;12&#x2F;03 20:01:14 | 0x08000003 | OK | The OS System ACPI power state is on. | Asserted<br>0050 | 2026&#x2F;12&#x2F;03 20:01:14 | 0x08000027 | OK | The Host System start&#x2F;restart detected, Restart Cause: Chassis Control command (Power On), Cmd channel: lan. | Asserted<br>0051 | 2026&#x2F;12&#x2F;03 20:03:58 | 0x08000001 | OK | The OS System start&#x2F;restart detected (BIOS startup completed), Restart Cause: Chassis Control command (Power Off), Cmd channel: lan. | Asserted<br>0052 | 2026&#x2F;12&#x2F;04 00:24:17 | 0x0800000B | OK | CATERR&#x2F;IERR was detected, and BMC began to collect information. | Asserted<br>0053 | 2026&#x2F;12&#x2F;04 00:24:28 | 0x0800000D | OK | CATERR&#x2F;IERR was detected, and BMC had completed the information collection. | Asserted<br>0054 | 2026&#x2F;12&#x2F;04 00:24:28 | 0x01030001 | Critical | The CPU 0 has an uncorrectable error(IERR), unknown. | Asserted<br>0055 | 2026&#x2F;12&#x2F;04 11:48:42 | 0x08000021 | OK | The OS System ACPI power state is off. | Asserted<br>0056 | 2026&#x2F;12&#x2F;04 11:48:42 | 0x01030002 | Critical | The CPU 0 has an uncorrectable error(IERR), unknown. | Deasserted<br>0057 | 2026&#x2F;12&#x2F;04 11:49:58 | 0x01000001 | OK | The CPU 0 inserted (Device Present). | Asserted<br>0058 | 2026&#x2F;12&#x2F;04 11:49:58 | 0x01000001 | OK | The CPU 1 inserted (Device Present). | Asserted<br>0059 | 2026&#x2F;12&#x2F;04 11:49:59 | 0x08000021 | OK | The OS System ACPI power state is off. | Asserted<br>0060 | 2026&#x2F;12&#x2F;04 11:50:02 | 0x09000001 | OK | The BMC start&#x2F;restart detected, Restart Cause is: AC power on, Cmd channel: lan. | Asserted<br>0061 | 2026&#x2F;12&#x2F;04 11:50:21 | 0x07000001 | OK | The PSU 1 inserted (Device Present). | Asserted<br>0062 | 2026&#x2F;12&#x2F;04 11:50:21 | 0x07000001 | OK | The PSU 2 inserted (Device Present). | Asserted<br>0063 | 2026&#x2F;12&#x2F;04 11:50:25 | 0x0A030011 | OK | The Chassis GPUNode1_Present inserted (Device Present). | Asserted<br>0064 | 2026&#x2F;12&#x2F;04 11:50:25 | 0x0A030011 | OK | The Chassis GPUNode3_Present inserted (Device Present). | Asserted<br>0065 | 2026&#x2F;12&#x2F;04 12:03:35 | 0x08000003 | OK | The OS System ACPI power state is on. | Asserted<br>0066 | 2026&#x2F;12&#x2F;04 12:03:35 | 0x08000027 | OK | The Host System start&#x2F;restart detected, Restart Cause: Chassis Control command (Power On), Cmd channel: lan. | Asserted<br>0067 | 2026&#x2F;12&#x2F;04 12:04:59 | 0x08000027 | OK | The Host System start&#x2F;restart detected, Restart Cause: unknown, Cmd channel: unknown. | Asserted<br>0068 | 2026&#x2F;12&#x2F;04 12:05:03 | 0x09000003 | OK | The SEL of BMC is cleared. | Asserted<br>0069 | 2026&#x2F;12&#x2F;04 12:10:48 | 0x0800000B | OK | CATERR&#x2F;IERR was detected, and BMC began to collect information. | Asserted<br>0070 | 2026&#x2F;12&#x2F;04 12:10:49 | 0x01030001 | Critical | The CPU 0 has an uncorrectable error(IERR), unknown. | Asserted<br>0071 | 2026&#x2F;12&#x2F;04 12:10:50 | 0x08000001 | OK | The OS System start&#x2F;restart detected (BIOS startup completed), Restart Cause: Chassis Control command (Power On), Cmd channel: lan. | Asserted<br>0072 | 2026&#x2F;12&#x2F;04 12:10:59 | 0x0800000D | OK | CATERR&#x2F;IERR was detected, and BMC had completed the information collection. | Asserted<br>0073 | 2026&#x2F;12&#x2F;04 12:11:54 | 0x0201001D | Minor | The Memory DIMMG0_Temp temperature reading failed. | Asserted<br>0074 | 2026&#x2F;12&#x2F;04 12:12:34 | 0x0201001D | Minor | The Memory DIMMG1_Temp temperature reading failed. | Asserted<br>0075 | 2026&#x2F;12&#x2F;04 12:48:16 | 0x08000021 | OK | The OS System ACPI power state is off. | Asserted<br>0076 | 2026&#x2F;12&#x2F;04 12:48:16 | 0x01030002 | Critical | The CPU 0 has an uncorrectable error(IERR), unknown. | Deasserted<br>0077 | 2026&#x2F;12&#x2F;04 12:48:18 | 0x0201001E | Minor | The Memory DIMMG1_Temp temperature reading failed. | Deasserted<br>0078 | 2026&#x2F;12&#x2F;04 12:48:18 | 0x0201001E | Minor | The Memory DIMMG0_Temp temperature reading failed. | Deasserted<br>0079 | 2026&#x2F;12&#x2F;06 17:43:26 | 0x08000003 | OK | The OS System ACPI power state is on. | Asserted<br>0080 | 2026&#x2F;12&#x2F;06 17:43:26 | 0x08000027 | OK | The Host System start&#x2F;restart detected, Restart Cause: Chassis Control command (Power On), Cmd channel: lan. | Asserted<br>0081 | 2026&#x2F;12&#x2F;06 17:44:53 | 0x08000021 | OK | The OS System ACPI power state is off. | Asserted<br>0082 | 2026&#x2F;12&#x2F;06 17:47:06 | 0x08000003 | OK | The OS System ACPI power state is on. | Asserted<br>0083 | 2026&#x2F;12&#x2F;06 17:47:06 | 0x08000027 | OK | The Host System start&#x2F;restart detected, Restart Cause: Chassis Control command (Power On), Cmd channel: lan. | Asserted<br>0084 | 2026&#x2F;12&#x2F;06 17:49:50 | 0x0800000B | OK | CATERR&#x2F;IERR was detected, and BMC began to collect information. | Asserted<br>0085 | 2026&#x2F;12&#x2F;06 17:49:53 | 0x08000001 | OK | The OS System start&#x2F;restart detected (BIOS startup completed), Restart Cause: Chassis Control command (Power Off), Cmd channel: lan. | Asserted<br>0086 | 2026&#x2F;12&#x2F;06 17:50:47 | 0x0800000D | OK | CATERR&#x2F;IERR was detected, and BMC had completed the information collection. | Asserted<br>0087 | 2026&#x2F;12&#x2F;06 17:50:48 | 0x01030001 | Critical | The CPU  has an uncorrectable error(IERR), unknown. | Asserted<br>0088 | 2026&#x2F;12&#x2F;06 17:51:09 | 0x0201001D | Minor | The Memory DIMMG0_Temp temperature reading failed. | Asserted<br>0089 | 2026&#x2F;12&#x2F;06 17:51:59 | 0x0201001D | Minor | The Memory DIMMG1_Temp temperature reading failed. | Asserted<br>0090 | 2026&#x2F;12&#x2F;06 17:55:46 | 0x08000021 | OK | The OS System ACPI power state is off. | Asserted<br>0091 | 2026&#x2F;12&#x2F;06 17:55:46 | 0x01030002 | Critical | The CPU  has an uncorrectable error(IERR), unknown. | Deasserted<br>0092 | 2026&#x2F;12&#x2F;06 17:55:50 | 0x0201001E | Minor | The Memory DIMMG1_Temp temperature reading failed. | Deasserted<br>0093 | 2026&#x2F;12&#x2F;06 17:55:50 | 0x0201001E | Minor | The Memory DIMMG0_Temp temperature reading failed. | Deasserted<br>0094 | 2026&#x2F;12&#x2F;06 17:57:07 | 0x08000003 | OK | The OS System ACPI power state is on. | Asserted<br>0095 | 2026&#x2F;12&#x2F;06 17:57:07 | 0x08000027 | OK | The Host System start&#x2F;restart detected, Restart Cause: Chassis Control command (Power On), Cmd channel: lan. | Asserted<br>0096 | 2026&#x2F;12&#x2F;06 17:59:52 | 0x0800000B | OK | CATERR&#x2F;IERR was detected, and BMC began to collect information. | Asserted<br>0097 | 2026&#x2F;12&#x2F;06 17:59:54 | 0x08000001 | OK | The OS System start&#x2F;restart detected (BIOS startup completed), Restart Cause: Chassis Control command (Power Off), Cmd channel: lan. | Asserted<br>0098 | 2026&#x2F;12&#x2F;06 18:00:47 | 0x0800000D | OK | CATERR&#x2F;IERR was detected, and BMC had completed the information collection. | Asserted<br>0099 | 2026&#x2F;12&#x2F;06 18:00:47 | 0x01030001 | Critical | The CPU  has an uncorrectable error(IERR), unknown. | Asserted<br>0100 | 2026&#x2F;12&#x2F;06 18:01:10 | 0x0201001D | Minor | The Memory DIMMG0_Temp temperature reading failed. | Asserted<br>0101 | 2026&#x2F;12&#x2F;06 18:02:00 | 0x0201001D | Minor | The Memory DIMMG1_Temp temperature reading failed. | Asserted<br>0102 | 2026&#x2F;12&#x2F;06 18:23:32 | 0x08000021 | OK | The OS System ACPI power state is off. | Asserted<br>0103 | 2026&#x2F;12&#x2F;06 18:23:32 | 0x01030002 | Critical | The CPU  has an uncorrectable error(IERR), unknown. | Deasserted<br>0104 | 2026&#x2F;12&#x2F;06 18:23:35 | 0x0201001E | Minor | The Memory DIMMG1_Temp temperature reading failed. | Deasserted<br>0105 | 2026&#x2F;12&#x2F;06 18:23:35 | 0x0201001E | Minor | The Memory DIMMG0_Temp temperature reading failed. | Deasserted<br>0106 | 2026&#x2F;12&#x2F;08 14:19:04 | 0x08000003 | OK | The OS System ACPI power state is on. | Asserted<br>0107 | 2026&#x2F;12&#x2F;08 14:19:04 | 0x08000027 | OK | The Host System start&#x2F;restart detected, Restart Cause: Chassis Control command (Power On), Cmd channel: web. | Asserted<br>0108 | 2026&#x2F;12&#x2F;08 14:40:28 | 0x08000027 | OK | The Host System start&#x2F;restart detected, Restart Cause: unknown, Cmd channel: unknown. | Asserted<br>0109 | 2026&#x2F;12&#x2F;08 14:42:57 | 0x08000027 | OK | The Host System start&#x2F;restart detected, Restart Cause: Chassis Control command (Power Reset), Cmd channel: web. | Asserted<br>0110 | 2026&#x2F;12&#x2F;08 14:45:06 | 0x08000001 | OK | The OS System start&#x2F;restart detected (BIOS startup completed), Restart Cause: Chassis Control command (Power Off), Cmd channel: lan. | Asserted<br>0111 | 2026&#x2F;12&#x2F;08 14:45:08 | 0x0800000B | OK | CATERR&#x2F;IERR was detected, and BMC began to collect information. | Asserted<br>0112 | 2026&#x2F;12&#x2F;08 14:45:10 | 0x01030001 | Critical | The CPU 0 has an uncorrectable error(IERR), unknown. | Asserted<br>0113 | 2026&#x2F;12&#x2F;08 14:45:20 | 0x0800000D | OK | CATERR&#x2F;IERR was detected, and BMC had completed the information collection. | Asserted<br>0114 | 2026&#x2F;12&#x2F;08 14:46:13 | 0x08000027 | OK | The Host System start&#x2F;restart detected, Restart Cause: Chassis Control command (Power Reset), Cmd channel: web. | Asserted<br>0115 | 2026&#x2F;12&#x2F;08 14:46:13 | 0x01030002 | Critical | The CPU 0 has an uncorrectable error(IERR), unknown. | Deasserted<br>0116 | 2026&#x2F;12&#x2F;08 14:48:14 | 0x08000001 | OK | The OS System start&#x2F;restart detected (BIOS startup completed), Restart Cause: Chassis Control command (Power Reset), Cmd channel: web. | Asserted<br>0117 | 2026&#x2F;12&#x2F;08 14:48:16 | 0x0800000B | OK | CATERR&#x2F;IERR was detected, and BMC began to collect information. | Asserted<br>0118 | 2026&#x2F;12&#x2F;08 14:48:27 | 0x0800000D | OK | CATERR&#x2F;IERR was detected, and BMC had completed the information collection. | Asserted<br>0119 | 2026&#x2F;12&#x2F;08 14:48:28 | 0x01030001 | Critical | The CPU 0 has an uncorrectable error(IERR), unknown. | Asserted<br>0120 | 2026&#x2F;12&#x2F;08 14:50:01 | 0x08000021 | OK | The OS System ACPI power state is off. | Asserted<br>0121 | 2026&#x2F;12&#x2F;08 14:50:01 | 0x01030002 | Critical | The CPU 0 has an uncorrectable error(IERR), unknown. | Deasserted<br>0122 | 2026&#x2F;12&#x2F;08 14:50:34 | 0x08000003 | OK | The OS System ACPI power state is on. | Asserted<br>0123 | 2026&#x2F;12&#x2F;08 14:50:34 | 0x08000027 | OK | The Host System start&#x2F;restart detected, Restart Cause: Chassis Control command (Power On), Cmd channel: web. | Asserted<br>0124 | 2026&#x2F;12&#x2F;08 14:52:45 | 0x08000001 | OK | The OS System start&#x2F;restart detected (BIOS startup completed), Restart Cause: Chassis Control command (Power Off), Cmd channel: web. | Asserted<br>0125 | 2026&#x2F;12&#x2F;08 14:52:47 | 0x0800000B | OK | CATERR&#x2F;IERR was detected, and BMC began to collect information. | Asserted<br>0126 | 2026&#x2F;12&#x2F;08 14:52:48 | 0x01030001 | Critical | The CPU 1 has an uncorrectable error(IERR), unknown. | Asserted<br>0127 | 2026&#x2F;12&#x2F;08 14:52:48 | 0x0800000D | OK | CATERR&#x2F;IERR was detected, and BMC had completed the information collection. | Asserted<br>0128 | 2026&#x2F;12&#x2F;08 14:52:49 | 0x01030001 | Critical | The CPU 0 has an uncorrectable error(IERR), unknown. | Asserted<br>0129 | 2026&#x2F;12&#x2F;08 14:58:52 | 0x08000021 | OK | The OS System ACPI power state is off. | Asserted<br>0130 | 2026&#x2F;12&#x2F;08 14:58:52 | 0x01030002 | Critical | The CPU 0 has an uncorrectable error(IERR), unknown. | Deasserted<br>0131 | 2026&#x2F;12&#x2F;08 14:58:52 | 0x01030002 | Critical | The CPU 1 has an uncorrectable error(IERR), unknown. | Deasserted<br>0132 | 2026&#x2F;12&#x2F;08 15:00:12 | 0x01000001 | OK | The CPU 0 inserted (Device Present). | Asserted<br>0133 | 2026&#x2F;12&#x2F;08 15:00:12 | 0x01000001 | OK | The CPU 1 inserted (Device Present). | Asserted<br>0134 | 2026&#x2F;12&#x2F;08 15:00:13 | 0x08000021 | OK | The OS System ACPI power state is off. | Asserted<br>0135 | 2026&#x2F;12&#x2F;08 15:00:16 | 0x09000001 | OK | The BMC start&#x2F;restart detected, Restart Cause is: AC power on, Cmd channel: unknown. | Asserted<br>0136 | 2026&#x2F;12&#x2F;08 15:00:34 | 0x07000001 | OK | The PSU 1 inserted (Device Present). | Asserted<br>0137 | 2026&#x2F;12&#x2F;08 15:00:35 | 0x07000001 | OK | The PSU 2 inserted (Device Present). | Asserted<br>0138 | 2026&#x2F;12&#x2F;08 15:00:39 | 0x0A030011 | OK | The Chassis GPUNode1_Present inserted (Device Present). | Asserted<br>0139 | 2026&#x2F;12&#x2F;08 15:00:39 | 0x0A030011 | OK | The Chassis GPUNode3_Present inserted (Device Present). | Asserted<br>0140 | 2026&#x2F;12&#x2F;08 15:03:14 | 0x08000003 | OK | The OS System ACPI power state is on. | Asserted<br>0141 | 2026&#x2F;12&#x2F;08 15:03:14 | 0x08000027 | OK | The Host System start&#x2F;restart detected, Restart Cause: Chassis Control command (Power On), Cmd channel: web. | Asserted<br>0142 | 2026&#x2F;12&#x2F;08 15:04:38 | 0x08000027 | OK | The Host System start&#x2F;restart detected, Restart Cause: unknown, Cmd channel: unknown. | Asserted<br>0143 | 2026&#x2F;12&#x2F;08 15:05:48 | 0x08000021 | OK | The OS System ACPI power state is off. | Asserted<br>0144 | 2026&#x2F;12&#x2F;08 15:36:53 | 0x01000001 | OK | The CPU 0 inserted (Device Present). | Asserted<br>0145 | 2026&#x2F;12&#x2F;08 15:36:53 | 0x01000001 | OK | The CPU 1 inserted (Device Present). | Asserted<br>0146 | 2026&#x2F;12&#x2F;08 15:36:54 | 0x08000021 | OK | The OS System ACPI power state is off. | Asserted<br>0147 | 2026&#x2F;12&#x2F;08 15:36:56 | 0x09000001 | OK | The BMC start&#x2F;restart detected, Restart Cause is: AC power on, Cmd channel: unknown. | Asserted<br>0148 | 2026&#x2F;12&#x2F;08 15:36:58 | 0x0A000001 | OK | The power button is pressed. | Asserted<br>0149 | 2026&#x2F;12&#x2F;08 15:37:14 | 0x07000001 | OK | The PSU 1 inserted (Device Present). | Asserted<br>0150 | 2026&#x2F;12&#x2F;08 15:37:14 | 0x07000001 | OK | The PSU 2 inserted (Device Present). | Asserted<br>0151 | 2026&#x2F;12&#x2F;08 15:37:19 | 0x0A030011 | OK | The Chassis GPUNode1_Present inserted (Device Present). | Asserted<br>0152 | 2026&#x2F;12&#x2F;08 15:37:19 | 0x0A030011 | OK | The Chassis GPUNode3_Present inserted (Device Present). | Asserted<br>0153 | 2026&#x2F;12&#x2F;08 15:38:17 | 0x0A000001 | OK | The power button is pressed. | Asserted<br>0154 | 2026&#x2F;12&#x2F;08 15:38:21 | 0x08000003 | OK | The OS System ACPI power state is on. | Asserted<br>0155 | 2026&#x2F;12&#x2F;08 15:38:21 | 0x08000027 | OK | The Host System start&#x2F;restart detected, Restart Cause: power-up via power button, Cmd channel: unknown. | Asserted<br>0156 | 2026&#x2F;12&#x2F;08 15:42:57 | 0x08000027 | OK | The Host System start&#x2F;restart detected, Restart Cause: unknown, Cmd channel: unknown. | Asserted<br>0157 | 2026&#x2F;12&#x2F;08 15:44:28 | 0x08000021 | OK | The OS System ACPI power state is off. | Asserted<br>0158 | 2026&#x2F;12&#x2F;08 15:44:30 | 0x01030011 | Critical | The CPU 1 temperature (nan degrees C) is too high and has triggered the CPU to powered off(CPU Thermal Trip). | Asserted<br>0159 | 2026&#x2F;12&#x2F;08 15:44:33 | 0x01030012 | Critical | The CPU 1 temperature (nan degrees C) is too high and has triggered the CPU to powered off(CPU Thermal Trip). | Deasserted<br>0160 | 2026&#x2F;12&#x2F;08 15:48:45 | 0x08000003 | OK | The OS System ACPI power state is on. | Asserted<br>0161 | 2026&#x2F;12&#x2F;08 15:48:45 | 0x08000027 | OK | The Host System start&#x2F;restart detected, Restart Cause: Chassis Control command (Power On), Cmd channel: web. | Asserted<br>0162 | 2026&#x2F;12&#x2F;08 15:53:54 | 0x08000021 | OK | The OS System ACPI power state is off. | Asserted<br>0163 | 2026&#x2F;12&#x2F;08 15:53:56 | 0x01030011 | Critical | The CPU 1 temperature (nan degrees C) is too high and has triggered the CPU to powered off(CPU Thermal Trip). | Asserted<br>0164 | 2026&#x2F;12&#x2F;08 15:54:00 | 0x01030012 | Critical | The CPU 1 temperature (nan degrees C) is too high and has triggered the CPU to powered off(CPU Thermal Trip). | Deasserted<br>0165 | 2026&#x2F;12&#x2F;08 15:57:09 | 0x01000001 | OK | The CPU 0 inserted (Device Present). | Asserted<br>0166 | 2026&#x2F;12&#x2F;08 15:57:09 | 0x01000001 | OK | The CPU 1 inserted (Device Present). | Asserted<br>0167 | 2026&#x2F;12&#x2F;08 15:57:09 | 0x08000021 | OK | The OS System ACPI power state is off. | Asserted<br>0168 | 2026&#x2F;12&#x2F;08 15:57:13 | 0x09000001 | OK | The BMC start&#x2F;restart detected, Restart Cause is: AC power on, Cmd channel: unknown. | Asserted<br>0169 | 2026&#x2F;12&#x2F;08 15:57:31 | 0x07000001 | OK | The PSU 1 inserted (Device Present). | Asserted<br>0170 | 2026&#x2F;12&#x2F;08 15:57:32 | 0x07000001 | OK | The PSU 2 inserted (Device Present). | Asserted<br>0171 | 2026&#x2F;12&#x2F;08 15:57:37 | 0x0A030011 | OK | The Chassis GPUNode1_Present inserted (Device Present). | Asserted<br>0172 | 2026&#x2F;12&#x2F;08 15:57:37 | 0x0A030011 | OK | The Chassis GPUNode3_Present inserted (Device Present). | Asserted<br>0173 | 2026&#x2F;12&#x2F;08 15:59:09 | 0x08000003 | OK | The OS System ACPI power state is on. | Asserted<br>0174 | 2026&#x2F;12&#x2F;08 15:59:09 | 0x08000027 | OK | The Host System start&#x2F;restart detected, Restart Cause: Chassis Control command (Power On), Cmd channel: web. | Asserted<br>0175 | 2026&#x2F;12&#x2F;08 16:01:09 | 0x08000001 | OK | The OS System start&#x2F;restart detected (BIOS startup completed), Restart Cause: Chassis Control command (Power On), Cmd channel: web. | Asserted<br>0176 | 2026&#x2F;12&#x2F;08 16:03:30 | 0x08000021 | OK | The OS System ACPI power state is off. | Asserted</p>
-</li>
-<li><p>BMC SEL日志中可以分析得出最早的CPU故障信息为2026&#x2F;12&#x2F;04 12:10:48 CPU 0 error (IERR)</p>
-<p>0069 | 2026&#x2F;12&#x2F;04 12:10:48 | 0x0800000B | OK | CATERR&#x2F;IERR was detected, and BMC began to collect information. | Asserted<br>0070 | 2026&#x2F;12&#x2F;04 12:10:49 | 0x01030001 | Critical | The CPU 0 has an uncorrectable error(IERR), unknown. | Asserted<br>0071 | 2026&#x2F;12&#x2F;04 12:10:50 | 0x08000001 | OK | The OS System start&#x2F;restart detected (BIOS startup completed), Restart Cause: Chassis Control command (Power On), Cmd channel: lan. | Asserted<br>0072 | 2026&#x2F;12&#x2F;04 12:10:59 | 0x0800000D | OK | CATERR&#x2F;IERR was detected, and BMC had completed the information collection. | Asserted<br>0073 | 2026&#x2F;12&#x2F;04 12:11:54 | 0x0201001D | Minor | The Memory DIMMG0_Temp temperature reading failed. | Asserted<br>0074 | 2026&#x2F;12&#x2F;04 12:12:34 | 0x0201001D | Minor | The Memory DIMMG1_Temp temperature reading failed. | Asserted<br>0075 | 2026&#x2F;12&#x2F;04 12:48:16 | 0x08000021 | OK | The OS System ACPI power state is off. | Asserted<br>0076 | 2026&#x2F;12&#x2F;04 12:48:16 | 0x01030002 | Critical | The CPU 0 has an uncorrectable error(IERR), unknown. | Deasserted</p>
-</li>
-</ul>
-<p>2026:12:08现场重新拔插CPU节点，之后出现CPU 0 error(IERR) -&gt; CPU 1 error(IERR)</p>
-<pre><code>0116 | 2026/12/08 14:48:14 | 0x08000001 | OK | The OS System start/restart detected (BIOS startup completed), Restart Cause: Chassis Control command (Power Reset), Cmd channel: web. | Asserted
-0117 | 2026/12/08 14:48:16 | 0x0800000B | OK | CATERR/IERR was detected, and BMC began to collect information. | Asserted
-0118 | 2026/12/08 14:48:27 | 0x0800000D | OK | CATERR/IERR was detected, and BMC had completed the information collection. | Asserted
-0119 | 2026/12/08 14:48:28 | 0x01030001 | Critical | The CPU 0 has an uncorrectable error(IERR), unknown. | Asserted
-0120 | 2026/12/08 14:50:01 | 0x08000021 | OK | The OS System ACPI power state is off. | Asserted
-0121 | 2026/12/08 14:50:01 | 0x01030002 | Critical | The CPU 0 has an uncorrectable error(IERR), unknown. | Deasserted
-0122 | 2026/12/08 14:50:34 | 0x08000003 | OK | The OS System ACPI power state is on. | Asserted
-0123 | 2026/12/08 14:50:34 | 0x08000027 | OK | The Host System start/restart detected, Restart Cause: Chassis Control command (Power On), Cmd channel: web. | Asserted
-0124 | 2026/12/08 14:52:45 | 0x08000001 | OK | The OS System start/restart detected (BIOS startup completed), Restart Cause: Chassis Control command (Power Off), Cmd channel: web. | Asserted
-0125 | 2026/12/08 14:52:47 | 0x0800000B | OK | CATERR/IERR was detected, and BMC began to collect information. | Asserted
-0126 | 2026/12/08 14:52:48 | 0x01030001 | Critical | The CPU 1 has an uncorrectable error(IERR), unknown. | Asserted
-0127 | 2026/12/08 14:52:48 | 0x0800000D | OK | CATERR/IERR was detected, and BMC had completed the information collection. | Asserted
-0128 | 2026/12/08 14:52:49 | 0x01030001 | Critical | The CPU 0 has an uncorrectable error(IERR), unknown. | Asserted
-0129 | 2026/12/08 14:58:52 | 0x08000021 | OK | The OS System ACPI power state is off. | Asserted
-0130 | 2026/12/08 14:58:52 | 0x01030002 | Critical | The CPU 0 has an uncorrectable error(IERR), unknown. | Deasserted
-0131 | 2026/12/08 14:58:52 | 0x01030002 | Critical | The CPU 1 has an uncorrectable error(IERR), unknown. | Deasserted
-</code></pre>
-<ul>
-<li>CPU0 是主处理器，在双路系统中通常承担更多初始化、总线控制等职责。当 CPU0 出现不可纠正的内部错误时，它会通过总线向平台发出 CATERR 信号，这个信号可能被 CPU1 一并感知，导致 CPU1 也记录 IERR。</li>
-</ul>
-<h2 id="二、故障处理"><a href="#二、故障处理" class="headerlink" title="二、故障处理"></a>二、故障处理</h2><ul>
-<li><p>根据BMC SEL日志首次出现的CPU 0 error(IERR)更换CPU 0，故障消除，BMC SEL日志显示CPU节点系统启动正常</p>
-<p>0165 | 2026&#x2F;12&#x2F;08 15:57:09 | 0x01000001 | OK | The CPU 0 inserted (Device Present). | Asserted<br>0166 | 2026&#x2F;12&#x2F;08 15:57:09 | 0x01000001 | OK | The CPU 1 inserted (Device Present). | Asserted<br>0167 | 2026&#x2F;12&#x2F;08 15:57:09 | 0x08000021 | OK | The OS System ACPI power state is off. | Asserted<br>0168 | 2026&#x2F;12&#x2F;08 15:57:13 | 0x09000001 | OK | The BMC start&#x2F;restart detected, Restart Cause is: AC power on, Cmd channel: unknown. | Asserted<br>0169 | 2026&#x2F;12&#x2F;08 15:57:31 | 0x07000001 | OK | The PSU 1 inserted (Device Present). | Asserted<br>0170 | 2026&#x2F;12&#x2F;08 15:57:32 | 0x07000001 | OK | The PSU 2 inserted (Device Present). | Asserted<br>0171 | 2026&#x2F;12&#x2F;08 15:57:37 | 0x0A030011 | OK | The Chassis GPUNode1_Present inserted (Device Present). | Asserted<br>0172 | 2026&#x2F;12&#x2F;08 15:57:37 | 0x0A030011 | OK | The Chassis GPUNode3_Present inserted (Device Present). | Asserted<br>0173 | 2026&#x2F;12&#x2F;08 15:59:09 | 0x08000003 | OK | The OS System ACPI power state is on. | Asserted<br>0174 | 2026&#x2F;12&#x2F;08 15:59:09 | 0x08000027 | OK | The Host System start&#x2F;restart detected, Restart Cause: Chassis Control command (Power On), Cmd channel: web. | Asserted<br>0175 | 2026&#x2F;12&#x2F;08 16:01:09 | 0x08000001 | OK | The OS System start&#x2F;restart detected (BIOS startup completed), Restart Cause: Chassis Control command (Power On), Cmd channel: web. | Asserted<br>0176 | 2026&#x2F;12&#x2F;08 16:03:30 | 0x08000021 | OK | The OS System ACPI power state is off. | Asserted</p>
-</li>
-</ul>
-<h2 id="三、额外补充"><a href="#三、额外补充" class="headerlink" title="三、额外补充"></a>三、额外补充</h2><pre><code>0153 | 2026/12/08 15:38:17 | 0x0A000001 | OK | The power button is pressed. | Asserted
-0154 | 2026/12/08 15:38:21 | 0x08000003 | OK | The OS System ACPI power state is on. | Asserted
-0155 | 2026/12/08 15:38:21 | 0x08000027 | OK | The Host System start/restart detected, Restart Cause: power-up via power button, Cmd channel: unknown. | Asserted
-0156 | 2026/12/08 15:42:57 | 0x08000027 | OK | The Host System start/restart detected, Restart Cause: unknown, Cmd channel: unknown. | Asserted
-0157 | 2026/12/08 15:44:28 | 0x08000021 | OK | The OS System ACPI power state is off. | Asserted
-0158 | 2026/12/08 15:44:30 | 0x01030011 | Critical | The CPU 1 temperature (nan degrees C) is too high and has triggered the CPU to powered off(CPU Thermal Trip). | Asserted
-0159 | 2026/12/08 15:44:33 | 0x01030012 | Critical | The CPU 1 temperature (nan degrees C) is too high and has triggered the CPU to powered off(CPU Thermal Trip). | Deasserted
-0160 | 2026/12/08 15:48:45 | 0x08000003 | OK | The OS System ACPI power state is on. | Asserted
-0161 | 2026/12/08 15:48:45 | 0x08000027 | OK | The Host System start/restart detected, Restart Cause: Chassis Control command (Power On), Cmd channel: web. | Asserted
-0162 | 2026/12/08 15:53:54 | 0x08000021 | OK | The OS System ACPI power state is off. | Asserted
-0163 | 2026/12/08 15:53:56 | 0x01030011 | Critical | The CPU 1 temperature (nan degrees C) is too high and has triggered the CPU to powered off(CPU Thermal Trip). | Asserted
-0164 | 2026/12/08 15:54:00 | 0x01030012 | Critical | The CPU 1 temperature (nan degrees C) is too high and has triggered the CPU to powered off(CPU Thermal Trip). | Deasserted
-</code></pre>
-<ul>
-<li><p>BMC SEL中报错信息：<br>0158 | 2026&#x2F;12&#x2F;08 15:44:30 | 0x01030011 | Critical | The CPU 1 temperature (nan degrees C) is too high and has triggered the CPU to powered off(CPU Thermal Trip). | Asserted</p>
-</li>
-<li><p>0159 | 2026&#x2F;12&#x2F;08 15:44:33 | 0x01030012 | Critical | The CPU 1 temperature (nan degrees C) is too high and has triggered the CPU to powered off(CPU Thermal Trip). | Deasserted</p>
-</li>
-<li><p>可能是因为CPU节点拔插AC重启时，冷凝管接头接触不良导致，重新拔插CPU节点，CPU 1温度异常故障消除</p>
-</li>
-</ul>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/30/CPU%E8%8A%82%E7%82%B9CPU%E8%8A%AF%E7%89%87%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" data-id="cmy9ur24q000tag049qw3bq41" data-title="CPU节点CPU芯片故障处理" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="http://example.com/2026/12/30/Linux%E6%8E%92%E6%9F%A5%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E5%90%88%E9%9B%86/" data-id="cmy9v619o000r30045s4s2g9x" data-title="Linux排查常用命令合集" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -1018,90 +773,7 @@ Error_Log:43 | 11/09/2026 | 22:11:29 | Slot / Connector PCIE_Status | Fault Stat
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/30/PCIE%E9%93%BE%E8%B7%AF%E9%99%8D%E5%B8%A6%E5%AE%BD%E6%97%A5%E5%BF%97pcieswitch%E6%97%A5%E5%BF%97%E5%88%86%E6%9E%90/" data-id="cmy9ur24r000vag046a1h2k0e" data-title="PCIE链路降带宽日志【pcieswitch日志】分析" class="article-share-link"><span class="fa fa-share">Share</span></a>
-      
-      
-      
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E8%BF%90%E7%BB%B4%E7%AC%94%E8%AE%B0/" rel="tag">运维笔记</a></li></ul>
-
-    </footer>
-  </div>
-  
-</article>
-
-
-
-  
-    <article id="post-Redfish 技术简介与应用场景 现代、基于 Web 的服务器管理标准接口" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/12/30/Redfish%20%E6%8A%80%E6%9C%AF%E7%AE%80%E4%BB%8B%E4%B8%8E%E5%BA%94%E7%94%A8%E5%9C%BA%E6%99%AF%20%E7%8E%B0%E4%BB%A3%E3%80%81%E5%9F%BA%E4%BA%8E%20Web%20%E7%9A%84%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%AE%A1%E7%90%86%E6%A0%87%E5%87%86%E6%8E%A5%E5%8F%A3/" class="article-date">
-  <time class="dt-published" datetime="2026-12-29T16:00:00.000Z" itemprop="datePublished">2026-12-30</time>
-</a>
-    
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/12/30/Redfish%20%E6%8A%80%E6%9C%AF%E7%AE%80%E4%BB%8B%E4%B8%8E%E5%BA%94%E7%94%A8%E5%9C%BA%E6%99%AF%20%E7%8E%B0%E4%BB%A3%E3%80%81%E5%9F%BA%E4%BA%8E%20Web%20%E7%9A%84%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%AE%A1%E7%90%86%E6%A0%87%E5%87%86%E6%8E%A5%E5%8F%A3/">Redfish 技术简介与应用场景 现代、基于 Web 的服务器管理标准接口</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <blockquote>
-<p>来源: <a target="_blank" rel="noopener" href="http://47.93.114.140:8090/archives/redfish-ji-shu-jian-jie-yu-ying-yong-chang-jing-xian-dai-ji-yu-web-de-fu-wu-qi-guan-li-biao-zhun-jie-kou">http://47.93.114.140:8090/archives/redfish-ji-shu-jian-jie-yu-ying-yong-chang-jing-xian-dai-ji-yu-web-de-fu-wu-qi-guan-li-biao-zhun-jie-kou</a></p>
-</blockquote>
-<h2 id="一、-什么是-Redfish？"><a href="#一、-什么是-Redfish？" class="headerlink" title="一、 什么是 Redfish？"></a>一、 什么是 Redfish？</h2><p>Redfish 是一套现代、基于 Web 技术的服务器管理标准接口。它由 DMTF（分布式管理任务组）制定，旨在取代老旧的 IPMI 协议，让用户能够用更通用、更安全的方式去管理硬件。</p>
-<h2 id="二、-为什么-CMC-走-Redfish-而不走-SSH？"><a href="#二、-为什么-CMC-走-Redfish-而不走-SSH？" class="headerlink" title="二、 为什么 CMC 走 Redfish 而不走 SSH？"></a>二、 为什么 CMC 走 Redfish 而不走 SSH？</h2><p>CMC（机箱管理控制器）不支持 SSH，让用户通过 Redfish 的 HTTPS 接口来执行管理操作（如一键收集日志），而不是开放一个底层的命令行 Shell。</p>
-<p>Redfish 非常适合这种场景，原因在于：</p>
-<ul>
-<li><p>通道通用： 它直接利用 HTTP&#x2F;HTTPS 作为传输通道。只要设备开放了 Web 管理界面，通常就能通过 Redfish 接口进行交互。</p>
-</li>
-<li><p>安全合规： 数据传输全程加密，比明文的 SSH 更符合现代安全规范。</p>
-</li>
-</ul>
-<h2 id="三、-Redfish-的三大核心特点"><a href="#三、-Redfish-的三大核心特点" class="headerlink" title="三、 Redfish 的三大核心特点"></a>三、 Redfish 的三大核心特点</h2><ul>
-<li><p>RESTful 风格： 通过标准的 HTTP 方法（GET、POST、PATCH、DELETE）来操作资源。例如，获取服务器信息用 GET，触发动作（如收集日志）用 POST。</p>
-</li>
-<li><p>数据格式友好： 使用 JSON 格式传递数据，人类可读性强，机器解析方便，不像老式协议那样晦涩。</p>
-</li>
-<li><p>资源导向： 在 Redfish 中，所有东西都是“资源”。</p>
-<ul>
-<li><p>&#x2F;redfish&#x2F;v1&#x2F;Systems&#x2F;1 代表一台服务器。</p>
-</li>
-<li><p>&#x2F;redfish&#x2F;v1&#x2F;Managers&#x2F;BMC 代表管理控制器。</p>
-</li>
-<li><p>只要顺着 URL，就能浏览整个硬件系统的信息树。</p>
-</li>
-</ul>
-</li>
-</ul>
-<h2 id="四、-结合“一键收集”场景的具体应用"><a href="#四、-结合“一键收集”场景的具体应用" class="headerlink" title="四、 结合“一键收集”场景的具体应用"></a>四、 结合“一键收集”场景的具体应用</h2><p><strong>台达CMC：</strong></p>
-<p>触发收集：curl.exe -k -X POST -u ‘bmcuser:p3cEAST!@1999’ <a target="_blank" rel="noopener" href="https://192.168.1.13/redfish/v1/Managers/CMC/LogServices/Actions/Oem/Public/CollectAllLog">https://192.168.1.13/redfish/v1/Managers/CMC/LogServices/Actions/Oem/Public/CollectAllLog</a></p>
-<p>查询收集进度：curl.exe -k -u ‘bmcuser:p3cEAST!@1999’ <a target="_blank" rel="noopener" href="https://192.168.1.13/redfish/v1/TaskService/TaskMonitors/2">https://192.168.1.13/redfish/v1/TaskService/TaskMonitors/2</a></p>
-<p>下载日志文件：curl.exe -k -u ‘bmcuser:p3cEAST!@1999’ -o AllLog.tar.gz <a target="_blank" rel="noopener" href="https://192.168.1.13/aliloginfo/onekey.tar.gz">https://192.168.1.13/aliloginfo/onekey.tar.gz</a></p>
-<p><img src="/images/30451be4_%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE_2026-11-29_153720.png"></p>
-<p><strong>热控CMC：</strong></p>
-<p>触发收集：curl.exe -k -X POST -u ‘bmcuser:p3cEAST!@1999’ <a target="_blank" rel="noopener" href="https://192.168.1.13/redfish/v1/Managers/bmc/LogServices/Actions/Oem/Public/CollectAllLog">https://192.168.1.13/redfish/v1/Managers/bmc/LogServices/Actions/Oem/Public/CollectAllLog</a></p>
-<p><img src="/images/ab6d6dc5_%E5%9B%BE%E7%89%87_b7aca9765741de3d.png"></p>
-<p>查询收集进度：curl.exe -k -u ‘bmcuser:p3cEAST!@1999’ <a target="_blank" rel="noopener" href="https://192.168.1.13/redfish/v1/TaskService/Tasks/0">https://192.168.1.13/redfish/v1/TaskService/Tasks/0</a></p>
-<p><img src="/images/7850c86f_%E5%9B%BE%E7%89%87_d097994f90b4a0d6.png"></p>
-<p>下载onekey日志：curl.exe -k -u ‘bmcuser:p3cEAST!@1999’ -o AllLog.tar.gz <a target="_blank" rel="noopener" href="https://192.168.1.13/aliloginfo/onekey.tar.gz">https://192.168.1.13/aliloginfo/onekey.tar.gz</a></p>
-<p><img src="/images/d8df65e6_%E5%9B%BE%E7%89%87_3e05d1a9d89a0efd.png"></p>
-<h3 id="💡-本质对比："><a href="#💡-本质对比：" class="headerlink" title="💡 本质对比："></a>💡 本质对比：</h3><p>这与使用 ipmitool raw 命令殊途同归，都是向管理芯片下达指令。区别仅在于：</p>
-<h4 id="Redfish"><a href="#Redfish" class="headerlink" title="Redfish"></a>Redfish</h4><p>走的是 HTTP&#x2F;HTTPS 通道<br>现代、安全、数据格式为 JSON</p>
-<h4 id="ipmitool"><a href="#ipmitool" class="headerlink" title="ipmitool"></a>ipmitool</h4><p>走的是 IPMI 通道<br>传统、底层、基于二进制协议</p>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/30/Redfish%20%E6%8A%80%E6%9C%AF%E7%AE%80%E4%BB%8B%E4%B8%8E%E5%BA%94%E7%94%A8%E5%9C%BA%E6%99%AF%20%E7%8E%B0%E4%BB%A3%E3%80%81%E5%9F%BA%E4%BA%8E%20Web%20%E7%9A%84%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%AE%A1%E7%90%86%E6%A0%87%E5%87%86%E6%8E%A5%E5%8F%A3/" data-id="cmy9ur24r000xag040j0q32a0" data-title="Redfish 技术简介与应用场景 现代、基于 Web 的服务器管理标准接口" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="http://example.com/2026/12/30/PCIE%E9%93%BE%E8%B7%AF%E9%99%8D%E5%B8%A6%E5%AE%BD%E6%97%A5%E5%BF%97pcieswitch%E6%97%A5%E5%BF%97%E5%88%86%E6%9E%90/" data-id="cmy9v619p000t30043edc2yfh" data-title="PCIE链路降带宽日志【pcieswitch日志】分析" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -1312,7 +984,7 @@ PING 192.168.10.9 (192.168.10.9) 56(84) bytes of data.
 rtt min/avg/max/mdev = 0.194/0.208/0.222/0.014 ms
 </code></pre>
 <h2 id="二、登录-CN-RAMOS-无盘系统并锁定哪个tnic号SNIC网卡固件版本错误"><a href="#二、登录-CN-RAMOS-无盘系统并锁定哪个tnic号SNIC网卡固件版本错误" class="headerlink" title="二、登录 CN RAMOS 无盘系统并锁定哪个tnic号SNIC网卡固件版本错误"></a>二、登录 CN RAMOS 无盘系统并锁定哪个tnic号SNIC网卡固件版本错误</h2><p>1、SSH 进入 CN RAMOS（Alibaba Cloud Linux 3.2104 &#x2F; kernel 6.6.al8）：</p>
-<p>ssh -i &#x2F;apsarapangu&#x2F;id_rsa <a href="mailto:&#114;&#111;&#111;&#116;&#x40;&#x31;&#57;&#50;&#46;&#x31;&#x36;&#56;&#46;&#x31;&#48;&#x2e;&#x39;">&#114;&#111;&#111;&#116;&#x40;&#x31;&#57;&#50;&#46;&#x31;&#x36;&#56;&#46;&#x31;&#48;&#x2e;&#x39;</a></p>
+<p>ssh -i &#x2F;apsarapangu&#x2F;id_rsa <a href="mailto:&#114;&#x6f;&#111;&#x74;&#x40;&#49;&#57;&#x32;&#46;&#x31;&#54;&#56;&#x2e;&#49;&#x30;&#x2e;&#x39;">&#114;&#x6f;&#111;&#x74;&#x40;&#49;&#57;&#x32;&#46;&#x31;&#54;&#56;&#x2e;&#49;&#x30;&#x2e;&#x39;</a></p>
 <p>2、 核对 SN，确认刷的是目标节点（防刷错机）： </p>
 <p>ipmitool fru list | grep -i ser</p>
 <p>3、 确认 SNIC 网口（RAMOS 内应有 eth29~36）： </p>
@@ -1627,7 +1299,7 @@ bus-info: 0001:1c:00.0
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/30/MOC%E6%97%A0%E7%9B%98PXE%20OS%E4%B8%8B%E6%8B%89%E5%8F%96CPU%E8%8A%82%E7%82%B9CN%EF%BC%8C%E5%B9%B6%E7%BB%99GPU%E4%BE%A7SNIC%E7%BD%91%E5%8D%A1%E5%88%B7%E6%96%B0%E5%9B%BA%E4%BB%B6%E7%89%88%E6%9C%AC%E6%93%8D%E4%BD%9C/" data-id="cmy9ur24s000zag042i9b2yey" data-title="MOC无盘PXE OS下拉取CPU节点CN，并给GPU侧SNIC网卡刷新固件版本操作" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="http://example.com/2026/12/30/MOC%E6%97%A0%E7%9B%98PXE%20OS%E4%B8%8B%E6%8B%89%E5%8F%96CPU%E8%8A%82%E7%82%B9CN%EF%BC%8C%E5%B9%B6%E7%BB%99GPU%E4%BE%A7SNIC%E7%BD%91%E5%8D%A1%E5%88%B7%E6%96%B0%E5%9B%BA%E4%BB%B6%E7%89%88%E6%9C%AC%E6%93%8D%E4%BD%9C/" data-id="cmy9v619r000v30046mbcf5ot" data-title="MOC无盘PXE OS下拉取CPU节点CN，并给GPU侧SNIC网卡刷新固件版本操作" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -1641,9 +1313,9 @@ bus-info: 0001:1c:00.0
 
 
   
-    <article id="post-SW节点CPLD固件版本更新操作" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+    <article id="post-PPU5 link7 FEC超标故障处理" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
   <div class="article-meta">
-    <a href="/2026/12/30/SW%E8%8A%82%E7%82%B9CPLD%E5%9B%BA%E4%BB%B6%E7%89%88%E6%9C%AC%E6%9B%B4%E6%96%B0%E6%93%8D%E4%BD%9C/" class="article-date">
+    <a href="/2026/12/30/PPU5%20link7%20FEC%E8%B6%85%E6%A0%87%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" class="article-date">
   <time class="dt-published" datetime="2026-12-29T16:00:00.000Z" itemprop="datePublished">2026-12-30</time>
 </a>
     
@@ -1655,7 +1327,7 @@ bus-info: 0001:1c:00.0
         
   
     <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/12/30/SW%E8%8A%82%E7%82%B9CPLD%E5%9B%BA%E4%BB%B6%E7%89%88%E6%9C%AC%E6%9B%B4%E6%96%B0%E6%93%8D%E4%BD%9C/">SW节点CPLD固件版本更新操作</a>
+      <a class="p-name article-title" href="/2026/12/30/PPU5%20link7%20FEC%E8%B6%85%E6%A0%87%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/">PPU5 link7 FEC超标故障处理</a>
     </h1>
   
 
@@ -1664,20 +1336,167 @@ bus-info: 0001:1c:00.0
     <div class="e-content article-entry" itemprop="articleBody">
       
         <blockquote>
-<p>来源: <a target="_blank" rel="noopener" href="http://47.93.114.140:8090/archives/gu-jian-geng-xin">http://47.93.114.140:8090/archives/gu-jian-geng-xin</a></p>
+<p>来源: <a target="_blank" rel="noopener" href="http://47.93.114.140:8090/archives/lian-lu-gu-zhang-chu-li">http://47.93.114.140:8090/archives/lian-lu-gu-zhang-chu-li</a></p>
 </blockquote>
-<p><strong>一、故障现象：sw节点链路指示灯全部爆红，ALINK链路异常，进入sw节点U盘系统输入shmcli命令显示device0 not exist!</strong></p>
-<p><img src="/images/a0ff4061_sw_problem01.png"><img src="/images/c5b3d204_swporblem02.png"></p>
-<p><strong>二、定位故障原因：sw节点的switch board故障，更换switch board，故障恢复。</strong></p>
-<p><strong>三、换上新的switch board，进入BMC系统查看固件版本，发现CPLD1固件版本不一致。</strong></p>
-<p><img src="/images/59a03014_sw-fw-old.png"><img src="/images/72f0abf0_sw-fw-new.png"></p>
-<p><strong>四、BMC web界面上传更新CPLD1固件版本，并查看是否更新成功。</strong></p>
-<p><img src="/images/910f637a_bmc-web-fw.png"><img src="/images/222d6140_fw.png"></p>
+<h2 id="一、故障内容"><a href="#一、故障内容" class="headerlink" title="一、故障内容"></a>一、故障内容</h2><pre><code>&quot;BB01.Z2-1.WM236 上半柜，cpu节点1-A30200Z002D026B180268 dev5 Link7 after icn link test. fec_ce:23453976 FEC超标
+PPU 5 对应gpu节点2- A30200Z002F026B180265 检查一下该节点cable box，交叉该gpu节点ppu板测试,交叉ppu板后固定ppu5槽位link7 fec 对应sw1 port 21
+交叉SW1和SW3测试，交叉后变为ppu5 link5 fec超标， Link 5: 553965 FEC correctable errors，跟随sw走，需要更换sw1的port 21连接器
+注意维修时还原SW交叉&quot;
+</code></pre>
+<h2 id="二、现场定位与处理流程"><a href="#二、现场定位与处理流程" class="headerlink" title="二、现场定位与处理流程"></a>二、现场定位与处理流程</h2><p>1、分析工单故障内容，CPU节点1 dev5 link7 FEC指数超标，对应GPU节点2 PPU5 link7 FEC超标。交叉PPU板之后，故障未跟随。交叉SW1和SW3测试后，故障转变为PPU5 link5 FEC超标，故障跟随，由此定位SW侧故障。</p>
+<p>2、根据SW链路物理-逻辑映射图，定位SW1侧inception高速线缆J7-port15，查看pin脚、CX2基座是否弯针受损，并更换线缆。</p>
+<p><img src="/images/65b04bb0_%E5%9B%BE%E7%89%87_317b7b30b6fe5023.png"><img src="https://static.dingtalk.com/media/lQLPJxUUyjfvWrXNAhTNBBywVeH8dCJpw3gK89zgAgREAA_1052_532.png" alt="[图片]"></p>
+<p>3、更换线缆之后，进入CPU U盘系统，ppudbg –device 5 –micnop stat 7，查看PPU5 link7 FEC依旧超标。</p>
+<p><img src="/images/dbde9b75_1797753664065_69394686e678531358f878b286d64c62b39c6079408b5dd36aee73ea41f6e330.png"><img src="/images/80f70e46_1797753711301_5df6916807fbaf163514e810d6a58e370655e15327a7a468f0390e524668521c.png"></p>
+<p>4、更换SW1的SWITCH BOARD，PPU5 link7 FEC恢复正常</p>
+<p><img src="/images/89498f83_v2-917d31f3345a295c07faeb532d7dc2be.png"><img src="/images/8b3b20c6_%E5%9B%BE%E7%89%87_ca3fb59b33ae5744.png"><img src="/images/68d208ee_v2-86deb2f88d58838a7660ae0be1e079fd.png"></p>
 
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/30/SW%E8%8A%82%E7%82%B9CPLD%E5%9B%BA%E4%BB%B6%E7%89%88%E6%9C%AC%E6%9B%B4%E6%96%B0%E6%93%8D%E4%BD%9C/" data-id="cmy9ur24s0011ag04c4phfa9a" data-title="SW节点CPLD固件版本更新操作" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="http://example.com/2026/12/30/PPU5%20link7%20FEC%E8%B6%85%E6%A0%87%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" data-id="cmy9v619s000x3004047f5k16" data-title="PPU5 link7 FEC超标故障处理" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E8%BF%90%E7%BB%B4%E7%AC%94%E8%AE%B0/" rel="tag">运维笔记</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
+    <article id="post-PPU4 link2 inactive故障处理" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/30/PPU4%20link2%20inactive%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" class="article-date">
+  <time class="dt-published" datetime="2026-12-29T16:00:00.000Z" itemprop="datePublished">2026-12-30</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="p-name article-title" href="/2026/12/30/PPU4%20link2%20inactive%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/">PPU4 link2 inactive故障处理</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <blockquote>
+<p>来源: <a target="_blank" rel="noopener" href="http://47.93.114.140:8090/archives/wei-ming-ming-wen-zhang-vofm8Yzq">http://47.93.114.140:8090/archives/wei-ming-ming-wen-zhang-vofm8Yzq</a></p>
+</blockquote>
+<h2 id="一、故障内容"><a href="#一、故障内容" class="headerlink" title="一、故障内容"></a>一、故障内容</h2><pre><code>0000:95:00.0_HQ31200Z002806BC0428 ICN7 
+PPU 4: ZW-M890P (UUID: GPU-11d46318-8300-090c-0000-000000000000)
+    Link 0: 50 GB/s
+    Link 1: 50 GB/s
+    Link 2: &lt;inactive&gt;
+之前维修过机尾phy_retimer卡更换过pcie-sw 请现场对拆ppu板和检查cable box
+</code></pre>
+<h2 id="二、现场定位与故障处理"><a href="#二、现场定位与故障处理" class="headerlink" title="二、现场定位与故障处理"></a>二、现场定位与故障处理</h2><p>1、现场进入CPU U盘系统，ppu-smi icn -s确认链路状况是否与平台工单故障内容一致。</p>
+<p><img src="https://static.dingtalk.com/media/lQLPKeakEqjxzWnNA8LNAhywDCrLuo-qVvoK_KHOXWQlAA_540_962.png" alt="[图片]"></p>
+<p>2、重新拔插AC GPU14节点之后，故障未变。SW8节点LED14链路指示灯爆红，对应GPU14 PPU4 link2 inactive故障。</p>
+<p><img src="/images/8487a94e_image-kXko.png"><img src="/images/c76a74b3_lQDPJxd2JqBFjGnNAkDNBP-wsS6UOJZL20IK_J9m10VdAA_1279_576.jpg"></p>
+<p><img src="https://static.dingtalk.com/media/lQLPKeakEqjxzWnNA8LNAhywDCrLuo-qVvoK_KHOXWQlAA_540_962.png" alt="[图片]"></p>
+<p>3、交叉GPU14的PPU板，并检查cable box+CX2基座针脚是否弯曲。链路故障跟随，转变为PPU6 link2 inactive，定位PPU 4板子的故障原因。</p>
+<p><img src="https://static.dingtalk.com/media/lQLPJxhcQNtR2SnNA8jNAiGw2Xk0lO4jdbgK_KivtDKsAA_545_968.png" alt="[图片]"></p>
+<p>4、交叉还原并更换PPU4板子，PPU4 link2链路故障恢复。</p>
+<p><img src="/images/3908df45_v2-4f0c6f9c7d583380170a1e9bfdb5c17e.png"><img src="/images/1a4dc07c_lQDPJx9RC0NbFkHNAkDNBP-wP1PiSwb8Kz4K_b2_PJp1AA_1279_576.jpg"></p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="http://example.com/2026/12/30/PPU4%20link2%20inactive%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" data-id="cmy9v619t000z30043n641e1r" data-title="PPU4 link2 inactive故障处理" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E8%BF%90%E7%BB%B4%E7%AC%94%E8%AE%B0/" rel="tag">运维笔记</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
+    <article id="post-Redfish 技术简介与应用场景 现代、基于 Web 的服务器管理标准接口" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/30/Redfish%20%E6%8A%80%E6%9C%AF%E7%AE%80%E4%BB%8B%E4%B8%8E%E5%BA%94%E7%94%A8%E5%9C%BA%E6%99%AF%20%E7%8E%B0%E4%BB%A3%E3%80%81%E5%9F%BA%E4%BA%8E%20Web%20%E7%9A%84%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%AE%A1%E7%90%86%E6%A0%87%E5%87%86%E6%8E%A5%E5%8F%A3/" class="article-date">
+  <time class="dt-published" datetime="2026-12-29T16:00:00.000Z" itemprop="datePublished">2026-12-30</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="p-name article-title" href="/2026/12/30/Redfish%20%E6%8A%80%E6%9C%AF%E7%AE%80%E4%BB%8B%E4%B8%8E%E5%BA%94%E7%94%A8%E5%9C%BA%E6%99%AF%20%E7%8E%B0%E4%BB%A3%E3%80%81%E5%9F%BA%E4%BA%8E%20Web%20%E7%9A%84%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%AE%A1%E7%90%86%E6%A0%87%E5%87%86%E6%8E%A5%E5%8F%A3/">Redfish 技术简介与应用场景 现代、基于 Web 的服务器管理标准接口</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <blockquote>
+<p>来源: <a target="_blank" rel="noopener" href="http://47.93.114.140:8090/archives/redfish-ji-shu-jian-jie-yu-ying-yong-chang-jing-xian-dai-ji-yu-web-de-fu-wu-qi-guan-li-biao-zhun-jie-kou">http://47.93.114.140:8090/archives/redfish-ji-shu-jian-jie-yu-ying-yong-chang-jing-xian-dai-ji-yu-web-de-fu-wu-qi-guan-li-biao-zhun-jie-kou</a></p>
+</blockquote>
+<h2 id="一、-什么是-Redfish？"><a href="#一、-什么是-Redfish？" class="headerlink" title="一、 什么是 Redfish？"></a>一、 什么是 Redfish？</h2><p>Redfish 是一套现代、基于 Web 技术的服务器管理标准接口。它由 DMTF（分布式管理任务组）制定，旨在取代老旧的 IPMI 协议，让用户能够用更通用、更安全的方式去管理硬件。</p>
+<h2 id="二、-为什么-CMC-走-Redfish-而不走-SSH？"><a href="#二、-为什么-CMC-走-Redfish-而不走-SSH？" class="headerlink" title="二、 为什么 CMC 走 Redfish 而不走 SSH？"></a>二、 为什么 CMC 走 Redfish 而不走 SSH？</h2><p>CMC（机箱管理控制器）不支持 SSH，让用户通过 Redfish 的 HTTPS 接口来执行管理操作（如一键收集日志），而不是开放一个底层的命令行 Shell。</p>
+<p>Redfish 非常适合这种场景，原因在于：</p>
+<ul>
+<li><p>通道通用： 它直接利用 HTTP&#x2F;HTTPS 作为传输通道。只要设备开放了 Web 管理界面，通常就能通过 Redfish 接口进行交互。</p>
+</li>
+<li><p>安全合规： 数据传输全程加密，比明文的 SSH 更符合现代安全规范。</p>
+</li>
+</ul>
+<h2 id="三、-Redfish-的三大核心特点"><a href="#三、-Redfish-的三大核心特点" class="headerlink" title="三、 Redfish 的三大核心特点"></a>三、 Redfish 的三大核心特点</h2><ul>
+<li><p>RESTful 风格： 通过标准的 HTTP 方法（GET、POST、PATCH、DELETE）来操作资源。例如，获取服务器信息用 GET，触发动作（如收集日志）用 POST。</p>
+</li>
+<li><p>数据格式友好： 使用 JSON 格式传递数据，人类可读性强，机器解析方便，不像老式协议那样晦涩。</p>
+</li>
+<li><p>资源导向： 在 Redfish 中，所有东西都是“资源”。</p>
+<ul>
+<li><p>&#x2F;redfish&#x2F;v1&#x2F;Systems&#x2F;1 代表一台服务器。</p>
+</li>
+<li><p>&#x2F;redfish&#x2F;v1&#x2F;Managers&#x2F;BMC 代表管理控制器。</p>
+</li>
+<li><p>只要顺着 URL，就能浏览整个硬件系统的信息树。</p>
+</li>
+</ul>
+</li>
+</ul>
+<h2 id="四、-结合“一键收集”场景的具体应用"><a href="#四、-结合“一键收集”场景的具体应用" class="headerlink" title="四、 结合“一键收集”场景的具体应用"></a>四、 结合“一键收集”场景的具体应用</h2><p><strong>台达CMC：</strong></p>
+<p>触发收集：curl.exe -k -X POST -u ‘bmcuser:p3cEAST!@1999’ <a target="_blank" rel="noopener" href="https://192.168.1.13/redfish/v1/Managers/CMC/LogServices/Actions/Oem/Public/CollectAllLog">https://192.168.1.13/redfish/v1/Managers/CMC/LogServices/Actions/Oem/Public/CollectAllLog</a></p>
+<p>查询收集进度：curl.exe -k -u ‘bmcuser:p3cEAST!@1999’ <a target="_blank" rel="noopener" href="https://192.168.1.13/redfish/v1/TaskService/TaskMonitors/2">https://192.168.1.13/redfish/v1/TaskService/TaskMonitors/2</a></p>
+<p>下载日志文件：curl.exe -k -u ‘bmcuser:p3cEAST!@1999’ -o AllLog.tar.gz <a target="_blank" rel="noopener" href="https://192.168.1.13/aliloginfo/onekey.tar.gz">https://192.168.1.13/aliloginfo/onekey.tar.gz</a></p>
+<p><img src="/images/30451be4_%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE_2026-11-29_153720.png"></p>
+<p><strong>热控CMC：</strong></p>
+<p>触发收集：curl.exe -k -X POST -u ‘bmcuser:p3cEAST!@1999’ <a target="_blank" rel="noopener" href="https://192.168.1.13/redfish/v1/Managers/bmc/LogServices/Actions/Oem/Public/CollectAllLog">https://192.168.1.13/redfish/v1/Managers/bmc/LogServices/Actions/Oem/Public/CollectAllLog</a></p>
+<p><img src="/images/ab6d6dc5_%E5%9B%BE%E7%89%87_b7aca9765741de3d.png"></p>
+<p>查询收集进度：curl.exe -k -u ‘bmcuser:p3cEAST!@1999’ <a target="_blank" rel="noopener" href="https://192.168.1.13/redfish/v1/TaskService/Tasks/0">https://192.168.1.13/redfish/v1/TaskService/Tasks/0</a></p>
+<p><img src="/images/7850c86f_%E5%9B%BE%E7%89%87_d097994f90b4a0d6.png"></p>
+<p>下载onekey日志：curl.exe -k -u ‘bmcuser:p3cEAST!@1999’ -o AllLog.tar.gz <a target="_blank" rel="noopener" href="https://192.168.1.13/aliloginfo/onekey.tar.gz">https://192.168.1.13/aliloginfo/onekey.tar.gz</a></p>
+<p><img src="/images/d8df65e6_%E5%9B%BE%E7%89%87_3e05d1a9d89a0efd.png"></p>
+<h3 id="💡-本质对比："><a href="#💡-本质对比：" class="headerlink" title="💡 本质对比："></a>💡 本质对比：</h3><p>这与使用 ipmitool raw 命令殊途同归，都是向管理芯片下达指令。区别仅在于：</p>
+<h4 id="Redfish"><a href="#Redfish" class="headerlink" title="Redfish"></a>Redfish</h4><p>走的是 HTTP&#x2F;HTTPS 通道<br>现代、安全、数据格式为 JSON</p>
+<h4 id="ipmitool"><a href="#ipmitool" class="headerlink" title="ipmitool"></a>ipmitool</h4><p>走的是 IPMI 通道<br>传统、底层、基于二进制协议</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="http://example.com/2026/12/30/Redfish%20%E6%8A%80%E6%9C%AF%E7%AE%80%E4%BB%8B%E4%B8%8E%E5%BA%94%E7%94%A8%E5%9C%BA%E6%99%AF%20%E7%8E%B0%E4%BB%A3%E3%80%81%E5%9F%BA%E4%BA%8E%20Web%20%E7%9A%84%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%AE%A1%E7%90%86%E6%A0%87%E5%87%86%E6%8E%A5%E5%8F%A3/" data-id="cmy9v619t001130049l5reksi" data-title="Redfish 技术简介与应用场景 现代、基于 Web 的服务器管理标准接口" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -1745,7 +1564,11 @@ bus-info: 0001:1c:00.0
           </li>
         
           <li>
-            <a href="/2026/12/30/GPU1_HBM_Temp%E3%80%81GPU2_HBM_Temp%E9%AB%98%E6%B8%A9%E5%BC%82%E5%B8%B8%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/">GPU1_HBM_Temp、GPU2_HBM_Temp高温异常故障处理</a>
+            <a href="/2026/12/30/BMC%E7%B3%BB%E7%BB%9FIPMITOOL%E5%B7%A5%E5%85%B7%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B/">BMC系统IPMITOOL工具使用教程</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/30/CPLD%EF%BC%88Complex%20Programmable%20Logic%20Device%20(%E5%A4%8D%E6%9D%82%E5%8F%AF%E7%BC%96%E7%A8%8B%E9%80%BB%E8%BE%91%E5%99%A8%E4%BB%B6)%EF%BC%89/">CPLD（Complex Programmable Logic Device (复杂可编程逻辑器件)）</a>
           </li>
         
           <li>
@@ -1754,10 +1577,6 @@ bus-info: 0001:1c:00.0
         
           <li>
             <a href="/2026/12/30/GPU%E8%8A%82%E7%82%B9BMC%20SEL%20SW1%E4%BA%A4%E6%8D%A2%E8%8A%AF%E7%89%87Cable%E8%BF%9E%E6%8E%A5Incorrect%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/">GPU节点BMC SEL SW1交换芯片Cable连接Incorrect故障处理</a>
-          </li>
-        
-          <li>
-            <a href="/2026/12/30/GPU%E8%8A%82%E7%82%B9PPU%20I2C%20not%20supported%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/">GPU节点PPU I2C not supported故障处理</a>
           </li>
         
       </ul>
