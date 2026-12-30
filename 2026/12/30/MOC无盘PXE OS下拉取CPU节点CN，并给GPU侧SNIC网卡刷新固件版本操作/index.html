@@ -273,7 +273,7 @@ PING 192.168.10.9 (192.168.10.9) 56(84) bytes of data.
 rtt min/avg/max/mdev = 0.194/0.208/0.222/0.014 ms
 </code></pre>
 <h2 id="二、登录-CN-RAMOS-无盘系统并锁定哪个tnic号SNIC网卡固件版本错误"><a href="#二、登录-CN-RAMOS-无盘系统并锁定哪个tnic号SNIC网卡固件版本错误" class="headerlink" title="二、登录 CN RAMOS 无盘系统并锁定哪个tnic号SNIC网卡固件版本错误"></a>二、登录 CN RAMOS 无盘系统并锁定哪个tnic号SNIC网卡固件版本错误</h2><p>1、SSH 进入 CN RAMOS（Alibaba Cloud Linux 3.2104 &#x2F; kernel 6.6.al8）：</p>
-<p>ssh -i &#x2F;apsarapangu&#x2F;id_rsa <a href="mailto:&#114;&#x6f;&#x6f;&#x74;&#64;&#49;&#57;&#50;&#46;&#49;&#54;&#56;&#x2e;&#49;&#48;&#x2e;&#x39;">&#114;&#x6f;&#x6f;&#x74;&#64;&#49;&#57;&#50;&#46;&#49;&#54;&#56;&#x2e;&#49;&#48;&#x2e;&#x39;</a></p>
+<p>ssh -i &#x2F;apsarapangu&#x2F;id_rsa <a href="mailto:&#114;&#x6f;&#111;&#x74;&#64;&#x31;&#x39;&#50;&#46;&#49;&#x36;&#56;&#46;&#49;&#48;&#x2e;&#57;">&#114;&#x6f;&#111;&#x74;&#64;&#x31;&#x39;&#50;&#46;&#49;&#x36;&#56;&#46;&#49;&#48;&#x2e;&#57;</a></p>
 <p>2、 核对 SN，确认刷的是目标节点（防刷错机）： </p>
 <p>ipmitool fru list | grep -i ser</p>
 <p>3、 确认 SNIC 网口（RAMOS 内应有 eth29~36）： </p>
@@ -588,7 +588,7 @@ bus-info: 0001:1c:00.0
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/30/MOC%E6%97%A0%E7%9B%98PXE%20OS%E4%B8%8B%E6%8B%89%E5%8F%96CPU%E8%8A%82%E7%82%B9CN%EF%BC%8C%E5%B9%B6%E7%BB%99GPU%E4%BE%A7SNIC%E7%BD%91%E5%8D%A1%E5%88%B7%E6%96%B0%E5%9B%BA%E4%BB%B6%E7%89%88%E6%9C%AC%E6%93%8D%E4%BD%9C/" data-id="cmy9ufq7s000ri804g2104he5" data-title="MOC无盘PXE OS下拉取CPU节点CN，并给GPU侧SNIC网卡刷新固件版本操作" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="http://example.com/2026/12/30/MOC%E6%97%A0%E7%9B%98PXE%20OS%E4%B8%8B%E6%8B%89%E5%8F%96CPU%E8%8A%82%E7%82%B9CN%EF%BC%8C%E5%B9%B6%E7%BB%99GPU%E4%BE%A7SNIC%E7%BD%91%E5%8D%A1%E5%88%B7%E6%96%B0%E5%9B%BA%E4%BB%B6%E7%89%88%E6%9C%AC%E6%93%8D%E4%BD%9C/" data-id="cmy9updyy000t34048z4t8qat" data-title="MOC无盘PXE OS下拉取CPU节点CN，并给GPU侧SNIC网卡刷新固件版本操作" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -672,15 +672,15 @@ bus-info: 0001:1c:00.0
           </li>
         
           <li>
-            <a href="/2026/12/30/GPU1_HBM_Temp%E3%80%81GPU2_HBM_Temp%E9%AB%98%E6%B8%A9%E5%BC%82%E5%B8%B8%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/">GPU1_HBM_Temp、GPU2_HBM_Temp高温异常故障处理</a>
-          </li>
-        
-          <li>
             <a href="/2026/12/30/CPU%E8%8A%82%E7%82%B9CLIPSEN%20cable%20is%20incorrectly%20connected%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/">CPU节点CLIPSEN cable is incorrectly connected故障处理</a>
           </li>
         
           <li>
             <a href="/2026/12/30/CPLD%EF%BC%88Complex%20Programmable%20Logic%20Device%20(%E5%A4%8D%E6%9D%82%E5%8F%AF%E7%BC%96%E7%A8%8B%E9%80%BB%E8%BE%91%E5%99%A8%E4%BB%B6)%EF%BC%89/">CPLD（Complex Programmable Logic Device (复杂可编程逻辑器件)）</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/30/CPU%E8%8A%82%E7%82%B9CPU%E8%8A%AF%E7%89%87%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/">CPU节点CPU芯片故障处理</a>
           </li>
         
       </ul>

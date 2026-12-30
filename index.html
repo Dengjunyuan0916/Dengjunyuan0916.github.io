@@ -166,7 +166,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/30/BMC%E7%B3%BB%E7%BB%9FIPMITOOL%E5%B7%A5%E5%85%B7%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B/" data-id="cmy9ufq6g0000i804039x1r5e" data-title="BMC系统IPMITOOL工具使用教程" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="http://example.com/2026/12/30/BMC%E7%B3%BB%E7%BB%9FIPMITOOL%E5%B7%A5%E5%85%B7%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B/" data-id="cmy9updxs00003404aerdf31l" data-title="BMC系统IPMITOOL工具使用教程" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -221,67 +221,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/30/BMC%EF%BC%88Baseboard%20Management%20Controller%EF%BC%8C%E5%9F%BA%E6%9D%BF%E7%AE%A1%E7%90%86%E6%8E%A7%E5%88%B6%E5%99%A8%EF%BC%89/" data-id="cmy9ufq6t0001i8043ywwbx7z" data-title="BMC（Baseboard Management Controller，基板管理控制器）" class="article-share-link"><span class="fa fa-share">Share</span></a>
-      
-      
-      
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E8%BF%90%E7%BB%B4%E7%AC%94%E8%AE%B0/" rel="tag">运维笔记</a></li></ul>
-
-    </footer>
-  </div>
-  
-</article>
-
-
-
-  
-    <article id="post-GPU1_HBM_Temp、GPU2_HBM_Temp高温异常故障处理" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/12/30/GPU1_HBM_Temp%E3%80%81GPU2_HBM_Temp%E9%AB%98%E6%B8%A9%E5%BC%82%E5%B8%B8%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" class="article-date">
-  <time class="dt-published" datetime="2026-12-29T16:00:00.000Z" itemprop="datePublished">2026-12-30</time>
-</a>
-    
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/12/30/GPU1_HBM_Temp%E3%80%81GPU2_HBM_Temp%E9%AB%98%E6%B8%A9%E5%BC%82%E5%B8%B8%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/">GPU1_HBM_Temp、GPU2_HBM_Temp高温异常故障处理</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <blockquote>
-<p>来源: <a target="_blank" rel="noopener" href="http://47.93.114.140:8090/archives/wei-ming-ming-wen-zhang-LPVhktUM">http://47.93.114.140:8090/archives/wei-ming-ming-wen-zhang-LPVhktUM</a></p>
-</blockquote>
-<h2 id="一、故障内容"><a href="#一、故障内容" class="headerlink" title="一、故障内容"></a>一、故障内容</h2><pre><code>Error_Time:2026-12-18 22:56:38
-Error_Creator:cruiser
-Error_Level:轻微
-Error_Code:GPU_BMCSEL_HW_TEMPHIGH
-Error_Data_Source:sel_realtime
-Error_Msg:BMC上报GPU高温，请维修 
-Error_Log:14 | 12/18/2026 | 22:56:38 | Temperature GPU1_HBM_Temp | Upper Critical going high | Asserted
-</code></pre>
-<h2 id="二、现场定位与故障处理"><a href="#二、现场定位与故障处理" class="headerlink" title="二、现场定位与故障处理"></a>二、现场定位与故障处理</h2><p>1、现场查看GPU节点SEL日志，发现GPUboard1和GPUboard2均出现高温异常历史现象。</p>
-<p><img src="https://static.dingtalk.com/media/lQLPJw1D5qOY9iXNAn3NBWGwY-svtJQ8FHEK9pJcwNW5AA_1377_637.png" alt="[图片]"></p>
-<p>2、按照高温SOP，查看GPU外接冷凝管快接头是否安装到位，发现外接快接头未安装到位。</p>
-<p><img src="/images/915e2214_lQDPKdQ85AKZgF3NC9DND8CwLdSi04lD9a8K90zMIHTPAA_4032_3024.jpg"></p>
-<p>3、检查GPU节点内部冷凝管快接头无弹起现象，状态正常。</p>
-<p><img src="/images/2fb6efb2_lQDPJwnt4qjGy8XNBzTNEACwOIIKp9CxTpwK9pEZQ45YAA_4096_1844.jpg"></p>
-<p>4、安装好GPU节点外接冷凝管快接头，进行HBM压测4小时，GPUboard高温现象未复现，结单。</p>
-<p><img src="/images/8f4dbb10_v2-61b6d5c36ea4b9baabc80906d157839a.png"><img src="/images/ca1d1076_v2-923764266ddd4dec940d8dd9ceb0121b.png"><img src="/images/7dbaee50_v2-3cde0fad293e305d59ac134cd3354537.png"></p>
-<h2 id="三、案例总结"><a href="#三、案例总结" class="headerlink" title="三、案例总结"></a>三、案例总结</h2><p>开始现场排查时，因为加班太晚脑袋有点晕了，看错了后方GPU冷凝管快接头的位置，检查了节点内的快接头（确认正常无弹起），随后压测了一晚。第二天GPU高温复现，SEL日志显示GPU board1和board2都有高温历史。重新检查GPU后方冷凝管，才发现快接头没接好。当时弄了很久才把它插紧到位，也在群里反馈了。之后再次压测未再出现高温，便结单了。大概率就是后方接头未接好导致的。如果是节点内快接头弹起，一般只会是board1或board2单板高温，很少两个板子同时高温，除非两个内部接头都弹起。</p>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/30/GPU1_HBM_Temp%E3%80%81GPU2_HBM_Temp%E9%AB%98%E6%B8%A9%E5%BC%82%E5%B8%B8%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" data-id="cmy9ufq710003i8043zpq5tko" data-title="GPU1_HBM_Temp、GPU2_HBM_Temp高温异常故障处理" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="http://example.com/2026/12/30/BMC%EF%BC%88Baseboard%20Management%20Controller%EF%BC%8C%E5%9F%BA%E6%9D%BF%E7%AE%A1%E7%90%86%E6%8E%A7%E5%88%B6%E5%99%A8%EF%BC%89/" data-id="cmy9updy200013404fhzu1mfl" data-title="BMC（Baseboard Management Controller，基板管理控制器）" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -334,7 +274,7 @@ Error_Log:14 | 12/18/2026 | 22:56:38 | Temperature GPU1_HBM_Temp | Upper Critica
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/30/CPU%E8%8A%82%E7%82%B9CLIPSEN%20cable%20is%20incorrectly%20connected%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" data-id="cmy9ufq730004i804d9t2bpkf" data-title="CPU节点CLIPSEN cable is incorrectly connected故障处理" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="http://example.com/2026/12/30/CPU%E8%8A%82%E7%82%B9CLIPSEN%20cable%20is%20incorrectly%20connected%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" data-id="cmy9updya000334045y5k98am" data-title="CPU节点CLIPSEN cable is incorrectly connected故障处理" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -398,7 +338,7 @@ Error_Log:14 | 12/18/2026 | 22:56:38 | Temperature GPU1_HBM_Temp | Upper Critica
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/30/CPLD%EF%BC%88Complex%20Programmable%20Logic%20Device%20(%E5%A4%8D%E6%9D%82%E5%8F%AF%E7%BC%96%E7%A8%8B%E9%80%BB%E8%BE%91%E5%99%A8%E4%BB%B6)%EF%BC%89/" data-id="cmy9ufq760005i804ahry211f" data-title="CPLD（Complex Programmable Logic Device (复杂可编程逻辑器件)）" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="http://example.com/2026/12/30/CPLD%EF%BC%88Complex%20Programmable%20Logic%20Device%20(%E5%A4%8D%E6%9D%82%E5%8F%AF%E7%BC%96%E7%A8%8B%E9%80%BB%E8%BE%91%E5%99%A8%E4%BB%B6)%EF%BC%89/" data-id="cmy9updyb000434040jdvf0g0" data-title="CPLD（Complex Programmable Logic Device (复杂可编程逻辑器件)）" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -510,140 +450,7 @@ Error_Log:2e | 12/04/2026 | 00:24:28 | Processor CPU0_Status | IERR | Asserted
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/30/CPU%E8%8A%82%E7%82%B9CPU%E8%8A%AF%E7%89%87%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" data-id="cmy9ufq7c0008i8049gjw1wzu" data-title="CPU节点CPU芯片故障处理" class="article-share-link"><span class="fa fa-share">Share</span></a>
-      
-      
-      
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E8%BF%90%E7%BB%B4%E7%AC%94%E8%AE%B0/" rel="tag">运维笔记</a></li></ul>
-
-    </footer>
-  </div>
-  
-</article>
-
-
-
-  
-    <article id="post-GPU节点BMC SEL SW1交换芯片Cable连接Incorrect故障处理" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/12/30/GPU%E8%8A%82%E7%82%B9BMC%20SEL%20SW1%E4%BA%A4%E6%8D%A2%E8%8A%AF%E7%89%87Cable%E8%BF%9E%E6%8E%A5Incorrect%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" class="article-date">
-  <time class="dt-published" datetime="2026-12-29T16:00:00.000Z" itemprop="datePublished">2026-12-30</time>
-</a>
-    
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/12/30/GPU%E8%8A%82%E7%82%B9BMC%20SEL%20SW1%E4%BA%A4%E6%8D%A2%E8%8A%AF%E7%89%87Cable%E8%BF%9E%E6%8E%A5Incorrect%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/">GPU节点BMC SEL SW1交换芯片Cable连接Incorrect故障处理</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <blockquote>
-<p>来源: <a target="_blank" rel="noopener" href="http://47.93.114.140:8090/archives/gpujie-dian-bao">http://47.93.114.140:8090/archives/gpujie-dian-bao</a></p>
-</blockquote>
-<h2 id="一、故障现象与处理"><a href="#一、故障现象与处理" class="headerlink" title="一、故障现象与处理"></a>一、故障现象与处理</h2><p><img src="/images/cd56f873_ea833fae96f30b1770d4c26166f904c3585e10c146124c4f3df280bd6a87884a.png"></p>
-<p><strong>1、BMC SEL日志分析：</strong></p>
-<p><strong>事件 ID 0183 (2026&#x2F;12&#x2F;07 20:21:17)</strong><br><strong>描述</strong> ：The SW1G3MC5 cable is incorrectly connected, error info: 3. | Asserted<br><strong>解析</strong> ：编号为 SW1G3MC5 的线缆连接错误（错误信息代码 3）。这通常表示该线缆的物理链路未连通、接触不良或信号质量极差，可能导致对应的下游设备无法被系统正常识别。</p>
-<p><strong>事件 ID 0184 (2026&#x2F;12&#x2F;07 20:21:17)</strong><br><strong>描述</strong> ：The SW1G3MC6 cable is incorrectly connected, error info: 3. | Asserted<br><strong>解析</strong> ：编号为 SW1G3MC6 的线缆连接错误。与上一条日志在完全相同的时间点触发，说明这两根线缆可能属于同一组总线或连接在同一个物理板卡上，存在共因故障。</p>
-<p><strong>事件 ID 0185 (2026&#x2F;12&#x2F;07 20:21:17)</strong><br><strong>描述</strong> ：The SW1G4MC7 cable is incorrectly connected, error info: 3. | Asserted<br><strong>解析</strong> ：编号为 SW1G4MC7 的线缆连接错误。同样是同一时间点批量触发的高速信号线缆故障告警。</p>
-<p><strong>事件 ID 0186 (2026&#x2F;12&#x2F;07 20:21:17)</strong><br><strong>描述</strong> ：The SW1G4MC8 cable is incorrectly connected, error info: 3. | Asserted<br><strong>解析</strong> ：编号为 SW1G4MC8 的线缆连接错误。连续 4 根线缆同时报错，极大概率是连接器未插紧、线缆被压坏、或者对应的转接板（如 GPU 板或交换板）存在供电&#x2F;接地异常。</p>
-<p><strong>事件 ID 0187 (2026&#x2F;12&#x2F;07 20:21:27)</strong><br><strong>描述</strong> ：The GPUboard1 power on failure, errorcode: 2, PG P13V5_0. | Asserted<br><strong>解析</strong> ：GPU 板 1 上电失败，错误码 2，13.5V 供电的 Power Good 信号未就绪。这表明 GPU 板卡未能获得正常的 13.5V 供电。结合 10 秒前的线缆报错，极有可能是由于前面提到的线缆连接异常，导致 GPU 板无法正常上电，或者 GPU 板本身存在短路&#x2F;过载问题。</p>
-<p><strong>2、****SW1G3MC5、SW1G3MC6、SW1G4MC7和The SW1G4MC8 CABLE在PCIESWITCH BOARD板上的位置：</strong></p>
-<p><img src="/images/75a17974_170d0644448cd4db3d6478bc8a69c9bbb2e60bf7684e9ab666431ecc33c1076d.png"></p>
-<p><strong>3、拆开GPU节点，检查****SW1G3MC5、SW1G3MC6、SW1G4MC7和The SW1G4MC8 CABLE线序以及PCIE连接是否异常：</strong></p>
-<p><img src="/images/b9eae26a_3cj4ck6etwk9smvhnl7ksmufy_0.jpg"></p>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/30/GPU%E8%8A%82%E7%82%B9BMC%20SEL%20SW1%E4%BA%A4%E6%8D%A2%E8%8A%AF%E7%89%87Cable%E8%BF%9E%E6%8E%A5Incorrect%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" data-id="cmy9ufq7e000ai8044jvp35ur" data-title="GPU节点BMC SEL SW1交换芯片Cable连接Incorrect故障处理" class="article-share-link"><span class="fa fa-share">Share</span></a>
-      
-      
-      
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E8%BF%90%E7%BB%B4%E7%AC%94%E8%AE%B0/" rel="tag">运维笔记</a></li></ul>
-
-    </footer>
-  </div>
-  
-</article>
-
-
-
-  
-    <article id="post-GPU节点PPU I2C not supported故障处理" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/12/30/GPU%E8%8A%82%E7%82%B9PPU%20I2C%20not%20supported%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" class="article-date">
-  <time class="dt-published" datetime="2026-12-29T16:00:00.000Z" itemprop="datePublished">2026-12-30</time>
-</a>
-    
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/12/30/GPU%E8%8A%82%E7%82%B9PPU%20I2C%20not%20supported%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/">GPU节点PPU I2C not supported故障处理</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <blockquote>
-<p>来源: <a target="_blank" rel="noopener" href="http://47.93.114.140:8090/archives/gpujie-dian-i2c-not-supportedgu-zhang-chu-li">http://47.93.114.140:8090/archives/gpujie-dian-i2c-not-supportedgu-zhang-chu-li</a></p>
-</blockquote>
-<h2 id="一、故障内容"><a href="#一、故障内容" class="headerlink" title="一、故障内容"></a>一、故障内容</h2><pre><code>Error_Time:2026-12-10 04:01:17
-Error_Creator:cruiser
-Error_Code:LJ_JINLUN_HW_02
-Error_Data_Source:JINLUN_ACCESS
-Error_Log:003-000-0-000000000050 connectivity 0001:5d:00.0 I2C not supported, ref log: /usr/local/sbin/fieldiag/ppu/logs-20261209-072445/output_connectivity_i2c_ppudbg_1.log;003-000-0-000000000050 connectivity 0001:1e:00.0 I2C not supported, ref log: /usr/local/sbin/fieldiag/ppu/logs-20261209-072445/output_connectivity_i2c_ppudbg_2.log;003-000-0-000000000050 connectivity 0001:5d:00.0 I2C not supported, ref log: /usr/local/sbin/fieldiag/ppu/logs-20261209-224406/output_connectivity_i2c_ppudbg_1.log;003-000-0-000000000050 connectivity 0001:1e:00.0 I2C not supported, ref log: /usr/local/sbin/fieldiag/ppu/logs-20261209-224406/output_connectivity_i2c_ppudbg_2.log
-</code></pre>
-<p><strong>I2C（Inter-Integrated Circuit）总线是一种非常经典的两线式串行通信总线【总线地址】</strong></p>
-<ul>
-<li><p>SDA（Serial Data）：串行数据线，负责传输实际的数据。</p>
-</li>
-<li><p>SCL（Serial Clock）：串行时钟线，负责提供同步时钟信号，告诉双方什么时候该发数据、什么时候该读数据。</p>
-</li>
-</ul>
-<p><strong>I2C总线在服务器里承担的作用</strong></p>
-<ul>
-<li><p>读取 FRU 信息：FRU（Field Replaceable Unit）芯片里存着硬件（如 PPU 板卡、电源、风扇）的 SN 码、PN 号、生产日期等。BMC 就是通过 I2C 去读这些信息的。你之前遇到的 ppudbg –fruop dump 读不到信息，底层就是通过 I2C 去访问 FRU 芯片时失败了。</p>
-</li>
-<li><p>监控传感器：读取温度、电压、电流等传感器的实时数据。</p>
-</li>
-<li><p>带外管理：在操作系统未启动时，BMC 通过 I2C 管理网卡、RAID 卡、GPU 卡等 PCIe 设备。</p>
-</li>
-</ul>
-<p><strong>“I2C not supported”故障产生的原因</strong></p>
-<ul>
-<li><p>总线锁死（Bus Hang）：如果某个设备在通信时突然掉电、异常复位，或者受到电磁干扰，它可能会一直把 SDA 线拉低，导致整条总线被“锁死”，其他设备都无法通信。你通过 AC 拔插彻底断电，就是让所有设备复位，从而释放了被锁死的总线。</p>
-</li>
-<li><p>设备不支持：有些 PCIe 设备（比如某些第三方 GPU 卡）的固件并没有实现 I2C 管理协议，BMC 去读的时候就会返回“not supported”。</p>
-</li>
-<li><p>初始化时序问题：设备上电顺序或初始化时间不一致，导致 BMC 去读的时候，设备还没准备好（这就是为什么重启能解决）。</p>
-</li>
-</ul>
-<h2 id="二、故障现象"><a href="#二、故障现象" class="headerlink" title="二、故障现象"></a>二、故障现象</h2><p><strong>ppudbg –fruop dump –device 1 、ppudbg –fruop dump –device 2读取并输出系统中第 2 号 PPU（AI 加速卡&#x2F;GPU）设备的 FRU（现场可更换单元）信息****失败</strong></p>
-<p><img src="/images/5e7eab96_%E5%9B%BE%E7%89%87_ec17d2f5db7eb4b1.png"></p>
-<h2 id="三、故障处理"><a href="#三、故障处理" class="headerlink" title="三、故障处理"></a>三、故障处理</h2><p><strong>拔插AC重启GPU节点，<strong><strong>ppudbg –fruop dump –device 1 、ppudbg –fruop dump –device 2读取并输出系统中第 2 号 PPU（AI 加速卡&#x2F;GPU）设备的 FRU（现场可更换单元）信息</strong></strong>成功</strong></p>
-<p><img src="/images/11925f44_0c20533b605cf762ad0d4fd36185e5a9c2b4ec3952422fd09b23efe1b356e292.png"></p>
-<h2 id="四、故障分析总结"><a href="#四、故障分析总结" class="headerlink" title="四、故障分析总结"></a>四、故障分析总结</h2><p><strong>GPU节点BMC想通过 I2C 找 PPU 板卡要 SN 码，但因为总线临时卡死或初始化没完成，没要到，结果 AC 断电重启后，通信链路重新建立，就要到了。****是一起偶发性通信故障，而非硬件永久损坏。</strong></p>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/30/GPU%E8%8A%82%E7%82%B9PPU%20I2C%20not%20supported%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" data-id="cmy9ufq7h000di804c1v8b4q7" data-title="GPU节点PPU I2C not supported故障处理" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="http://example.com/2026/12/30/CPU%E8%8A%82%E7%82%B9CPU%E8%8A%AF%E7%89%87%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" data-id="cmy9updyd00053404bcbv89jk" data-title="CPU节点CPU芯片故障处理" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -733,7 +540,7 @@ Error_Log:&#123;&quot;sensor_id&quot;:&quot;fan4_f_rpm&quot;,&quot;sensor_number
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/30/GPU%E8%8A%82%E7%82%B9FAN4%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86%E6%B5%81%E7%A8%8B/" data-id="cmy9ufq7j000fi804cxytekgm" data-title="GPU节点FAN4故障处理流程" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="http://example.com/2026/12/30/GPU%E8%8A%82%E7%82%B9FAN4%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86%E6%B5%81%E7%A8%8B/" data-id="cmy9updyi00083404fp8j76p9" data-title="GPU节点FAN4故障处理流程" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -796,7 +603,200 @@ Error_Log:&#123;&quot;sensor_id&quot;:&quot;fan4_f_rpm&quot;,&quot;sensor_number
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/30/GPU%E8%8A%82%E7%82%B9NVME%E7%A1%AC%E7%9B%98%E6%A7%BD%E4%BD%8D%E4%B8%A2%E5%A4%B1%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" data-id="cmy9ufq7l000hi804gru04243" data-title="GPU节点NVME硬盘槽位丢失故障处理" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="http://example.com/2026/12/30/GPU%E8%8A%82%E7%82%B9NVME%E7%A1%AC%E7%9B%98%E6%A7%BD%E4%BD%8D%E4%B8%A2%E5%A4%B1%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" data-id="cmy9updyk000a3404asylcffo" data-title="GPU节点NVME硬盘槽位丢失故障处理" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E8%BF%90%E7%BB%B4%E7%AC%94%E8%AE%B0/" rel="tag">运维笔记</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
+    <article id="post-GPU1_HBM_Temp、GPU2_HBM_Temp高温异常故障处理" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/30/GPU1_HBM_Temp%E3%80%81GPU2_HBM_Temp%E9%AB%98%E6%B8%A9%E5%BC%82%E5%B8%B8%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" class="article-date">
+  <time class="dt-published" datetime="2026-12-29T16:00:00.000Z" itemprop="datePublished">2026-12-30</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="p-name article-title" href="/2026/12/30/GPU1_HBM_Temp%E3%80%81GPU2_HBM_Temp%E9%AB%98%E6%B8%A9%E5%BC%82%E5%B8%B8%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/">GPU1_HBM_Temp、GPU2_HBM_Temp高温异常故障处理</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <blockquote>
+<p>来源: <a target="_blank" rel="noopener" href="http://47.93.114.140:8090/archives/wei-ming-ming-wen-zhang-LPVhktUM">http://47.93.114.140:8090/archives/wei-ming-ming-wen-zhang-LPVhktUM</a></p>
+</blockquote>
+<h2 id="一、故障内容"><a href="#一、故障内容" class="headerlink" title="一、故障内容"></a>一、故障内容</h2><pre><code>Error_Time:2026-12-18 22:56:38
+Error_Creator:cruiser
+Error_Level:轻微
+Error_Code:GPU_BMCSEL_HW_TEMPHIGH
+Error_Data_Source:sel_realtime
+Error_Msg:BMC上报GPU高温，请维修 
+Error_Log:14 | 12/18/2026 | 22:56:38 | Temperature GPU1_HBM_Temp | Upper Critical going high | Asserted
+</code></pre>
+<h2 id="二、现场定位与故障处理"><a href="#二、现场定位与故障处理" class="headerlink" title="二、现场定位与故障处理"></a>二、现场定位与故障处理</h2><p>1、现场查看GPU节点SEL日志，发现GPUboard1和GPUboard2均出现高温异常历史现象。</p>
+<p><img src="https://static.dingtalk.com/media/lQLPJw1D5qOY9iXNAn3NBWGwY-svtJQ8FHEK9pJcwNW5AA_1377_637.png" alt="[图片]"></p>
+<p>2、按照高温SOP，查看GPU外接冷凝管快接头是否安装到位，发现外接快接头未安装到位。</p>
+<p><img src="/images/915e2214_lQDPKdQ85AKZgF3NC9DND8CwLdSi04lD9a8K90zMIHTPAA_4032_3024.jpg"></p>
+<p>3、检查GPU节点内部冷凝管快接头无弹起现象，状态正常。</p>
+<p><img src="/images/2fb6efb2_lQDPJwnt4qjGy8XNBzTNEACwOIIKp9CxTpwK9pEZQ45YAA_4096_1844.jpg"></p>
+<p>4、安装好GPU节点外接冷凝管快接头，进行HBM压测4小时，GPUboard高温现象未复现，结单。</p>
+<p><img src="/images/8f4dbb10_v2-61b6d5c36ea4b9baabc80906d157839a.png"><img src="/images/ca1d1076_v2-923764266ddd4dec940d8dd9ceb0121b.png"><img src="/images/7dbaee50_v2-3cde0fad293e305d59ac134cd3354537.png"></p>
+<h2 id="三、案例总结"><a href="#三、案例总结" class="headerlink" title="三、案例总结"></a>三、案例总结</h2><p>开始现场排查时，因为加班太晚脑袋有点晕了，看错了后方GPU冷凝管快接头的位置，检查了节点内的快接头（确认正常无弹起），随后压测了一晚。第二天GPU高温复现，SEL日志显示GPU board1和board2都有高温历史。重新检查GPU后方冷凝管，才发现快接头没接好。当时弄了很久才把它插紧到位，也在群里反馈了。之后再次压测未再出现高温，便结单了。大概率就是后方接头未接好导致的。如果是节点内快接头弹起，一般只会是board1或board2单板高温，很少两个板子同时高温，除非两个内部接头都弹起。</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="http://example.com/2026/12/30/GPU1_HBM_Temp%E3%80%81GPU2_HBM_Temp%E9%AB%98%E6%B8%A9%E5%BC%82%E5%B8%B8%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" data-id="cmy9updym000d34049r78f772" data-title="GPU1_HBM_Temp、GPU2_HBM_Temp高温异常故障处理" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E8%BF%90%E7%BB%B4%E7%AC%94%E8%AE%B0/" rel="tag">运维笔记</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
+    <article id="post-GPU节点BMC SEL SW1交换芯片Cable连接Incorrect故障处理" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/30/GPU%E8%8A%82%E7%82%B9BMC%20SEL%20SW1%E4%BA%A4%E6%8D%A2%E8%8A%AF%E7%89%87Cable%E8%BF%9E%E6%8E%A5Incorrect%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" class="article-date">
+  <time class="dt-published" datetime="2026-12-29T16:00:00.000Z" itemprop="datePublished">2026-12-30</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="p-name article-title" href="/2026/12/30/GPU%E8%8A%82%E7%82%B9BMC%20SEL%20SW1%E4%BA%A4%E6%8D%A2%E8%8A%AF%E7%89%87Cable%E8%BF%9E%E6%8E%A5Incorrect%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/">GPU节点BMC SEL SW1交换芯片Cable连接Incorrect故障处理</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <blockquote>
+<p>来源: <a target="_blank" rel="noopener" href="http://47.93.114.140:8090/archives/gpujie-dian-bao">http://47.93.114.140:8090/archives/gpujie-dian-bao</a></p>
+</blockquote>
+<h2 id="一、故障现象与处理"><a href="#一、故障现象与处理" class="headerlink" title="一、故障现象与处理"></a>一、故障现象与处理</h2><p><img src="/images/cd56f873_ea833fae96f30b1770d4c26166f904c3585e10c146124c4f3df280bd6a87884a.png"></p>
+<p><strong>1、BMC SEL日志分析：</strong></p>
+<p><strong>事件 ID 0183 (2026&#x2F;12&#x2F;07 20:21:17)</strong><br><strong>描述</strong> ：The SW1G3MC5 cable is incorrectly connected, error info: 3. | Asserted<br><strong>解析</strong> ：编号为 SW1G3MC5 的线缆连接错误（错误信息代码 3）。这通常表示该线缆的物理链路未连通、接触不良或信号质量极差，可能导致对应的下游设备无法被系统正常识别。</p>
+<p><strong>事件 ID 0184 (2026&#x2F;12&#x2F;07 20:21:17)</strong><br><strong>描述</strong> ：The SW1G3MC6 cable is incorrectly connected, error info: 3. | Asserted<br><strong>解析</strong> ：编号为 SW1G3MC6 的线缆连接错误。与上一条日志在完全相同的时间点触发，说明这两根线缆可能属于同一组总线或连接在同一个物理板卡上，存在共因故障。</p>
+<p><strong>事件 ID 0185 (2026&#x2F;12&#x2F;07 20:21:17)</strong><br><strong>描述</strong> ：The SW1G4MC7 cable is incorrectly connected, error info: 3. | Asserted<br><strong>解析</strong> ：编号为 SW1G4MC7 的线缆连接错误。同样是同一时间点批量触发的高速信号线缆故障告警。</p>
+<p><strong>事件 ID 0186 (2026&#x2F;12&#x2F;07 20:21:17)</strong><br><strong>描述</strong> ：The SW1G4MC8 cable is incorrectly connected, error info: 3. | Asserted<br><strong>解析</strong> ：编号为 SW1G4MC8 的线缆连接错误。连续 4 根线缆同时报错，极大概率是连接器未插紧、线缆被压坏、或者对应的转接板（如 GPU 板或交换板）存在供电&#x2F;接地异常。</p>
+<p><strong>事件 ID 0187 (2026&#x2F;12&#x2F;07 20:21:27)</strong><br><strong>描述</strong> ：The GPUboard1 power on failure, errorcode: 2, PG P13V5_0. | Asserted<br><strong>解析</strong> ：GPU 板 1 上电失败，错误码 2，13.5V 供电的 Power Good 信号未就绪。这表明 GPU 板卡未能获得正常的 13.5V 供电。结合 10 秒前的线缆报错，极有可能是由于前面提到的线缆连接异常，导致 GPU 板无法正常上电，或者 GPU 板本身存在短路&#x2F;过载问题。</p>
+<p><strong>2、****SW1G3MC5、SW1G3MC6、SW1G4MC7和The SW1G4MC8 CABLE在PCIESWITCH BOARD板上的位置：</strong></p>
+<p><img src="/images/75a17974_170d0644448cd4db3d6478bc8a69c9bbb2e60bf7684e9ab666431ecc33c1076d.png"></p>
+<p><strong>3、拆开GPU节点，检查****SW1G3MC5、SW1G3MC6、SW1G4MC7和The SW1G4MC8 CABLE线序以及PCIE连接是否异常：</strong></p>
+<p><img src="/images/b9eae26a_3cj4ck6etwk9smvhnl7ksmufy_0.jpg"></p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="http://example.com/2026/12/30/GPU%E8%8A%82%E7%82%B9BMC%20SEL%20SW1%E4%BA%A4%E6%8D%A2%E8%8A%AF%E7%89%87Cable%E8%BF%9E%E6%8E%A5Incorrect%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" data-id="cmy9updyp000f34045vn6ej41" data-title="GPU节点BMC SEL SW1交换芯片Cable连接Incorrect故障处理" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E8%BF%90%E7%BB%B4%E7%AC%94%E8%AE%B0/" rel="tag">运维笔记</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
+    <article id="post-GPU节点PPU I2C not supported故障处理" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/30/GPU%E8%8A%82%E7%82%B9PPU%20I2C%20not%20supported%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" class="article-date">
+  <time class="dt-published" datetime="2026-12-29T16:00:00.000Z" itemprop="datePublished">2026-12-30</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="p-name article-title" href="/2026/12/30/GPU%E8%8A%82%E7%82%B9PPU%20I2C%20not%20supported%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/">GPU节点PPU I2C not supported故障处理</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <blockquote>
+<p>来源: <a target="_blank" rel="noopener" href="http://47.93.114.140:8090/archives/gpujie-dian-i2c-not-supportedgu-zhang-chu-li">http://47.93.114.140:8090/archives/gpujie-dian-i2c-not-supportedgu-zhang-chu-li</a></p>
+</blockquote>
+<h2 id="一、故障内容"><a href="#一、故障内容" class="headerlink" title="一、故障内容"></a>一、故障内容</h2><pre><code>Error_Time:2026-12-10 04:01:17
+Error_Creator:cruiser
+Error_Code:LJ_JINLUN_HW_02
+Error_Data_Source:JINLUN_ACCESS
+Error_Log:003-000-0-000000000050 connectivity 0001:5d:00.0 I2C not supported, ref log: /usr/local/sbin/fieldiag/ppu/logs-20261209-072445/output_connectivity_i2c_ppudbg_1.log;003-000-0-000000000050 connectivity 0001:1e:00.0 I2C not supported, ref log: /usr/local/sbin/fieldiag/ppu/logs-20261209-072445/output_connectivity_i2c_ppudbg_2.log;003-000-0-000000000050 connectivity 0001:5d:00.0 I2C not supported, ref log: /usr/local/sbin/fieldiag/ppu/logs-20261209-224406/output_connectivity_i2c_ppudbg_1.log;003-000-0-000000000050 connectivity 0001:1e:00.0 I2C not supported, ref log: /usr/local/sbin/fieldiag/ppu/logs-20261209-224406/output_connectivity_i2c_ppudbg_2.log
+</code></pre>
+<p><strong>I2C（Inter-Integrated Circuit）总线是一种非常经典的两线式串行通信总线【总线地址】</strong></p>
+<ul>
+<li><p>SDA（Serial Data）：串行数据线，负责传输实际的数据。</p>
+</li>
+<li><p>SCL（Serial Clock）：串行时钟线，负责提供同步时钟信号，告诉双方什么时候该发数据、什么时候该读数据。</p>
+</li>
+</ul>
+<p><strong>I2C总线在服务器里承担的作用</strong></p>
+<ul>
+<li><p>读取 FRU 信息：FRU（Field Replaceable Unit）芯片里存着硬件（如 PPU 板卡、电源、风扇）的 SN 码、PN 号、生产日期等。BMC 就是通过 I2C 去读这些信息的。你之前遇到的 ppudbg –fruop dump 读不到信息，底层就是通过 I2C 去访问 FRU 芯片时失败了。</p>
+</li>
+<li><p>监控传感器：读取温度、电压、电流等传感器的实时数据。</p>
+</li>
+<li><p>带外管理：在操作系统未启动时，BMC 通过 I2C 管理网卡、RAID 卡、GPU 卡等 PCIe 设备。</p>
+</li>
+</ul>
+<p><strong>“I2C not supported”故障产生的原因</strong></p>
+<ul>
+<li><p>总线锁死（Bus Hang）：如果某个设备在通信时突然掉电、异常复位，或者受到电磁干扰，它可能会一直把 SDA 线拉低，导致整条总线被“锁死”，其他设备都无法通信。你通过 AC 拔插彻底断电，就是让所有设备复位，从而释放了被锁死的总线。</p>
+</li>
+<li><p>设备不支持：有些 PCIe 设备（比如某些第三方 GPU 卡）的固件并没有实现 I2C 管理协议，BMC 去读的时候就会返回“not supported”。</p>
+</li>
+<li><p>初始化时序问题：设备上电顺序或初始化时间不一致，导致 BMC 去读的时候，设备还没准备好（这就是为什么重启能解决）。</p>
+</li>
+</ul>
+<h2 id="二、故障现象"><a href="#二、故障现象" class="headerlink" title="二、故障现象"></a>二、故障现象</h2><p><strong>ppudbg –fruop dump –device 1 、ppudbg –fruop dump –device 2读取并输出系统中第 2 号 PPU（AI 加速卡&#x2F;GPU）设备的 FRU（现场可更换单元）信息****失败</strong></p>
+<p><img src="/images/5e7eab96_%E5%9B%BE%E7%89%87_ec17d2f5db7eb4b1.png"></p>
+<h2 id="三、故障处理"><a href="#三、故障处理" class="headerlink" title="三、故障处理"></a>三、故障处理</h2><p><strong>拔插AC重启GPU节点，<strong><strong>ppudbg –fruop dump –device 1 、ppudbg –fruop dump –device 2读取并输出系统中第 2 号 PPU（AI 加速卡&#x2F;GPU）设备的 FRU（现场可更换单元）信息</strong></strong>成功</strong></p>
+<p><img src="/images/11925f44_0c20533b605cf762ad0d4fd36185e5a9c2b4ec3952422fd09b23efe1b356e292.png"></p>
+<h2 id="四、故障分析总结"><a href="#四、故障分析总结" class="headerlink" title="四、故障分析总结"></a>四、故障分析总结</h2><p><strong>GPU节点BMC想通过 I2C 找 PPU 板卡要 SN 码，但因为总线临时卡死或初始化没完成，没要到，结果 AC 断电重启后，通信链路重新建立，就要到了。****是一起偶发性通信故障，而非硬件永久损坏。</strong></p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="http://example.com/2026/12/30/GPU%E8%8A%82%E7%82%B9PPU%20I2C%20not%20supported%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" data-id="cmy9updyr000h34045ul9hivm" data-title="GPU节点PPU I2C not supported故障处理" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -868,15 +868,15 @@ Error_Log:&#123;&quot;sensor_id&quot;:&quot;fan4_f_rpm&quot;,&quot;sensor_number
           </li>
         
           <li>
-            <a href="/2026/12/30/GPU1_HBM_Temp%E3%80%81GPU2_HBM_Temp%E9%AB%98%E6%B8%A9%E5%BC%82%E5%B8%B8%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/">GPU1_HBM_Temp、GPU2_HBM_Temp高温异常故障处理</a>
-          </li>
-        
-          <li>
             <a href="/2026/12/30/CPU%E8%8A%82%E7%82%B9CLIPSEN%20cable%20is%20incorrectly%20connected%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/">CPU节点CLIPSEN cable is incorrectly connected故障处理</a>
           </li>
         
           <li>
             <a href="/2026/12/30/CPLD%EF%BC%88Complex%20Programmable%20Logic%20Device%20(%E5%A4%8D%E6%9D%82%E5%8F%AF%E7%BC%96%E7%A8%8B%E9%80%BB%E8%BE%91%E5%99%A8%E4%BB%B6)%EF%BC%89/">CPLD（Complex Programmable Logic Device (复杂可编程逻辑器件)）</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/30/CPU%E8%8A%82%E7%82%B9CPU%E8%8A%AF%E7%89%87%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/">CPU节点CPU芯片故障处理</a>
           </li>
         
       </ul>

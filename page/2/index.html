@@ -257,7 +257,148 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/30/GPU%E8%8A%82%E7%82%B9PPU4%E3%80%81PPU6%20link1%20inatcive%20%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" data-id="cmy9ufq7n000ji8048fgi5ko1" data-title="GPU节点PPU4、PPU6 link1 inatcive 故障处理" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="http://example.com/2026/12/30/GPU%E8%8A%82%E7%82%B9PPU4%E3%80%81PPU6%20link1%20inatcive%20%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" data-id="cmy9updyt000j34040blf14yh" data-title="GPU节点PPU4、PPU6 link1 inatcive 故障处理" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E8%BF%90%E7%BB%B4%E7%AC%94%E8%AE%B0/" rel="tag">运维笔记</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
+    <article id="post-ICN链路解析，SW节点与GPU侧节点PPU卡组成的ICN链路对应关系" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/30/ICN%E9%93%BE%E8%B7%AF%E8%A7%A3%E6%9E%90%EF%BC%8CSW%E8%8A%82%E7%82%B9%E4%B8%8EGPU%E4%BE%A7%E8%8A%82%E7%82%B9PPU%E5%8D%A1%E7%BB%84%E6%88%90%E7%9A%84ICN%E9%93%BE%E8%B7%AF%E5%AF%B9%E5%BA%94%E5%85%B3%E7%B3%BB/" class="article-date">
+  <time class="dt-published" datetime="2026-12-29T16:00:00.000Z" itemprop="datePublished">2026-12-30</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="p-name article-title" href="/2026/12/30/ICN%E9%93%BE%E8%B7%AF%E8%A7%A3%E6%9E%90%EF%BC%8CSW%E8%8A%82%E7%82%B9%E4%B8%8EGPU%E4%BE%A7%E8%8A%82%E7%82%B9PPU%E5%8D%A1%E7%BB%84%E6%88%90%E7%9A%84ICN%E9%93%BE%E8%B7%AF%E5%AF%B9%E5%BA%94%E5%85%B3%E7%B3%BB/">ICN链路解析，SW节点与GPU侧节点PPU卡组成的ICN链路对应关系</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <blockquote>
+<p>来源: <a target="_blank" rel="noopener" href="http://47.93.114.140:8090/archives/icnlian-lu-jie-xi-swjie-dian-yu-gpuce-jie-dian-ppuqia-zu-cheng-de-icnlian-lu-dui-ying-guan-xi">http://47.93.114.140:8090/archives/icnlian-lu-jie-xi-swjie-dian-yu-gpuce-jie-dian-ppuqia-zu-cheng-de-icnlian-lu-dui-ying-guan-xi</a></p>
+</blockquote>
+<ul>
+<li><p><strong>ICN 链路</strong> ：GPU（PPU）之间的专用高速互联网络中的一条物理链路。它类似“机柜内的 NVLink&#x2F;NVSwitch 网络”：每颗 PPU 有 8 条 ICN 链路，分别接到 8 台 SW 节点，构成 64 卡全互联。</p>
+</li>
+<li><p><strong>SW 节点</strong> ：大网中的<strong>交换机</strong> 节点，只负责 ICN 报文的转发，不承担计算。8 台 SW 各自负责一个 ICN 端口号，也就是一个并行平面；每台有 64 个端口，对应 64 颗 PPU。</p>
+</li>
+</ul>
+<h2 id="一、ICN-链路是什么？"><a href="#一、ICN-链路是什么？" class="headerlink" title="一、ICN 链路是什么？"></a><strong>一、ICN 链路是什么？</strong></h2><p>• ICN（Inter-Chip Network，片间互联网络）：PPU 与 PPU 之间的专用高速网络，承载 AllReduce &#x2F; AllToAll 等集合通信；与 PCIe（CPU ↔ GPU ）、业务网（CX7 &#x2F; BF3）、管理网（BMC）相互独 立。 </p>
+<p>• 规模：64 颗 PPU × 8 条链路 &#x3D; 512 条 &#x3D; 8 台 SW × 64 端口，全互联；</p>
+<p>• 每颗 PPU 的 8 条链路 &#x3D; ICN 端口 PORT 7,6,5,4,1,0,3,2（ppu-smi 的 Link0~7），依次对应 SW1 -&gt; SW8节点；</p>
+<p><img src="/images/2bbafd21_SW%E8%8A%82%E7%82%B9%E9%93%BE%E8%B7%AF%E8%A1%A8-Rcro.png"></p>
+<ul>
+<li>一条 ICN 链路的物理路径</li>
+</ul>
+<p>PPU ──(System side)── PHY Retimer(RT) ──(Line side)── 机面 Inception 6x 连接器</p>
+<p>│ CX2 线缆</p>
+<p>SW 节点机面 Inception 连接器 ── 机内 CX2 ── Inception 交换板端口 ── 对端 PPU</p>
+<p>GPU 板上有一颗 <strong>PHY Retimer（RT）</strong> ，负责重新整形高速信号，所以一条 ICN 链路被分成两段：<strong>System 侧（PPU↔RT）</strong> 和 <strong>Line 侧（RT↔SW）</strong> 。这也是 SOP 排查时先看 RT 的 PMD lock 的原因。</p>
+<p>物理连接器&#x2F;线缆是 <strong>6x &#x2F; CX2</strong> 规格，两端各有“机面连接器 + 机内 CX2（线端&#x2F;座子）”。</p>
+<ul>
+<li><strong>逻辑上的“8 条 link”</strong> <code>ppu-smi icn -s</code> 里每颗 PPU 的 Link0~7 就是它的 8 个 ICN 端口，分别对应 8 台 SW节点</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th><strong>ICN PORT</strong></th>
+<th><strong>→</strong></th>
+<th><strong>SW 节点号</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>7</td>
+<td>→</td>
+<td>SW1</td>
+</tr>
+<tr>
+<td>6</td>
+<td>→</td>
+<td>SW2</td>
+</tr>
+<tr>
+<td>5</td>
+<td>→</td>
+<td>SW3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>→</td>
+<td>SW4</td>
+</tr>
+<tr>
+<td>1</td>
+<td>→</td>
+<td>SW5</td>
+</tr>
+<tr>
+<td>0</td>
+<td>→</td>
+<td>SW6</td>
+</tr>
+<tr>
+<td>3</td>
+<td>→</td>
+<td>SW7</td>
+</tr>
+<tr>
+<td>2</td>
+<td>→</td>
+<td>SW8</td>
+</tr>
+</tbody></table>
+<h2 id="二、SW-节点是什么？"><a href="#二、SW-节点是什么？" class="headerlink" title="二、SW 节点是什么？"></a><strong>二、SW 节点是什么？</strong></h2><p><strong>1. 角色</strong> ：ICN 网络的<strong>交换机</strong> （SOP 里叫 SHM SW），采用<strong>正交架构</strong> 与 GPU 节点互联（GPU 节点和 SW 节点在机柜里正交排布，通过机面 Inception 连接器 + CX2 线缆对接）。它不含 GPU&#x2F;CPU 计算，只做高速转发。</p>
+<p><strong>2. 结构（一台 SW）</strong></p>
+<ul>
+<li><p>交换板：SWITCH BOARD（SW交换芯片&#x2F;板卡），对外 <strong>64 个端口</strong> ；</p>
+</li>
+<li><p>机面：16 个橙色 <strong>Inception 6x 连接器</strong> （每个承接一个 GPU 节点的 4 颗 PPU 的 4 条链路）；</p>
+</li>
+<li><p>机内：16 个 <strong>CX2 座子（J5~J20）</strong> ，把机面连接器接到交换板上；</p>
+</li>
+<li><p>管理&#x2F;固件：BMC、CPLD、MAC（SH7851A 等）、液冷。</p>
+</li>
+</ul>
+<p><strong>3. 在系统里的位置</strong></p>
+<ul>
+<li><p>8 台 SW &#x3D; <strong>8 个 ICN 平面</strong> ，每台 SW 认领一个 ICN 端口号：SW3 就是 ICN5 平面，接<strong>全部 64 颗 PPU 的 ICN5 口</strong> ；</p>
+</li>
+<li><p>对单个 GPU 节点（4 颗 PPU）来说，<strong>每台 SW 接 4 条链路</strong> （4 颗 PPU 各 1 条，同一 ICN 端口号），例如 GPU14 在 SW3 上占端口 <strong>48&#x2F;49&#x2F;50&#x2F;51</strong> ；</p>
+</li>
+<li><p>冗余与带宽：任意两颗 PPU 之间有 8 条并行两跳路径（8 个平面），坏一条只损失 1&#x2F;8 带宽，网络仍可运行，但集合通信会降速或报错。</p>
+</li>
+</ul>
+<p><strong>4. 维护手段（SOP）</strong></p>
+<ul>
+<li><p>SW 侧查链路：shmcli –topo_read 查看ICN链路拓扑结构；</p>
+</li>
+<li><p>误码监控：shmcli –monitor icn –time 3 轮询icn链路3次，观察链路状态变化；</p>
+</li>
+</ul>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="http://example.com/2026/12/30/ICN%E9%93%BE%E8%B7%AF%E8%A7%A3%E6%9E%90%EF%BC%8CSW%E8%8A%82%E7%82%B9%E4%B8%8EGPU%E4%BE%A7%E8%8A%82%E7%82%B9PPU%E5%8D%A1%E7%BB%84%E6%88%90%E7%9A%84ICN%E9%93%BE%E8%B7%AF%E5%AF%B9%E5%BA%94%E5%85%B3%E7%B3%BB/" data-id="cmy9updyu000l3404ce1p3w3t" data-title="ICN链路解析，SW节点与GPU侧节点PPU卡组成的ICN链路对应关系" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -304,7 +445,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/30/GPU%E8%8A%82%E7%82%B9%E7%BD%91%E5%8D%A1%E6%95%85%E9%9A%9C%E5%AE%9A%E4%BD%8D%E5%88%86%E6%9E%90%E5%A4%84%E7%90%86/" data-id="cmy9ufq7p000li8048tzef0ua" data-title="GPU节点网卡故障定位分析处理" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="http://example.com/2026/12/30/GPU%E8%8A%82%E7%82%B9%E7%BD%91%E5%8D%A1%E6%95%85%E9%9A%9C%E5%AE%9A%E4%BD%8D%E5%88%86%E6%9E%90%E5%A4%84%E7%90%86/" data-id="cmy9updyv000n340499l6frlz" data-title="GPU节点网卡故障定位分析处理" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -423,7 +564,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/30/IPMITOOL%E6%8E%92%E6%9F%A5CLIPSEN%E6%95%85%E9%9A%9C%E6%80%9D%E8%B7%AF%E6%B5%81%E7%A8%8B/" data-id="cmy9ufq7q000ni8048gepgtds" data-title="IPMITOOL排查CLIPSEN故障思路流程" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="http://example.com/2026/12/30/IPMITOOL%E6%8E%92%E6%9F%A5CLIPSEN%E6%95%85%E9%9A%9C%E6%80%9D%E8%B7%AF%E6%B5%81%E7%A8%8B/" data-id="cmy9updyw000p34046uox7uwa" data-title="IPMITOOL排查CLIPSEN故障思路流程" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -479,7 +620,7 @@ ethtool -i eth0
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/30/Linux%E6%8E%92%E6%9F%A5%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E5%90%88%E9%9B%86/" data-id="cmy9ufq7r000pi804gab1e1a0" data-title="Linux排查常用命令合集" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="http://example.com/2026/12/30/Linux%E6%8E%92%E6%9F%A5%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E5%90%88%E9%9B%86/" data-id="cmy9updyx000r3404ehvwgdc1" data-title="Linux排查常用命令合集" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -690,7 +831,7 @@ PING 192.168.10.9 (192.168.10.9) 56(84) bytes of data.
 rtt min/avg/max/mdev = 0.194/0.208/0.222/0.014 ms
 </code></pre>
 <h2 id="二、登录-CN-RAMOS-无盘系统并锁定哪个tnic号SNIC网卡固件版本错误"><a href="#二、登录-CN-RAMOS-无盘系统并锁定哪个tnic号SNIC网卡固件版本错误" class="headerlink" title="二、登录 CN RAMOS 无盘系统并锁定哪个tnic号SNIC网卡固件版本错误"></a>二、登录 CN RAMOS 无盘系统并锁定哪个tnic号SNIC网卡固件版本错误</h2><p>1、SSH 进入 CN RAMOS（Alibaba Cloud Linux 3.2104 &#x2F; kernel 6.6.al8）：</p>
-<p>ssh -i &#x2F;apsarapangu&#x2F;id_rsa <a href="mailto:&#114;&#x6f;&#x6f;&#x74;&#64;&#49;&#57;&#50;&#46;&#49;&#54;&#56;&#x2e;&#49;&#48;&#x2e;&#x39;">&#114;&#x6f;&#x6f;&#x74;&#64;&#49;&#57;&#50;&#46;&#49;&#54;&#56;&#x2e;&#49;&#48;&#x2e;&#x39;</a></p>
+<p>ssh -i &#x2F;apsarapangu&#x2F;id_rsa <a href="mailto:&#114;&#x6f;&#111;&#x74;&#64;&#x31;&#x39;&#50;&#46;&#49;&#x36;&#56;&#46;&#49;&#48;&#x2e;&#57;">&#114;&#x6f;&#111;&#x74;&#64;&#x31;&#x39;&#50;&#46;&#49;&#x36;&#56;&#46;&#49;&#48;&#x2e;&#57;</a></p>
 <p>2、 核对 SN，确认刷的是目标节点（防刷错机）： </p>
 <p>ipmitool fru list | grep -i ser</p>
 <p>3、 确认 SNIC 网口（RAMOS 内应有 eth29~36）： </p>
@@ -1005,7 +1146,7 @@ bus-info: 0001:1c:00.0
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/30/MOC%E6%97%A0%E7%9B%98PXE%20OS%E4%B8%8B%E6%8B%89%E5%8F%96CPU%E8%8A%82%E7%82%B9CN%EF%BC%8C%E5%B9%B6%E7%BB%99GPU%E4%BE%A7SNIC%E7%BD%91%E5%8D%A1%E5%88%B7%E6%96%B0%E5%9B%BA%E4%BB%B6%E7%89%88%E6%9C%AC%E6%93%8D%E4%BD%9C/" data-id="cmy9ufq7s000ri804g2104he5" data-title="MOC无盘PXE OS下拉取CPU节点CN，并给GPU侧SNIC网卡刷新固件版本操作" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="http://example.com/2026/12/30/MOC%E6%97%A0%E7%9B%98PXE%20OS%E4%B8%8B%E6%8B%89%E5%8F%96CPU%E8%8A%82%E7%82%B9CN%EF%BC%8C%E5%B9%B6%E7%BB%99GPU%E4%BE%A7SNIC%E7%BD%91%E5%8D%A1%E5%88%B7%E6%96%B0%E5%9B%BA%E4%BB%B6%E7%89%88%E6%9C%AC%E6%93%8D%E4%BD%9C/" data-id="cmy9updyy000t34048z4t8qat" data-title="MOC无盘PXE OS下拉取CPU节点CN，并给GPU侧SNIC网卡刷新固件版本操作" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -1279,7 +1420,7 @@ Error_Log:43 | 11/09/2026 | 22:11:29 | Slot / Connector PCIE_Status | Fault Stat
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/30/PCIE%E9%93%BE%E8%B7%AF%E9%99%8D%E5%B8%A6%E5%AE%BD%E6%97%A5%E5%BF%97pcieswitch%E6%97%A5%E5%BF%97%E5%88%86%E6%9E%90/" data-id="cmy9ufq7t000ti8041tysdpo2" data-title="PCIE链路降带宽日志【pcieswitch日志】分析" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="http://example.com/2026/12/30/PCIE%E9%93%BE%E8%B7%AF%E9%99%8D%E5%B8%A6%E5%AE%BD%E6%97%A5%E5%BF%97pcieswitch%E6%97%A5%E5%BF%97%E5%88%86%E6%9E%90/" data-id="cmy9updyz000v34045hbqbfd8" data-title="PCIE链路降带宽日志【pcieswitch日志】分析" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -1338,148 +1479,7 @@ PPU 4: ZW-M890P (UUID: GPU-11d46318-8300-090c-0000-000000000000)
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/30/PPU4%20link2%20inactive%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" data-id="cmy9ufq7v000vi8042v30bkv1" data-title="PPU4 link2 inactive故障处理" class="article-share-link"><span class="fa fa-share">Share</span></a>
-      
-      
-      
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E8%BF%90%E7%BB%B4%E7%AC%94%E8%AE%B0/" rel="tag">运维笔记</a></li></ul>
-
-    </footer>
-  </div>
-  
-</article>
-
-
-
-  
-    <article id="post-ICN链路解析，SW节点与GPU侧节点PPU卡组成的ICN链路对应关系" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/12/30/ICN%E9%93%BE%E8%B7%AF%E8%A7%A3%E6%9E%90%EF%BC%8CSW%E8%8A%82%E7%82%B9%E4%B8%8EGPU%E4%BE%A7%E8%8A%82%E7%82%B9PPU%E5%8D%A1%E7%BB%84%E6%88%90%E7%9A%84ICN%E9%93%BE%E8%B7%AF%E5%AF%B9%E5%BA%94%E5%85%B3%E7%B3%BB/" class="article-date">
-  <time class="dt-published" datetime="2026-12-29T16:00:00.000Z" itemprop="datePublished">2026-12-30</time>
-</a>
-    
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/12/30/ICN%E9%93%BE%E8%B7%AF%E8%A7%A3%E6%9E%90%EF%BC%8CSW%E8%8A%82%E7%82%B9%E4%B8%8EGPU%E4%BE%A7%E8%8A%82%E7%82%B9PPU%E5%8D%A1%E7%BB%84%E6%88%90%E7%9A%84ICN%E9%93%BE%E8%B7%AF%E5%AF%B9%E5%BA%94%E5%85%B3%E7%B3%BB/">ICN链路解析，SW节点与GPU侧节点PPU卡组成的ICN链路对应关系</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <blockquote>
-<p>来源: <a target="_blank" rel="noopener" href="http://47.93.114.140:8090/archives/icnlian-lu-jie-xi-swjie-dian-yu-gpuce-jie-dian-ppuqia-zu-cheng-de-icnlian-lu-dui-ying-guan-xi">http://47.93.114.140:8090/archives/icnlian-lu-jie-xi-swjie-dian-yu-gpuce-jie-dian-ppuqia-zu-cheng-de-icnlian-lu-dui-ying-guan-xi</a></p>
-</blockquote>
-<ul>
-<li><p><strong>ICN 链路</strong> ：GPU（PPU）之间的专用高速互联网络中的一条物理链路。它类似“机柜内的 NVLink&#x2F;NVSwitch 网络”：每颗 PPU 有 8 条 ICN 链路，分别接到 8 台 SW 节点，构成 64 卡全互联。</p>
-</li>
-<li><p><strong>SW 节点</strong> ：大网中的<strong>交换机</strong> 节点，只负责 ICN 报文的转发，不承担计算。8 台 SW 各自负责一个 ICN 端口号，也就是一个并行平面；每台有 64 个端口，对应 64 颗 PPU。</p>
-</li>
-</ul>
-<h2 id="一、ICN-链路是什么？"><a href="#一、ICN-链路是什么？" class="headerlink" title="一、ICN 链路是什么？"></a><strong>一、ICN 链路是什么？</strong></h2><p>• ICN（Inter-Chip Network，片间互联网络）：PPU 与 PPU 之间的专用高速网络，承载 AllReduce &#x2F; AllToAll 等集合通信；与 PCIe（CPU ↔ GPU ）、业务网（CX7 &#x2F; BF3）、管理网（BMC）相互独 立。 </p>
-<p>• 规模：64 颗 PPU × 8 条链路 &#x3D; 512 条 &#x3D; 8 台 SW × 64 端口，全互联；</p>
-<p>• 每颗 PPU 的 8 条链路 &#x3D; ICN 端口 PORT 7,6,5,4,1,0,3,2（ppu-smi 的 Link0~7），依次对应 SW1 -&gt; SW8节点；</p>
-<p><img src="/images/2bbafd21_SW%E8%8A%82%E7%82%B9%E9%93%BE%E8%B7%AF%E8%A1%A8-Rcro.png"></p>
-<ul>
-<li>一条 ICN 链路的物理路径</li>
-</ul>
-<p>PPU ──(System side)── PHY Retimer(RT) ──(Line side)── 机面 Inception 6x 连接器</p>
-<p>│ CX2 线缆</p>
-<p>SW 节点机面 Inception 连接器 ── 机内 CX2 ── Inception 交换板端口 ── 对端 PPU</p>
-<p>GPU 板上有一颗 <strong>PHY Retimer（RT）</strong> ，负责重新整形高速信号，所以一条 ICN 链路被分成两段：<strong>System 侧（PPU↔RT）</strong> 和 <strong>Line 侧（RT↔SW）</strong> 。这也是 SOP 排查时先看 RT 的 PMD lock 的原因。</p>
-<p>物理连接器&#x2F;线缆是 <strong>6x &#x2F; CX2</strong> 规格，两端各有“机面连接器 + 机内 CX2（线端&#x2F;座子）”。</p>
-<ul>
-<li><strong>逻辑上的“8 条 link”</strong> <code>ppu-smi icn -s</code> 里每颗 PPU 的 Link0~7 就是它的 8 个 ICN 端口，分别对应 8 台 SW节点</li>
-</ul>
-<table>
-<thead>
-<tr>
-<th><strong>ICN PORT</strong></th>
-<th><strong>→</strong></th>
-<th><strong>SW 节点号</strong></th>
-</tr>
-</thead>
-<tbody><tr>
-<td>7</td>
-<td>→</td>
-<td>SW1</td>
-</tr>
-<tr>
-<td>6</td>
-<td>→</td>
-<td>SW2</td>
-</tr>
-<tr>
-<td>5</td>
-<td>→</td>
-<td>SW3</td>
-</tr>
-<tr>
-<td>4</td>
-<td>→</td>
-<td>SW4</td>
-</tr>
-<tr>
-<td>1</td>
-<td>→</td>
-<td>SW5</td>
-</tr>
-<tr>
-<td>0</td>
-<td>→</td>
-<td>SW6</td>
-</tr>
-<tr>
-<td>3</td>
-<td>→</td>
-<td>SW7</td>
-</tr>
-<tr>
-<td>2</td>
-<td>→</td>
-<td>SW8</td>
-</tr>
-</tbody></table>
-<h2 id="二、SW-节点是什么？"><a href="#二、SW-节点是什么？" class="headerlink" title="二、SW 节点是什么？"></a><strong>二、SW 节点是什么？</strong></h2><p><strong>1. 角色</strong> ：ICN 网络的<strong>交换机</strong> （SOP 里叫 SHM SW），采用<strong>正交架构</strong> 与 GPU 节点互联（GPU 节点和 SW 节点在机柜里正交排布，通过机面 Inception 连接器 + CX2 线缆对接）。它不含 GPU&#x2F;CPU 计算，只做高速转发。</p>
-<p><strong>2. 结构（一台 SW）</strong></p>
-<ul>
-<li><p>交换板：SWITCH BOARD（SW交换芯片&#x2F;板卡），对外 <strong>64 个端口</strong> ；</p>
-</li>
-<li><p>机面：16 个橙色 <strong>Inception 6x 连接器</strong> （每个承接一个 GPU 节点的 4 颗 PPU 的 4 条链路）；</p>
-</li>
-<li><p>机内：16 个 <strong>CX2 座子（J5~J20）</strong> ，把机面连接器接到交换板上；</p>
-</li>
-<li><p>管理&#x2F;固件：BMC、CPLD、MAC（SH7851A 等）、液冷。</p>
-</li>
-</ul>
-<p><strong>3. 在系统里的位置</strong></p>
-<ul>
-<li><p>8 台 SW &#x3D; <strong>8 个 ICN 平面</strong> ，每台 SW 认领一个 ICN 端口号：SW3 就是 ICN5 平面，接<strong>全部 64 颗 PPU 的 ICN5 口</strong> ；</p>
-</li>
-<li><p>对单个 GPU 节点（4 颗 PPU）来说，<strong>每台 SW 接 4 条链路</strong> （4 颗 PPU 各 1 条，同一 ICN 端口号），例如 GPU14 在 SW3 上占端口 <strong>48&#x2F;49&#x2F;50&#x2F;51</strong> ；</p>
-</li>
-<li><p>冗余与带宽：任意两颗 PPU 之间有 8 条并行两跳路径（8 个平面），坏一条只损失 1&#x2F;8 带宽，网络仍可运行，但集合通信会降速或报错。</p>
-</li>
-</ul>
-<p><strong>4. 维护手段（SOP）</strong></p>
-<ul>
-<li><p>SW 侧查链路：shmcli –topo_read 查看ICN链路拓扑结构；</p>
-</li>
-<li><p>误码监控：shmcli –monitor icn –time 3 轮询icn链路3次，观察链路状态变化；</p>
-</li>
-</ul>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/30/ICN%E9%93%BE%E8%B7%AF%E8%A7%A3%E6%9E%90%EF%BC%8CSW%E8%8A%82%E7%82%B9%E4%B8%8EGPU%E4%BE%A7%E8%8A%82%E7%82%B9PPU%E5%8D%A1%E7%BB%84%E6%88%90%E7%9A%84ICN%E9%93%BE%E8%B7%AF%E5%AF%B9%E5%BA%94%E5%85%B3%E7%B3%BB/" data-id="cmy9ufq7w000xi804grbm04yz" data-title="ICN链路解析，SW节点与GPU侧节点PPU卡组成的ICN链路对应关系" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="http://example.com/2026/12/30/PPU4%20link2%20inactive%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" data-id="cmy9updz0000x3404b7eq6r5c" data-title="PPU4 link2 inactive故障处理" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -1534,7 +1534,7 @@ PPU 5 对应gpu节点2- A30200Z002F026B180265 检查一下该节点cable box，�
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/30/PPU5%20link7%20FEC%E8%B6%85%E6%A0%87%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" data-id="cmy9ufq7x000zi804fae61zey" data-title="PPU5 link7 FEC超标故障处理" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="http://example.com/2026/12/30/PPU5%20link7%20FEC%E8%B6%85%E6%A0%87%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" data-id="cmy9updz1000z340490zzfzb2" data-title="PPU5 link7 FEC超标故障处理" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -1548,9 +1548,9 @@ PPU 5 对应gpu节点2- A30200Z002F026B180265 检查一下该节点cable box，�
 
 
   
-    <article id="post-SW节点服务器BASE基板CPU过温导致故障处理" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+    <article id="post-Redfish 技术简介与应用场景 现代、基于 Web 的服务器管理标准接口" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
   <div class="article-meta">
-    <a href="/2026/12/30/SW%E8%8A%82%E7%82%B9%E6%9C%8D%E5%8A%A1%E5%99%A8BASE%E5%9F%BA%E6%9D%BFCPU%E8%BF%87%E6%B8%A9%E5%AF%BC%E8%87%B4%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" class="article-date">
+    <a href="/2026/12/30/Redfish%20%E6%8A%80%E6%9C%AF%E7%AE%80%E4%BB%8B%E4%B8%8E%E5%BA%94%E7%94%A8%E5%9C%BA%E6%99%AF%20%E7%8E%B0%E4%BB%A3%E3%80%81%E5%9F%BA%E4%BA%8E%20Web%20%E7%9A%84%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%AE%A1%E7%90%86%E6%A0%87%E5%87%86%E6%8E%A5%E5%8F%A3/" class="article-date">
   <time class="dt-published" datetime="2026-12-29T16:00:00.000Z" itemprop="datePublished">2026-12-30</time>
 </a>
     
@@ -1562,7 +1562,7 @@ PPU 5 对应gpu节点2- A30200Z002F026B180265 检查一下该节点cable box，�
         
   
     <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/12/30/SW%E8%8A%82%E7%82%B9%E6%9C%8D%E5%8A%A1%E5%99%A8BASE%E5%9F%BA%E6%9D%BFCPU%E8%BF%87%E6%B8%A9%E5%AF%BC%E8%87%B4%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/">SW节点服务器BASE基板CPU过温导致故障处理</a>
+      <a class="p-name article-title" href="/2026/12/30/Redfish%20%E6%8A%80%E6%9C%AF%E7%AE%80%E4%BB%8B%E4%B8%8E%E5%BA%94%E7%94%A8%E5%9C%BA%E6%99%AF%20%E7%8E%B0%E4%BB%A3%E3%80%81%E5%9F%BA%E4%BA%8E%20Web%20%E7%9A%84%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%AE%A1%E7%90%86%E6%A0%87%E5%87%86%E6%8E%A5%E5%8F%A3/">Redfish 技术简介与应用场景 现代、基于 Web 的服务器管理标准接口</a>
     </h1>
   
 
@@ -1571,160 +1571,53 @@ PPU 5 对应gpu节点2- A30200Z002F026B180265 检查一下该节点cable box，�
     <div class="e-content article-entry" itemprop="articleBody">
       
         <blockquote>
-<p>来源: <a target="_blank" rel="noopener" href="http://47.93.114.140:8090/archives/swjie-dian-fu-wu-qi-baseji-ban-cpuguo-wen-dao-zhi-gu-zhang-chu-li">http://47.93.114.140:8090/archives/swjie-dian-fu-wu-qi-baseji-ban-cpuguo-wen-dao-zhi-gu-zhang-chu-li</a></p>
+<p>来源: <a target="_blank" rel="noopener" href="http://47.93.114.140:8090/archives/redfish-ji-shu-jian-jie-yu-ying-yong-chang-jing-xian-dai-ji-yu-web-de-fu-wu-qi-guan-li-biao-zhun-jie-kou">http://47.93.114.140:8090/archives/redfish-ji-shu-jian-jie-yu-ying-yong-chang-jing-xian-dai-ji-yu-web-de-fu-wu-qi-guan-li-biao-zhun-jie-kou</a></p>
 </blockquote>
-<h2 id="一、故障内容与现象"><a href="#一、故障内容与现象" class="headerlink" title="一、故障内容与现象"></a>一、故障内容与现象</h2><pre><code>Error_Time:2026-11-30 17:37:40
-Error_Creator:cruiser
-Error_Level:致命
-Error_Code:CPU_BMCSEL_HW_THERMALTRIP
-Error_Data_Source:alioemsel_realtime
-Error_Msg:CPU过温导致故障，请检测散热系统 
-Error_Log:0024 | 2026/11/30 17:37:33 | 0x01030011 | Critical | The CPU 0 temperature (nan degrees C) is too high and has triggered the CPU to powered off(CPU Thermal Trip). | Asserted
-</code></pre>
-<p><img src="/images/d82ee472_IMG_20261201_200807.jpg"></p>
-<h2 id="二、现场定位故障与处理"><a href="#二、现场定位故障与处理" class="headerlink" title="二、现场定位故障与处理"></a>二、现场定位故障与处理</h2><p>1、ipmitool alioem sel查询sel日志；</p>
-<p><img src="/images/929a7fa3_%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE_2026-12-01_194711.png"></p>
-<h3 id="Major-Critical-级别日志提取："><a href="#Major-Critical-级别日志提取：" class="headerlink" title="Major &#x2F; Critical 级别日志提取："></a><strong>Major &#x2F; Critical 级别日志提取：</strong></h3><ul>
-<li><p><strong>事件 ID 0023 (2026&#x2F;11&#x2F;27 20:40:50)</strong></p>
+<h2 id="一、-什么是-Redfish？"><a href="#一、-什么是-Redfish？" class="headerlink" title="一、 什么是 Redfish？"></a>一、 什么是 Redfish？</h2><p>Redfish 是一套现代、基于 Web 技术的服务器管理标准接口。它由 DMTF（分布式管理任务组）制定，旨在取代老旧的 IPMI 协议，让用户能够用更通用、更安全的方式去管理硬件。</p>
+<h2 id="二、-为什么-CMC-走-Redfish-而不走-SSH？"><a href="#二、-为什么-CMC-走-Redfish-而不走-SSH？" class="headerlink" title="二、 为什么 CMC 走 Redfish 而不走 SSH？"></a>二、 为什么 CMC 走 Redfish 而不走 SSH？</h2><p>CMC（机箱管理控制器）不支持 SSH，让用户通过 Redfish 的 HTTPS 接口来执行管理操作（如一键收集日志），而不是开放一个底层的命令行 Shell。</p>
+<p>Redfish 非常适合这种场景，原因在于：</p>
 <ul>
-<li><p><strong>描述：The CPU CPU0 Temp DTS temperature reading failed. | Asserted</strong></p>
+<li><p>通道通用： 它直接利用 HTTP&#x2F;HTTPS 作为传输通道。只要设备开放了 Web 管理界面，通常就能通过 Redfish 接口进行交互。</p>
 </li>
-<li><p><strong>解析：CPU 0 的 DTS（数字温度传感器）温度读取失败。</strong></p>
+<li><p>安全合规： 数据传输全程加密，比明文的 SSH 更符合现代安全规范。</p>
 </li>
 </ul>
+<h2 id="三、-Redfish-的三大核心特点"><a href="#三、-Redfish-的三大核心特点" class="headerlink" title="三、 Redfish 的三大核心特点"></a>三、 Redfish 的三大核心特点</h2><ul>
+<li><p>RESTful 风格： 通过标准的 HTTP 方法（GET、POST、PATCH、DELETE）来操作资源。例如，获取服务器信息用 GET，触发动作（如收集日志）用 POST。</p>
 </li>
-<li><p><strong>事件 ID 0024 (2026&#x2F;11&#x2F;30 17:37:33)</strong></p>
+<li><p>数据格式友好： 使用 JSON 格式传递数据，人类可读性强，机器解析方便，不像老式协议那样晦涩。</p>
+</li>
+<li><p>资源导向： 在 Redfish 中，所有东西都是“资源”。</p>
 <ul>
-<li><p><strong>描述：The CPU 0 temperature (nan degrees C) is too high and has triggered the CPU to powered off(CPU Thermal Trip). | Asserted</strong></p>
+<li><p>&#x2F;redfish&#x2F;v1&#x2F;Systems&#x2F;1 代表一台服务器。</p>
 </li>
-<li><p><strong>解析：CPU 0 温度过高（读取值为 nan 无效值），触发了 CPU 的热保护下电（Thermal Trip）。</strong></p>
+<li><p>&#x2F;redfish&#x2F;v1&#x2F;Managers&#x2F;BMC 代表管理控制器。</p>
 </li>
-</ul>
-</li>
-<li><p><strong>事件 ID 0026 (2026&#x2F;11&#x2F;30 17:37:36)</strong></p>
-<ul>
-<li><p><strong>描述：The CPU 0 temperature (nan degrees C) is too high and has triggered the CPU to powered off(CPU Thermal Trip). | Deasserted</strong></p>
-</li>
-<li><p><strong>解析</strong> ：同上，CPU 0 触发过热下电。（3 秒后状态解除 <code>Deasserted</code>，通常是因为系统已经断电）。</p>
+<li><p>只要顺着 URL，就能浏览整个硬件系统的信息树。</p>
 </li>
 </ul>
 </li>
 </ul>
-<p>2、ipmitool sdr list | grep -iE cpu0查看cpu0传感器数据；</p>
-<p><img src="/images/bbd60f54_%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE_2026-12-01_195111.png"></p>
-<h3 id="核心严重（Major-Critical）状态提取："><a href="#核心严重（Major-Critical）状态提取：" class="headerlink" title="核心严重（Major &#x2F; Critical）状态提取："></a><strong>核心严重（Major &#x2F; Critical）状态提取：</strong></h3><ul>
-<li><p><strong>传感器</strong> ：<code>CPU0_Temp</code></p>
-<ul>
-<li><p><strong>状态值</strong> ：<code>no reading | ns</code></p>
-</li>
-<li><p><strong>解析（致命）</strong> ：温度传感器读不到任何数据，状态为 <code>ns</code>（Not Specified &#x2F; 未提供）。这印证了 SEL 日志中 <code>Temp DTS temperature reading failed</code> 的记录，说明 CPU 0 内部的温度传感器已彻底失效。</p>
-</li>
-</ul>
-</li>
-<li><p><strong>传感器</strong> ：<code>CPU0_Power</code></p>
-<ul>
-<li><p><strong>状态值</strong> ：<code>no reading | ns</code></p>
-</li>
-<li><p><strong>解析（致命）</strong> ：功耗传感器同样读不到数据。这说明 BMC 不仅无法获取 CPU 的温度，连 CPU 是否正常通电、功耗多少都无法感知，底层管理总线（如 PECI）已失去与 CPU 的正常通信。</p>
-</li>
-</ul>
-</li>
-<li><p><strong>传感器</strong> ：<code>CPU0_Status</code></p>
-<ul>
-<li><p><strong>状态值</strong> ：<code>0x00 | ok</code></p>
-</li>
-<li><p><strong>解析（异常）</strong> ：由于 BMC 失去了与 CPU 的底层通信，这个状态通常是不可信的“假健康”。</p>
-</li>
-</ul>
-</li>
-<li><p><strong>传感器</strong> ：<code>CPU0_PROC_Hot</code>、<code>Memory_Hot</code>、<code>Memory_Trip</code></p>
-<ul>
-<li><p><strong>状态值</strong> ：<code>0x00 | ok</code></p>
-</li>
-<li><p><strong>解析（隐患）</strong> ：这些是过温报警&#x2F;强制断电信号。当前显示未触发，是因为 BMC 读不到真实温度（no reading）。一旦底层逻辑出现扰动（如读取到无效值 <code>nan</code>），系统就会直接触发硬件的 Thermal Trip（过热保护下电），导致无法正常关机或异常掉电。</p>
-</li>
-</ul>
-</li>
-</ul>
-<p>3、现场原计划重新插拔SW节点服务器，但物理关机和<code>ipmitool chassis power off</code>均失败；</p>
-<ul>
-<li><p><strong>为什么“长按 5 秒强制断电”会失败？</strong></p>
-<ul>
-<li><p>在正常服务器中，长按电源键 5 秒会直接绕过操作系统，向主板上的 CPLD（复杂可编程逻辑器件）或电源控制芯片发送硬件级切断信号，强制关闭 PSU（电源模块）输出。</p>
-</li>
-<li><p><strong>故障点</strong> ：当你长按时，主板 CPLD 确实收到了信号。但是，现代服务器主板在执行最终断电前，需要遵循严格的电源时序（Power Sequencing），并确认各个核心部件（尤其是 CPU）的供电模块（VRM）已经安全关闭。</p>
-</li>
-<li><p><strong>由于 CPU 管理模块已损坏</strong> ，主板无法获取 CPU 的反馈信号（或卡在 Thermal Trip 保护状态），CPLD 会认为“系统状态不安全”，从而拒绝执行切断最后一步主电源的指令。这就导致按键没反应，<code>ipmitool</code> 虽然返回成功，但物理电源依然带电。</p>
-</li>
-</ul>
-</li>
-<li><p><strong>为什么“短按电源键（软关机）”会失败？</strong></p>
-<ul>
-<li><p>短按电源键依赖 ACPI 协议，需要 CPU 执行操作系统内核代码来完成关机流程。</p>
-</li>
-<li><p><strong>故障点</strong> ：既然 CPU 的 DTS（温度传感器）和 PECI（平台环境式控制接口）都已失效（<code>no reading</code>），说明 CPU 核心可能已经死机或无响应。按键信号无法传达给 OS，自然无法执行软关机。</p>
-</li>
-</ul>
-</li>
-<li><p><strong>为什么</strong><code>ipmitool chassis power off</code><strong>看似成功实则无效？</strong></p>
-<ul>
-<li><p>BMC 收到命令后，通过 IPMI 协议向主板发送了断电指令。但 BMC 只是“发令者”，真正执行断电的是主板上的硬件。</p>
-</li>
-<li><p><strong>故障点</strong> ：主板处于“假死”或“硬件锁死”状态。BMC 报告 <code>Down/Off</code> 是因为指令链路畅通，但主板电源控制逻辑由于 CPU 的损坏而陷入了死循环或安全保护死锁，导致指令无法落地。</p>
-</li>
-</ul>
-</li>
-<li><p><strong>SEL 日志中的致命一击（Thermal Trip）</strong></p>
-<ul>
-<li>SEL 日志显示：<code>The CPU 0 temperature (nan degrees C) is too high and has triggered the CPU to powered off(CPU Thermal Trip)</code>。</li>
-</ul>
-</li>
-<li><p><strong>故障点</strong> ：因为传感器损坏，BMC 读到了无效值（<code>nan</code>）。硬件保护机制误以为 CPU 烧毁了，瞬间触发了 Thermal Trip（过热断电保护）。这种硬件级的急停保护通常会将主板电源逻辑直接“锁死”在保护状态，必须通过完全拔掉外部电源线（AC Power Drain），让主板上的残余电荷放光，才能解除这个死锁状态。</p>
-</li>
-</ul>
-<p>4、现场更换base基板，故障恢复，链路指示灯恢复；</p>
-<p><img src="/images/847c0df3_IMG_20261201_213103.jpg"></p>
-<p>5、刷base基板fru；【更换主板必刷，PPU板除外，使用工具IPMITOOL】</p>
-<ul>
-<li><p>ipmitool.exe -I lanplus -H 192.168.1.13 -U bmcuser -P p3cEAST!@1999 fru print 0</p>
-</li>
-<li><p>ipmitool.exe -I lanplus -H 192.168.1.13 -U bmcuser -P p3cEAST!@1999 fru read 0 A30200Z005R026A120022-fru.bin 【更换base基板之前，将旧板fru信息保存为bin文件】</p>
-</li>
-<li><p>更换新的base基板</p>
-</li>
-<li><p>ipmitool.exe -I lanplus -H 192.168.1.13 -U bmcuser -P p3cEAST!@1999 fru print 0 【读取新base基板的fru信息，格外关注新base基板的Board Serial、Board Part Number信息】</p>
-</li>
-<li><p>ipmitool.exe -I lanplus -H 192.168.1.13 -U bmcuser -P p3cEAST!@1999 fru write 0 A30200Z005R026A120022-fru.bin 【写入旧板fru信息】</p>
-</li>
-<li><p>ipmitool.exe -I lanplus -H 192.168.1.13 -U bmcuser -P p3cEAST!@1999 fru edit 0 field b 2 HQ3120003ZEB068L0129 【更改Board Serial为新base基板的SN】</p>
-</li>
-<li><p>ipmitool.exe -I lanplus -H 192.168.1.13 -U bmcuser -P p3cEAST!@1999 fru edit 0 field b 3 HQ3120003ZEB0 【更改Board Part Numbe为新base基板的Board Part Numbe】</p>
-</li>
-<li><p>ipmitool.exe -I lanplus -H 192.168.1.13 -U bmcuser -P p3cEAST!@1999 fru print 0 【读取fru（验证是否更改成功）】</p>
-</li>
-</ul>
-<p>6、更新固件版本；【更换主板必刷，PPU板除外，使用工具IPMITOOL】</p>
-<ul>
-<li>ipmitool alioem version 【更换base基板之前，查看旧板固件版本】</li>
-</ul>
-<p><img src="/images/354f6367_%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE_2026-12-01_195525.png"></p>
-<ul>
-<li>ipmitool alioem version 【更换base基板之后，查看新板固件版本，可以看到，新板的BIOS1 version和CPLD1 version与旧板不一致】</li>
-</ul>
-<p><img src="/images/ad2284e1_%E5%9B%BE%E7%89%87-FPVW.png"></p>
-<ul>
-<li>通过BMC WEB界面中的Firmware子界面中Add file选中固件更新包，上传并Start update，即可完成固件版本的更新操作</li>
-</ul>
-<p><img src="/images/5598b999_%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE_2026-12-01_211815.png"></p>
-<ul>
-<li>ipmitool alioem version 验证固件版本是否更新成功【一些固件版本更新，需要AC重启，才能看到版本更新信息】</li>
-</ul>
-<p><img src="/images/d1e76d3a_%E5%9B%BE%E7%89%87-DTtJ.png"></p>
+<h2 id="四、-结合“一键收集”场景的具体应用"><a href="#四、-结合“一键收集”场景的具体应用" class="headerlink" title="四、 结合“一键收集”场景的具体应用"></a>四、 结合“一键收集”场景的具体应用</h2><p><strong>台达CMC：</strong></p>
+<p>触发收集：curl.exe -k -X POST -u ‘bmcuser:p3cEAST!@1999’ <a target="_blank" rel="noopener" href="https://192.168.1.13/redfish/v1/Managers/CMC/LogServices/Actions/Oem/Public/CollectAllLog">https://192.168.1.13/redfish/v1/Managers/CMC/LogServices/Actions/Oem/Public/CollectAllLog</a></p>
+<p>查询收集进度：curl.exe -k -u ‘bmcuser:p3cEAST!@1999’ <a target="_blank" rel="noopener" href="https://192.168.1.13/redfish/v1/TaskService/TaskMonitors/2">https://192.168.1.13/redfish/v1/TaskService/TaskMonitors/2</a></p>
+<p>下载日志文件：curl.exe -k -u ‘bmcuser:p3cEAST!@1999’ -o AllLog.tar.gz <a target="_blank" rel="noopener" href="https://192.168.1.13/aliloginfo/onekey.tar.gz">https://192.168.1.13/aliloginfo/onekey.tar.gz</a></p>
+<p><img src="/images/30451be4_%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE_2026-11-29_153720.png"></p>
+<p><strong>热控CMC：</strong></p>
+<p>触发收集：curl.exe -k -X POST -u ‘bmcuser:p3cEAST!@1999’ <a target="_blank" rel="noopener" href="https://192.168.1.13/redfish/v1/Managers/bmc/LogServices/Actions/Oem/Public/CollectAllLog">https://192.168.1.13/redfish/v1/Managers/bmc/LogServices/Actions/Oem/Public/CollectAllLog</a></p>
+<p><img src="/images/ab6d6dc5_%E5%9B%BE%E7%89%87_b7aca9765741de3d.png"></p>
+<p>查询收集进度：curl.exe -k -u ‘bmcuser:p3cEAST!@1999’ <a target="_blank" rel="noopener" href="https://192.168.1.13/redfish/v1/TaskService/Tasks/0">https://192.168.1.13/redfish/v1/TaskService/Tasks/0</a></p>
+<p><img src="/images/7850c86f_%E5%9B%BE%E7%89%87_d097994f90b4a0d6.png"></p>
+<p>下载onekey日志：curl.exe -k -u ‘bmcuser:p3cEAST!@1999’ -o AllLog.tar.gz <a target="_blank" rel="noopener" href="https://192.168.1.13/aliloginfo/onekey.tar.gz">https://192.168.1.13/aliloginfo/onekey.tar.gz</a></p>
+<p><img src="/images/d8df65e6_%E5%9B%BE%E7%89%87_3e05d1a9d89a0efd.png"></p>
+<h3 id="💡-本质对比："><a href="#💡-本质对比：" class="headerlink" title="💡 本质对比："></a>💡 本质对比：</h3><p>这与使用 ipmitool raw 命令殊途同归，都是向管理芯片下达指令。区别仅在于：</p>
+<h4 id="Redfish"><a href="#Redfish" class="headerlink" title="Redfish"></a>Redfish</h4><p>走的是 HTTP&#x2F;HTTPS 通道<br>现代、安全、数据格式为 JSON</p>
+<h4 id="ipmitool"><a href="#ipmitool" class="headerlink" title="ipmitool"></a>ipmitool</h4><p>走的是 IPMI 通道<br>传统、底层、基于二进制协议</p>
 
       
     </div>
     <footer class="article-footer">
-      <a data-url="http://example.com/2026/12/30/SW%E8%8A%82%E7%82%B9%E6%9C%8D%E5%8A%A1%E5%99%A8BASE%E5%9F%BA%E6%9D%BFCPU%E8%BF%87%E6%B8%A9%E5%AF%BC%E8%87%B4%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" data-id="cmy9ufq7y0011i804596o5gqa" data-title="SW节点服务器BASE基板CPU过温导致故障处理" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="http://example.com/2026/12/30/Redfish%20%E6%8A%80%E6%9C%AF%E7%AE%80%E4%BB%8B%E4%B8%8E%E5%BA%94%E7%94%A8%E5%9C%BA%E6%99%AF%20%E7%8E%B0%E4%BB%A3%E3%80%81%E5%9F%BA%E4%BA%8E%20Web%20%E7%9A%84%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%AE%A1%E7%90%86%E6%A0%87%E5%87%86%E6%8E%A5%E5%8F%A3/" data-id="cmy9updz2001134044kqqho7f" data-title="Redfish 技术简介与应用场景 现代、基于 Web 的服务器管理标准接口" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -1796,15 +1689,15 @@ Error_Log:0024 | 2026/11/30 17:37:33 | 0x01030011 | Critical | The CPU 0 tempera
           </li>
         
           <li>
-            <a href="/2026/12/30/GPU1_HBM_Temp%E3%80%81GPU2_HBM_Temp%E9%AB%98%E6%B8%A9%E5%BC%82%E5%B8%B8%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/">GPU1_HBM_Temp、GPU2_HBM_Temp高温异常故障处理</a>
-          </li>
-        
-          <li>
             <a href="/2026/12/30/CPU%E8%8A%82%E7%82%B9CLIPSEN%20cable%20is%20incorrectly%20connected%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/">CPU节点CLIPSEN cable is incorrectly connected故障处理</a>
           </li>
         
           <li>
             <a href="/2026/12/30/CPLD%EF%BC%88Complex%20Programmable%20Logic%20Device%20(%E5%A4%8D%E6%9D%82%E5%8F%AF%E7%BC%96%E7%A8%8B%E9%80%BB%E8%BE%91%E5%99%A8%E4%BB%B6)%EF%BC%89/">CPLD（Complex Programmable Logic Device (复杂可编程逻辑器件)）</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/30/CPU%E8%8A%82%E7%82%B9CPU%E8%8A%AF%E7%89%87%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/">CPU节点CPU芯片故障处理</a>
           </li>
         
       </ul>
