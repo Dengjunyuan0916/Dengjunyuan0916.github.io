@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  
+  <title>GPU节点FAN4故障处理流程 | Hexo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="来源: http:&#x2F;&#x2F;47.93.114.140:8090&#x2F;archives&#x2F;gpujie-dian-fan4gu-zhang-chu-li-liu-cheng  一、故障内容与现象转风扇故障  更换风扇 Error_Time:2026-11-11 18:51:57 Error_Creator:cruiser Error_Level:一般 Error_Code:FAN_BMCSDR_HW_JBO">
+<meta property="og:type" content="article">
+<meta property="og:title" content="GPU节点FAN4故障处理流程">
+<meta property="og:url" content="http://example.com/2026/12/30/GPU%E8%8A%82%E7%82%B9FAN4%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86%E6%B5%81%E7%A8%8B/index.html">
+<meta property="og:site_name" content="Hexo">
+<meta property="og:description" content="来源: http:&#x2F;&#x2F;47.93.114.140:8090&#x2F;archives&#x2F;gpujie-dian-fan4gu-zhang-chu-li-liu-cheng  一、故障内容与现象转风扇故障  更换风扇 Error_Time:2026-11-11 18:51:57 Error_Creator:cruiser Error_Level:一般 Error_Code:FAN_BMCSDR_HW_JBO">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="http://example.com/images/ea47bc4f_%E5%9B%BE%E7%89%87_59d49c827c3af056.png">
+<meta property="article:published_time" content="2026-12-29T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-30T06:08:42.753Z">
+<meta property="article:author" content="John Doe">
+<meta property="article:tag" content="运维笔记">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="http://example.com/images/ea47bc4f_%E5%9B%BE%E7%89%87_59d49c827c3af056.png">
+  
+    <link rel="alternate" href="/atom.xml" title="Hexo" type="application/atom+xml">
+  
+  
+    <link rel="shortcut icon" href="/favicon.png">
+  
+  
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  
+    
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.min.css">
+
+  
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/css/fork-awesome.min.css">
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+<body>
+  <div id="container">
+    <div id="wrap">
+      <header id="header">
+  <div id="banner"></div>
+  <div id="header-outer" class="outer">
+    <div id="header-title" class="inner">
+      <h1 id="logo-wrap">
+        <a href="/" id="logo">Hexo</a>
+      </h1>
+      
+    </div>
+    <div id="header-inner" class="inner">
+      <nav id="main-nav">
+        <a id="main-nav-toggle" class="nav-icon"><span class="fa fa-bars"></span></a>
+        
+          <a class="main-nav-link" href="/">Home</a>
+        
+          <a class="main-nav-link" href="/archives">Archives</a>
+        
+      </nav>
+      <nav id="sub-nav">
+        
+        
+          <a class="nav-icon" href="/atom.xml" title="RSS Feed"><span class="fa fa-rss"></span></a>
+        
+        <a class="nav-icon nav-search-btn" title="Search"><span class="fa fa-search"></span></a>
+      </nav>
+      <div id="search-form-wrap">
+        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="Search"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="http://example.com"></form>
+      </div>
+    </div>
+  </div>
+</header>
+
+      <div class="outer">
+        <section id="main"><article id="post-GPU节点FAN4故障处理流程" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/30/GPU%E8%8A%82%E7%82%B9FAN4%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86%E6%B5%81%E7%A8%8B/" class="article-date">
+  <time class="dt-published" datetime="2026-12-29T16:00:00.000Z" itemprop="datePublished">2026-12-30</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="p-name article-title" itemprop="headline name">
+      GPU节点FAN4故障处理流程
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <blockquote>
+<p>来源: <a target="_blank" rel="noopener" href="http://47.93.114.140:8090/archives/gpujie-dian-fan4gu-zhang-chu-li-liu-cheng">http://47.93.114.140:8090/archives/gpujie-dian-fan4gu-zhang-chu-li-liu-cheng</a></p>
+</blockquote>
+<h2 id="一、故障内容与现象"><a href="#一、故障内容与现象" class="headerlink" title="一、故障内容与现象"></a>一、故障内容与现象</h2><pre><code>转风扇故障  更换风扇
+Error_Time:2026-11-11 18:51:57
+Error_Creator:cruiser
+Error_Level:一般
+Error_Code:FAN_BMCSDR_HW_JBODSPEED1000
+Error_Data_Source:hardware_sdr
+Error_Msg:风扇SDR监控，发现风扇转速低于1000，请维修指定槽位风扇 
+Error_Log:&#123;&quot;sensor_id&quot;:&quot;fan4_f_rpm&quot;,&quot;sensor_number&quot;:&quot;29h&quot;,&quot;sensor_status&quot;:&quot;lcr&quot;,&quot;collect_msg_properties&quot;:&#123;&quot;COLLECT_MODE&quot;:&quot;OOB&quot;&#125;,&quot;entity_id_instance&quot;:&quot;0.1&quot;,&quot;sensor_reading&quot;:&quot;0&quot;&#125;
+</code></pre>
+<h2 id="二、现场排查与故障处理"><a href="#二、现场排查与故障处理" class="headerlink" title="二、现场排查与故障处理"></a>二、现场排查与故障处理</h2><p>1、现场GPU节点故障指示灯爆红，BMC SEL日志定位FNA 4故障。</p>
+<pre><code>0092 | 2026/12/25 10:16:44 | 0x08000021 | OK | The OS System ACPI power state is off. | Asserted
+0093 | 2026/12/25 10:16:44 | 0x09000001 | OK | The BMC start/restart detected, Restart Cause is: AC power on, Cmd channel: unknown. | Asserted
+0094 | 2026/12/25 10:16:52 | 0x07000001 | OK | The PSU 1 inserted (Device Present). | Asserted
+0095 | 2026/12/25 10:16:56 | 0x0A030011 | OK | The Chassis CPUNode_Present inserted (Device Present). | Asserted
+0096 | 2026/12/25 10:16:56 | 0x0A030011 | OK | The Chassis GPUBoard1_Present inserted (Device Present). | Asserted
+0097 | 2026/12/25 10:16:56 | 0x0A030011 | OK | The Chassis GPUBoard2_Present inserted (Device Present). | Asserted
+0098 | 2026/12/25 10:17:01 | 0x07000001 | OK | The PSU 2 inserted (Device Present). | Asserted
+0099 | 2026/12/25 10:17:01 | 0x07000001 | OK | The PSU 3 inserted (Device Present). | Asserted
+0100 | 2026/12/25 10:17:02 | 0x05000001 | OK | The Disk NVMe1_Status inserted (Device Present). | Asserted
+0101 | 2026/12/25 10:17:02 | 0x05000001 | OK | The Disk NVMe3_Status inserted (Device Present). | Asserted
+0102 | 2026/12/25 10:17:14 | 0x08000003 | OK | The OS System ACPI power state is on. | Asserted
+0103 | 2026/12/25 10:17:14 | 0x08000027 | OK | The Host System start/restart detected, Restart Cause: automatic power-up on AC being applied due to &#39;always restore&#39; power restore policy with 13s delay, Cmd channel: unknown. | Asserted
+0104 | 2026/12/25 10:17:15 | 0x08030001 | Major | The Mainboard power on failure, errorcode: 24, EN_P12V_FAN4_R. | Asserted
+0105 | 2026/12/25 10:17:16 | 0x08030002 | Major | The Mainboard power on failure, errorcode: 24, EN_P12V_FAN4_R. | Deasserted
+0106 | 2026/12/25 10:18:08 | 0x15010007 | Minor | The PCIe Switch PCIe_Switch_1_Temp temperature reading failed. | Asserted
+0107 | 2026/12/25 10:18:08 | 0x15010007 | Minor | The PCIe Switch PCIe_Switch_0_Temp temperature reading failed. | Asserted
+0108 | 2026/12/25 10:18:14 | 0x06030003 | Major | The Fan FAN4_F_RPM fault. | Asserted
+0109 | 2026/12/25 10:18:14 | 0x06030003 | Major | The Fan FAN4_R_RPM fault. | Asserted
+</code></pre>
+<p>2、交叉FAN4和FAN5，查看GPU BMC SEL日志，故障未跟随，排除FAN 4硬件损坏原因。</p>
+<p>3、更换PCIESWITCH板，故障恢复。</p>
+<p><img src="/images/ea47bc4f_%E5%9B%BE%E7%89%87_59d49c827c3af056.png"></p>
+<pre><code>0027 | 2026/12/25 11:10:43 | 0x08000021 | OK | The OS System ACPI power state is off. | Asserted
+0028 | 2026/12/25 11:10:44 | 0x09000001 | OK | The BMC start/restart detected, Restart Cause is: AC power on, Cmd channel: unknown. | Asserted
+0029 | 2026/12/25 11:10:51 | 0x07000001 | OK | The PSU 1 inserted (Device Present). | Asserted
+0030 | 2026/12/25 11:10:55 | 0x0A030011 | OK | The Chassis CPUNode_Present inserted (Device Present). | Asserted
+0031 | 2026/12/25 11:10:55 | 0x0A030011 | OK | The Chassis GPUBoard1_Present inserted (Device Present). | Asserted
+0032 | 2026/12/25 11:10:55 | 0x0A030011 | OK | The Chassis GPUBoard2_Present inserted (Device Present). | Asserted
+0033 | 2026/12/25 11:10:59 | 0x07000001 | OK | The PSU 2 inserted (Device Present). | Asserted
+0034 | 2026/12/25 11:11:00 | 0x07000001 | OK | The PSU 3 inserted (Device Present). | Asserted
+0035 | 2026/12/25 11:11:01 | 0x05000001 | OK | The Disk NVMe1_Status inserted (Device Present). | Asserted
+0036 | 2026/12/25 11:11:01 | 0x05000001 | OK | The Disk NVMe3_Status inserted (Device Present). | Asserted
+0037 | 2026/12/25 11:11:05 | 0x08000003 | OK | The OS System ACPI power state is on. | Asserted
+0038 | 2026/12/25 11:11:05 | 0x08000027 | OK | The Host System start/restart detected, Restart Cause: automatic power-up on AC being applied due to &#39;always restore&#39; power restore policy with 4s delay, Cmd channel: unknown. | Asserted
+0039 | 2026/12/25 11:11:57 | 0x15010007 | Minor | The PCIe Switch PCIe_Switch_1_Temp temperature reading failed. | Asserted
+0040 | 2026/12/25 11:11:57 | 0x15010007 | Minor | The PCIe Switch PCIe_Switch_0_Temp temperature reading failed. | Asserted
+</code></pre>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="http://example.com/2026/12/30/GPU%E8%8A%82%E7%82%B9FAN4%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86%E6%B5%81%E7%A8%8B/" data-id="cmy9ufq7j000fi804cxytekgm" data-title="GPU节点FAN4故障处理流程" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E8%BF%90%E7%BB%B4%E7%AC%94%E8%AE%B0/" rel="tag">运维笔记</a></li></ul>
+
+    </footer>
+  </div>
+  
+    
+<nav id="article-nav">
+  
+    <a href="/2026/12/30/GPU%E8%8A%82%E7%82%B9PPU%20I2C%20not%20supported%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" id="article-nav-newer" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">Newer</strong>
+      <div class="article-nav-title">
+        
+          GPU节点PPU I2C not supported故障处理
+        
+      </div>
+    </a>
+  
+  
+    <a href="/2026/12/30/GPU%E8%8A%82%E7%82%B9NVME%E7%A1%AC%E7%9B%98%E6%A7%BD%E4%BD%8D%E4%B8%A2%E5%A4%B1%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">Older</strong>
+      <div class="article-nav-title">GPU节点NVME硬盘槽位丢失故障处理</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+
+</section>
+        
+          <aside id="sidebar">
+  
+    
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Tags</h3>
+    <div class="widget">
+      <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E8%BF%90%E7%BB%B4%E7%AC%94%E8%AE%B0/" rel="tag">运维笔记</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Tag Cloud</h3>
+    <div class="widget tagcloud">
+      <a href="/tags/%E8%BF%90%E7%BB%B4%E7%AC%94%E8%AE%B0/" style="font-size: 10px;">运维笔记</a>
+    </div>
+  </div>
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Archives</h3>
+    <div class="widget">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">December 2026</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Recent Posts</h3>
+    <div class="widget">
+      <ul>
+        
+          <li>
+            <a href="/2026/12/30/BMC%E7%B3%BB%E7%BB%9FIPMITOOL%E5%B7%A5%E5%85%B7%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B/">BMC系统IPMITOOL工具使用教程</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/30/BMC%EF%BC%88Baseboard%20Management%20Controller%EF%BC%8C%E5%9F%BA%E6%9D%BF%E7%AE%A1%E7%90%86%E6%8E%A7%E5%88%B6%E5%99%A8%EF%BC%89/">BMC（Baseboard Management Controller，基板管理控制器）</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/30/GPU1_HBM_Temp%E3%80%81GPU2_HBM_Temp%E9%AB%98%E6%B8%A9%E5%BC%82%E5%B8%B8%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/">GPU1_HBM_Temp、GPU2_HBM_Temp高温异常故障处理</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/30/CPU%E8%8A%82%E7%82%B9CLIPSEN%20cable%20is%20incorrectly%20connected%E6%95%85%E9%9A%9C%E5%A4%84%E7%90%86/">CPU节点CLIPSEN cable is incorrectly connected故障处理</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/30/CPLD%EF%BC%88Complex%20Programmable%20Logic%20Device%20(%E5%A4%8D%E6%9D%82%E5%8F%AF%E7%BC%96%E7%A8%8B%E9%80%BB%E8%BE%91%E5%99%A8%E4%BB%B6)%EF%BC%89/">CPLD（Complex Programmable Logic Device (复杂可编程逻辑器件)）</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+  
+</aside>
+        
+      </div>
+      <footer id="footer">
+  
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      
+      &copy; 2026 John Doe<br>
+      Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <nav id="mobile-nav">
+  
+    <a href="/" class="mobile-nav-link">Home</a>
+  
+    <a href="/archives" class="mobile-nav-link">Archives</a>
+  
+</nav>
+    
+
+
+<script src="/js/jquery-3.6.4.min.js"></script>
+
+
+
+  
+<script src="/fancybox/jquery.fancybox.min.js"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+
+
+
+  </div>
+</body>
+</html>
